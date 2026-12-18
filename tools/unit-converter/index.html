@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit &amp; Currency Converter · example.com</title>
+<meta name="description" content="Free unit and currency converter by Guru: length, weight, temperature, volume, area, speed, data, time and money (CAD, USD, INR and more). No sign-up.">
+<meta name="author" content="Gurkiratsingh Sarna">
+<link rel="canonical" href="https://example.com/tools/unit-converter/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Unit &amp; Currency Converter — Guru's free tools">
+<meta property="og:description" content="Convert km to miles, kg to pounds, Celsius to Fahrenheit, CAD to INR and more. Free, no sign-up.">
+<meta property="og:url" content="https://example.com/tools/unit-converter/">
+<meta property="og:image" content="https://example.com/assets/og-unit-converter.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Unit and Currency Converter on example.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Unit &amp; Currency Converter — Guru's free tools">
+<meta name="twitter:description" content="Length, weight, temperature and money, converted instantly. Free, no sign-up.">
+<meta name="twitter:image" content="https://example.com/assets/og-unit-converter.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Unit & Currency Converter","url":"https://example.com/tools/unit-converter/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+<style>
+.app-ico{display:inline-flex;width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-9px;margin-right:10px;box-shadow:0 8px 20px rgba(110,20,35,.28)}
+.app-ico svg{width:25px;height:25px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.cats button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer;font-family:inherit;font-size:.95rem}
+.cats button[aria-pressed="true"]{background:#6E1423;color:#FFF8F3;border-color:#6E1423}
+.swapRow{display:flex;gap:10px;align-items:end}
+.swapRow .field{flex:1;margin-bottom:0}
+#swapBtn{flex:none;width:52px;height:52px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.2rem;cursor:pointer}
+.big{font-size:clamp(1.5rem,6vw,2.3rem);font-weight:800;letter-spacing:-.02em;margin:20px 0 4px;overflow-wrap:anywhere}
+.big .accent{color:var(--burg)}:root[data-theme="dark"] .big .accent{color:#F0C9CE}
+.rate{color:var(--muted);margin:0 0 6px;line-height:1.55}
+.all{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:16px}
+.all div{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:10px 14px;min-width:0}
+.all small{display:block;color:var(--muted);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.all b{font-size:1.05rem;overflow-wrap:anywhere}
+@media(max-width:560px){.swapRow{flex-wrap:wrap}.swapRow .field{flex:1 1 100%}#swapBtn{margin:0 auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span>
+    <span class="sp"></span>
+    <button class="pill" id="shareTool" type="button">Share</button>
+    <button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button>
+    <a class="pill" href="/tools/">All tools</a>
+  </header>
+  <p class="eyebrow">Guru's free tool library</p>
+  <h1><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13M13 3l4 4-4 4"/><path d="M20 17H7M11 13l-4 4 4 4"/></svg></span>Unit &amp; Currency <span class="accent">Converter</span></h1>
+  <p class="sub">Kilometres to miles, kilograms to pounds, Celsius to Fahrenheit, Canadian dollars to rupees — the conversions I keep needing after moving countries, all in one place.</p>
+  <div class="panel">
+    <div class="cats" id="cats" role="group" aria-label="Category"></div>
+    <div class="field">
+      <label class="f" for="amount">Amount</label>
+      <input type="text" id="amount" inputmode="decimal" value="1" autocomplete="off">
+    </div>
+    <div class="swapRow">
+      <div class="field"><label class="f" for="fromSel">From</label><select id="fromSel"></select></div>
+      <button id="swapBtn" type="button" aria-label="Swap units">⇄</button>
+      <div class="field"><label class="f" for="toSel">To</label><select id="toSel"></select></div>
+    </div>
+    <p class="big" id="big" aria-live="polite"></p>
+    <p class="rate" id="rate"></p>
+    <div class="all" id="all"></div>
+  </div>
+  <div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> unit maths happens only in this browser tab. For currency, the page asks a public exchange-rate service for today's rates — your amount is never sent anywhere, and nothing is uploaded, used, shared or sold.</span></div>
+  <p class="howto"><b>Good to know:</b> currency rates are daily reference rates, not the exact rate your bank or card will give you — banks add their own margin. If the rate service cannot be reached, the tool uses recent approximate rates and says so.</p>
+  <p class="howto">More from the library: <a href="/tools/file-converter/">File Converter</a> · <a href="/tools/qr/">QR Code Generator</a> · <a href="/tools/image-compressor/">Image Compressor</a> · <a href="/tools/pdf-compressor/">PDF Compressor</a> · <a href="/tools/">All tools</a></p>
+  <section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+  <footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var CATS={
+  Length:{units:{'Kilometres (km)':1000,'Metres (m)':1,'Centimetres (cm)':0.01,'Millimetres (mm)':0.001,'Miles (mi)':1609.344,'Yards (yd)':0.9144,'Feet (ft)':0.3048,'Inches (in)':0.0254,'Nautical miles':1852},from:'Kilometres (km)',to:'Miles (mi)'},
+  Weight:{units:{'Kilograms (kg)':1,'Grams (g)':0.001,'Tonnes (t)':1000,'Pounds (lb)':0.45359237,'Ounces (oz)':0.028349523125,'Stone (st)':6.35029318},from:'Kilograms (kg)',to:'Pounds (lb)'},
+  Temperature:{temp:true,units:{'Celsius (°C)':1,'Fahrenheit (°F)':1,'Kelvin (K)':1},from:'Celsius (°C)',to:'Fahrenheit (°F)'},
+  Volume:{units:{'Litres (L)':1,'Millilitres (mL)':0.001,'Cubic metres (m³)':1000,'US gallons':3.785411784,'Imperial gallons':4.54609,'US cups':0.2365882365,'Fluid ounces (US)':0.0295735295625},from:'Litres (L)',to:'US gallons'},
+  Area:{units:{'Square metres (m²)':1,'Square kilometres (km²)':1000000,'Hectares (ha)':10000,'Acres':4046.8564224,'Square feet (ft²)':0.09290304,'Square miles (mi²)':2589988.110336},from:'Square metres (m²)',to:'Square feet (ft²)'},
+  Speed:{units:{'Kilometres/hour (km/h)':1,'Miles/hour (mph)':1.609344,'Metres/second (m/s)':3.6,'Knots':1.852},from:'Kilometres/hour (km/h)',to:'Miles/hour (mph)'},
+  Data:{units:{'Bytes (B)':1,'Kilobytes (KB)':1000,'Megabytes (MB)':1000000,'Gigabytes (GB)':1000000000,'Terabytes (TB)':1000000000000,'Kibibytes (KiB)':1024,'Mebibytes (MiB)':1048576,'Gibibytes (GiB)':1073741824},from:'Megabytes (MB)',to:'Gigabytes (GB)'},
+  Time:{units:{'Seconds':1,'Minutes':60,'Hours':3600,'Days':86400,'Weeks':604800,'Years':31557600},from:'Hours',to:'Minutes'},
+  Currency:{currency:true,units:{},from:'CAD',to:'INR'}
+};
+var CUR={CAD:'Canadian Dollar',USD:'US Dollar',INR:'Indian Rupee',EUR:'Euro',GBP:'British Pound',AUD:'Australian Dollar',AED:'UAE Dirham',JPY:'Japanese Yen',CHF:'Swiss Franc',CNY:'Chinese Yuan',SGD:'Singapore Dollar',NZD:'New Zealand Dollar'};
+var rates=null,ratesNote='';
+var FALLBACK={CAD:1,USD:0.693,INR:63.9,EUR:0.65,GBP:0.55,AUD:1.09,AED:2.62,JPY:110,CHF:0.61,CNY:5.1,SGD:0.92,NZD:1.22};
+var cat='Length';
+function fmt(n){
+  if(!isFinite(n))return '—';
+  if(n!==0&&(Math.abs(n)>=1e12||Math.abs(n)<1e-6))return n.toExponential(4);
+  return n.toLocaleString('en-CA',{maximumFractionDigits:6});
+}
+function unitNames(){
+  return CATS[cat].currency?Object.keys(CUR).map(function(c){return c+' — '+CUR[c];}):Object.keys(CATS[cat].units);
+}
+function codeOf(label){return label.split(' — ')[0];}
+function convert(amount,from,to){
+  var c=CATS[cat];
+  if(c.temp){
+    var cel=from.indexOf('Celsius')===0?amount:from.indexOf('Fahrenheit')===0?(amount-32)*5/9:amount-273.15;
+    return to.indexOf('Celsius')===0?cel:to.indexOf('Fahrenheit')===0?cel*9/5+32:cel+273.15;
+  }
+  if(c.currency){
+    var r=rates||FALLBACK;
+    return amount/r[codeOf(from)]*r[codeOf(to)];
+  }
+  return amount*c.units[from]/c.units[to];
+}
+function fillSelects(){
+  var names=unitNames();
+  [$('fromSel'),$('toSel')].forEach(function(sel){
+    sel.innerHTML='';
+    names.forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o);});
+  });
+  var c=CATS[cat];
+  $('fromSel').value=c.currency?c.from+' — '+CUR[c.from]:c.from;
+  $('toSel').value=c.currency?c.to+' — '+CUR[c.to]:c.to;
+}
+function render(){
+  var amount=parseFloat(String($('amount').value).replace(/,/g,''));
+  var from=$('fromSel').value,to=$('toSel').value;
+  if(isNaN(amount)){$('big').textContent='Type a number to convert.';$('rate').textContent='';$('all').innerHTML='';return;}
+  var out=convert(amount,from,to);
+  $('big').innerHTML=fmt(amount)+' '+from.split(' (')[0]+' = <span class="accent">'+fmt(out)+' '+to.split(' (')[0]+'</span>';
+  var one=convert(1,from,to);
+  $('rate').textContent='1 '+from+' = '+fmt(one)+' '+to+(CATS[cat].currency&&ratesNote?' · '+ratesNote:'');
+  var all=$('all');all.innerHTML='';
+  unitNames().forEach(function(n){
+    if(n===from)return;
+    var d=document.createElement('div');
+    var sm=document.createElement('small');sm.textContent=n;
+    var b=document.createElement('b');b.textContent=fmt(convert(amount,from,n));
+    d.appendChild(sm);d.appendChild(b);all.appendChild(d);
+  });
+}
+Object.keys(CATS).forEach(function(name){
+  var b=document.createElement('button');b.type='button';b.textContent=name;
+  b.setAttribute('aria-pressed',name===cat?'true':'false');
+  b.addEventListener('click',function(){
+    cat=name;
+    Array.prototype.forEach.call($('cats').children,function(x){x.setAttribute('aria-pressed',x.textContent===name?'true':'false');});
+    fillSelects();render();
+    if(CATS[cat].currency&&!rates)loadRates();
+  });
+  $('cats').appendChild(b);
+});
+function loadRates(){
+  ratesNote='loading today’s rates…';render();
+  fetch('https://api.frankfurter.dev/v1/latest?from=CAD&to='+Object.keys(CUR).filter(function(c){return c!=='CAD';}).join(','))
+    .then(function(r){if(!r.ok)throw new Error('rates');return r.json();})
+    .then(function(d){
+      rates={CAD:1};Object.keys(d.rates).forEach(function(k){rates[k]=d.rates[k];});
+      ratesNote='daily reference rates for '+d.date+' (European Central Bank via Frankfurter)';
+      render();
+    })
+    .catch(function(){
+      rates=FALLBACK;
+      ratesNote='rate service unreachable — using recent approximate rates, check before relying on them';
+      render();
+    });
+}
+$('amount').addEventListener('input',render);
+$('fromSel').addEventListener('change',render);
+$('toSel').addEventListener('change',render);
+$('swapBtn').addEventListener('click',function(){
+  var f=$('fromSel').value;$('fromSel').value=$('toSel').value;$('toSel').value=f;render();
+});
+fillSelects();render();
+})();
+</script>
+</body>
+</html>

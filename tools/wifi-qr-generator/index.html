@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WiFi QR Code Generator · example.com</title>
+<meta name="description" content="Free WiFi QR code generator by Guru: guests scan to join your network, no typing the password. Download PNG or JPG. Made in your browser, nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/wifi-qr-generator/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="WiFi QR Code Generator — Guru's free tools">
+<meta property="og:description" content="Free WiFi QR code generator by Guru: guests scan to join your network, no typing the password. Download PNG or JPG. Made in your browser, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/wifi-qr-generator/">
+<meta property="og:image" content="https://example.com/assets/og-wifi-qr-generator.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="WiFi QR Code Generator on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="WiFi QR Code Generator — Guru's free tools">
+<meta name="twitter:description" content="Free WiFi QR code generator by Guru: guests scan to join your network, no typing the password. Download PNG or JPG. Made in your browser, nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-wifi-qr-generator.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}canvas.qrprev{width:min(100%,380px);height:auto;display:block;margin:0 auto;border-radius:18px;border:1.5px solid var(--line);background:#fff}textarea.code{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;word-break:break-all}.checkrow{display:flex;flex-wrap:wrap;gap:10px 22px;margin:8px 0}.checkrow label{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:650;cursor:pointer}.pwlist{display:grid;gap:10px;margin-top:14px}.pwrow{display:flex;gap:10px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}.pwrow code{flex:1;min-width:0;word-break:break-all;font-size:15px}@media(max-width:640px){.pwrow{flex-wrap:wrap}.pwrow code{flex-basis:100%}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"WiFi QR Code Generator","url":"https://example.com/tools/wifi-qr-generator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10.5 10.5 0 0 1 13 0M8.6 16a6 6 0 0 1 6.8 0"/><circle cx="12" cy="19.4" r="1.4" fill="currentColor" stroke="none"/></svg></span>WiFi QR Code <span class="accent">Generator</span></h1>
+<p class="sub">Guests point their phone camera at the code and join your WiFi — no spelling out the password. Print it for your home, café or Airbnb. Your network name and password never leave your device.</p>
+<div class="panel"><div class="grid"><div>
+<div class="field"><label class="f" for="ssid">Network name (SSID)</label><input id="ssid" value="GuruGuest" autocomplete="off" spellcheck="false" placeholder="e.g. HomeWiFi-5G"></div>
+<div class="field"><label class="f" for="wpass">WiFi password</label><input id="wpass" type="password" value="coffee123" autocomplete="off" placeholder="Your WiFi password">
+<div class="checkrow"><label><input type="checkbox" id="showPass"> Show password</label><label><input type="checkbox" id="hiddenNet"> Hidden network</label></div></div>
+<div class="field"><label class="f" for="wsec">Security type</label><select id="wsec"><option value="WPA" selected>WPA / WPA2 / WPA3 (most networks)</option><option value="WEP">WEP (old routers)</option><option value="nopass">No password (open network)</option></select></div>
+<div class="row"><button class="btn ghost" id="exampleBtn" type="button">Try example</button><button class="btn ghost" id="copyPayload" type="button">Copy WiFi text</button></div>
+<p class="howto" style="text-align:left">⚠ Anyone who can scan the code can join the network, so only display it where your guests are. For a café, a guest network keeps your main devices separate.</p>
+</div><div class="preview"><canvas id="qrCanvas" class="qrprev" width="1024" height="1024" role="img" aria-label="Your WiFi QR code preview"></canvas>
+<div class="msg" id="msg" aria-live="polite"></div>
+<div class="row" style="margin-top:14px"><button class="btn" id="dlPng" type="button">Download PNG</button><button class="btn ghost" id="dlJpg" type="button">JPG</button></div>
+<p class="howto" style="text-align:left">Test it first: scan with your phone camera and check it offers to join the right network.</p></div></div></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything you type stays on your device and is processed only in this browser tab. It is never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More from the library: <a href="/tools/qr/">QR Code Generator</a> · <a href="/tools/barcode-generator/">Barcode Generator</a> · <a href="/ls/">Short Link with Gurkirat</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script src="/tools/qrcode.js?v=20261218a"></script>
+<script>function drawQR(canvas,text){var qr=new GurkiratQR.QRCode(0,GurkiratQR.QRErrorCorrectLevel.M);qr.addData(unescape(encodeURIComponent(text)));qr.make();var n=qr.getModuleCount(),size=1024,q=4,cell=size/(n+q*2);canvas.width=size;canvas.height=size;var c=canvas.getContext('2d');c.fillStyle='#ffffff';c.fillRect(0,0,size,size);c.fillStyle='#1a1714';for(var r=0;r<n;r++)for(var col=0;col<n;col++)if(qr.isDark(r,col))c.fillRect((col+q)*cell,(r+q)*cell,cell+0.5,cell+0.5);}
+function saveBlob(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);}
+function copyText(t,msg){function done(){msg.textContent='Copied ✓';msg.className='msg ok';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback();});}else fallback();function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){msg.textContent='Copy failed — select the text and copy it manually.';msg.className='msg err';}ta.remove();}}
+(function(){'use strict';var $=function(id){return document.getElementById(id)};var msg=$('msg'),payload='';
+function esc(s){return s.replace(/([\\;,:"])/g,'\\$1');}
+function render(){var ssid=$('ssid').value.trim(),sec=$('wsec').value,pass=$('wpass').value;
+$('wpass').disabled=(sec==='nopass');
+if(!ssid){payload='';msg.textContent='Type your network name to make the code.';msg.className='msg';setBtns();return;}
+if(sec!=='nopass'&&!pass){payload='';msg.textContent='Type the WiFi password, or choose “No password”.';msg.className='msg err';setBtns();return;}
+payload='WIFI:T:'+sec+';S:'+esc(ssid)+';'+(sec==='nopass'?'':'P:'+esc(pass)+';')+($('hiddenNet').checked?'H:true;':'')+';';
+try{drawQR($('qrCanvas'),payload);msg.textContent='Ready — scan it to test, then download.';msg.className='msg ok';}catch(e){payload='';msg.textContent='That is too long for one QR code. Shorten the name or password.';msg.className='msg err';}
+setBtns();}
+function setBtns(){['dlPng','dlJpg','copyPayload'].forEach(function(id){$(id).disabled=!payload;});}
+['ssid','wpass','wsec','hiddenNet'].forEach(function(id){$(id).addEventListener('input',render);$(id).addEventListener('change',render);});
+$('showPass').addEventListener('change',function(){$('wpass').type=this.checked?'text':'password';});
+$('exampleBtn').addEventListener('click',function(){$('ssid').value='GuruGuest';$('wpass').value='coffee123';$('wsec').value='WPA';$('hiddenNet').checked=false;render();msg.textContent='Example loaded — replace it with your real network.';msg.className='msg ok';});
+$('copyPayload').addEventListener('click',function(){if(payload)copyText(payload,msg);});
+$('dlPng').addEventListener('click',function(){if(payload)$('qrCanvas').toBlob(function(b){saveBlob(b,'wifi-qr-gurkirat-pro.png');},'image/png');});
+$('dlJpg').addEventListener('click',function(){if(payload)$('qrCanvas').toBlob(function(b){saveBlob(b,'wifi-qr-gurkirat-pro.jpg');},'image/jpeg',0.95);});
+render();})();</script>
+</body></html>

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Video Thumbnail Extractor · example.com</title>
+<meta name="description" content="Free video thumbnail extractor by Guru: grab full-resolution JPG or PNG frames from any MP4 or WebM video. Runs in your browser, nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/video-thumbnail-extractor/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Video Thumbnail Extractor — Guru's free tools">
+<meta property="og:description" content="Free video thumbnail extractor by Guru: grab full-resolution JPG or PNG frames from any MP4 or WebM video. Runs in your browser, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/video-thumbnail-extractor/">
+<meta property="og:image" content="https://example.com/assets/og-video-thumbnail-extractor.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Video Thumbnail Extractor on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Video Thumbnail Extractor — Guru's free tools">
+<meta name="twitter:description" content="Free video thumbnail extractor by Guru: grab full-resolution JPG or PNG frames from any MP4 or WebM video. Runs in your browser, nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-video-thumbnail-extractor.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}
+audio,video{width:100%;max-width:100%;border-radius:14px;margin-top:12px;background:#000}
+audio{background:transparent}
+canvas.wave{width:100%;height:110px;display:block;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);margin-top:12px;touch-action:none}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:12px;margin-top:14px}
+.thumb{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.thumb img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#000}
+.thumb .trow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;font-weight:650;font-size:.92rem}
+.result-img{width:100%;border-radius:14px;border:1.5px solid var(--line);margin-top:12px;display:block}
+.recdot{display:inline-block;width:14px;height:14px;border-radius:50%;background:#B3261E;vertical-align:-2px;margin-right:8px;animation:gpulse 1.1s ease-in-out infinite}
+@keyframes gpulse{0%,100%{opacity:1}50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.recdot{animation:none}}
+.bigtime{font-size:2rem;font-weight:800;letter-spacing:.02em;text-align:center;margin:10px 0 2px}
+.checkrow{display:flex;flex-wrap:wrap;gap:10px 22px;margin:8px 0}.checkrow label{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:650;cursor:pointer}
+progress{width:100%;height:14px;margin-top:12px;accent-color:#6E1423}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Video Thumbnail Extractor","url":"https://example.com/tools/video-thumbnail-extractor/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.6"/><path d="m5 17 5-4 3.5 3L17 13l2 2"/></svg></span>Video <span class="accent">Thumbnail Extractor</span></h1>
+<p class="sub">Grab full-resolution photos from your video — evenly spaced thumbnails, or save the exact frame you paused on. Nothing uploaded.</p>
+<div class="panel">
+<div class="drop" id="drop" role="button" tabindex="0"><b>Tap to pick a video</b><br>or drop it here — MP4 or WebM work best<br><span id="fileInfo">Nothing picked yet</span></div>
+<input type="file" id="fileEl" hidden accept="video/*,.mp4,.webm,.mov,.m4v">
+<div id="work" hidden>
+<video id="player" controls muted playsinline preload="metadata"></video>
+<div class="row">
+<div class="field"><label class="f" for="count">How many thumbnails</label><select id="count"><option value="4">4</option><option value="8" selected>8</option><option value="12">12</option><option value="20">20</option></select></div>
+<div class="field"><label class="f" for="fmt">Save as</label><select id="fmt"><option value="jpg">JPG (smaller)</option><option value="png">PNG (sharper)</option></select></div>
+</div>
+<div class="row"><button class="btn" id="grabBtn" type="button">Grab thumbnails</button><button class="btn ghost" id="frameBtn" type="button">Save current frame</button></div>
+<progress id="prog" max="1" value="0" hidden></progress>
+<div class="thumbs" id="thumbs"></div>
+</div>
+<div class="msg" id="msg" aria-live="polite"></div>
+<p class="howto" style="text-align:left"><b>How it works:</b> thumbnails are grabbed evenly across the video at its full resolution — tap Download under the one you like. Or scrub the video to the perfect moment and tap “Save current frame”. Great for YouTube covers and sharing a moment as a photo. Some MOV/HEVC videos only open in Safari.</p>
+</div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> your file stays on your device and is processed only in this browser tab. It is never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More from the library: <a href="/tools/video-to-gif/">Video to GIF</a> · <a href="/tools/image-compressor/">Image Compressor</a> · <a href="/tools/file-converter/">File Converter</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>(function(){'use strict';
+function $(id){return document.getElementById(id)}
+function fmtT(s){if(!isFinite(s)||s<0)s=0;var m=Math.floor(s/60),ss=Math.floor(s%60);return m+':'+(ss<10?'0':'')+ss}
+function fmtB(n){return window.GPTools?GPTools.fmtBytes(n):Math.round(n/1024)+' KB'}
+function dl(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)}
+function baseName(n){return (n||'file').replace(/\.[^.]+$/,'').replace(/[^\w\- ]+/g,'').trim()||'file'}
+function wireDrop(drop,input,onFiles){
+  drop.addEventListener('click',function(){input.click()});
+  drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click()}});
+  ['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over')})});
+  ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over')})});
+  drop.addEventListener('drop',function(e){var f=e.dataTransfer&&e.dataTransfer.files;if(f&&f.length)onFiles(f)});
+  input.addEventListener('change',function(){if(input.files.length)onFiles(input.files)});
+}
+var lamePromise=null;
+function loadLame(){if(window.lamejs&&window.lamejs.Mp3Encoder)return Promise.resolve();
+  if(!lamePromise)lamePromise=new Promise(function(res,rej){var s=document.createElement('script');s.src='/tools/lame.min.js?v=20261219a';s.onload=res;s.onerror=function(){lamePromise=null;rej(new Error('Could not load the MP3 engine. Check your connection and try again.'))};document.head.appendChild(s)});
+  return lamePromise}
+async function decodeAudioFile(f){
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)throw new Error('This browser cannot decode audio.');
+  var ctx=new AC();
+  try{return await ctx.decodeAudioData(await f.arrayBuffer())}
+  catch(e){throw new Error('Could not read the sound in "'+f.name+'". This browser may not support that format — MP3, WAV, M4A and OGG work best.')}
+  finally{if(ctx.close)ctx.close()}
+}
+function sliceBuffer(buf,start,end,fadeIn,fadeOut){
+  var rate=buf.sampleRate,ch=Math.min(2,buf.numberOfChannels);
+  var s0=Math.max(0,Math.floor(start*rate)),s1=Math.min(buf.length,Math.ceil(end*rate));
+  var len=Math.max(1,s1-s0),chans=[];
+  for(var c=0;c<ch;c++){var src=buf.getChannelData(c),out=new Float32Array(len);
+    for(var i=0;i<len;i++){var v=src[s0+i],t=i/rate,dur=len/rate;
+      if(fadeIn&&t<fadeIn)v*=t/fadeIn;
+      if(fadeOut&&dur-t<fadeOut)v*=Math.max(0,(dur-t)/fadeOut);
+      out[i]=v}
+    chans.push(out)}
+  return {sampleRate:rate,numberOfChannels:ch,length:len,duration:len/rate,getChannelData:function(c){return chans[c]}};
+}
+function audioToWav(buf){
+  var ch=Math.min(2,buf.numberOfChannels),rate=buf.sampleRate,len=buf.length,chans=[];
+  for(var c=0;c<ch;c++)chans.push(buf.getChannelData(c));
+  var bytes=44+len*ch*2,out=new ArrayBuffer(bytes),dv=new DataView(out);
+  function wstr(off,s){for(var i=0;i<s.length;i++)dv.setUint8(off+i,s.charCodeAt(i))}
+  wstr(0,'RIFF');dv.setUint32(4,bytes-8,true);wstr(8,'WAVEfmt ');dv.setUint32(16,16,true);
+  dv.setUint16(20,1,true);dv.setUint16(22,ch,true);dv.setUint32(24,rate,true);
+  dv.setUint32(28,rate*ch*2,true);dv.setUint16(32,ch*2,true);dv.setUint16(34,16,true);
+  wstr(36,'data');dv.setUint32(40,len*ch*2,true);
+  var off=44;
+  for(var i=0;i<len;i++)for(var c2=0;c2<ch;c2++){var v=Math.max(-1,Math.min(1,chans[c2][i]));dv.setInt16(off,v<0?v*32768:v*32767,true);off+=2}
+  return new Blob([out],{type:'audio/wav'});
+}
+async function audioToMp3(buf,kbps,onProgress){
+  await loadLame();
+  var ch=Math.min(2,buf.numberOfChannels),rate=buf.sampleRate;
+  var enc=new window.lamejs.Mp3Encoder(ch,rate,kbps||128),parts=[];
+  function to16(data,from,to){var a=new Int16Array(to-from);for(var i=from;i<to;i++){var v=Math.max(-1,Math.min(1,data[i]));a[i-from]=v<0?v*32768:v*32767}return a}
+  var left=buf.getChannelData(0),right=ch>1?buf.getChannelData(1):null;
+  for(var i=0;i<buf.length;i+=1152){
+    var end=Math.min(buf.length,i+1152),d;
+    d=right?enc.encodeBuffer(to16(left,i,end),to16(right,i,end)):enc.encodeBuffer(to16(left,i,end));
+    if(d.length)parts.push(new Uint8Array(d));
+    if(i%230400===0){if(onProgress)onProgress(i/buf.length);await new Promise(function(r){setTimeout(r,0)})}
+  }
+  var tail=enc.flush();if(tail.length)parts.push(new Uint8Array(tail));
+  return new Blob(parts,{type:'audio/mpeg'});
+}
+function loadVideoFile(f){
+  return new Promise(function(res,rej){
+    var url=URL.createObjectURL(f),v=document.createElement('video');
+    v.muted=true;v.playsInline=true;v.preload='auto';v.src=url;
+    var to=setTimeout(function(){rej(new Error('That video is taking too long to open. Try a smaller MP4 or WebM file.'))},20000);
+    v.onloadedmetadata=function(){clearTimeout(to);res({v:v,url:url})};
+    v.onerror=function(){clearTimeout(to);URL.revokeObjectURL(url);rej(new Error('Could not open that video in this browser. MP4 and WebM work best; some MOV/HEVC files only open in Safari.'))};
+  });
+}
+function seekVideo(v,t){
+  return new Promise(function(res){
+    var done=false;
+    function ok(){if(!done){done=true;v.removeEventListener('seeked',ok);res()}}
+    v.addEventListener('seeked',ok);setTimeout(ok,1500);
+    try{v.currentTime=Math.max(0,t)}catch(e){ok()}
+  });
+}
+function gifEncode(frames,w,h,delayCs){
+  var out=[];
+  function bytes(a){for(var i=0;i<a.length;i++)out.push(a[i]&255)}
+  function str(s){for(var i=0;i<s.length;i++)out.push(s.charCodeAt(i))}
+  function u16(v){out.push(v&255,(v>>8)&255)}
+  str('GIF89a');u16(w);u16(h);bytes([0xF7,0,0]);
+  for(var i=0;i<256;i++){var r=(i>>5)&7,g=(i>>2)&7,b=i&3;bytes([r*255/7,g*255/7,b*255/3])}
+  bytes([0x21,0xFF,11]);str('NETSCAPE2.0');bytes([3,1,0,0,0]);
+  frames.forEach(function(px){
+    bytes([0x21,0xF9,4,0]);u16(delayCs);bytes([0,0]);
+    bytes([0x2C]);u16(0);u16(0);u16(w);u16(h);bytes([0]);
+    var idx=new Uint8Array(w*h);
+    for(var p=0;p<w*h;p++){var o=p*4;idx[p]=((px[o]>>5)<<5)|((px[o+1]>>5)<<2)|(px[o+2]>>6)}
+    bytes([8]);
+    var clear=256,eoi=257,dict=new Map(),codeSize=9,next=258,bitBuf=0,bitCnt=0,packed=[];
+    function emit(code){bitBuf|=code<<bitCnt;bitCnt+=codeSize;while(bitCnt>=8){packed.push(bitBuf&255);bitBuf>>=8;bitCnt-=8}}
+    emit(clear);
+    var cur=idx[0];
+    for(var p2=1;p2<idx.length;p2++){
+      var k=idx[p2],key=cur*256+k;
+      if(dict.has(key))cur=dict.get(key);
+      else{emit(cur);
+        if(next<4096){dict.set(key,next++);if(next-1>=(1<<codeSize)&&codeSize<12)codeSize++}
+        else{emit(clear);dict=new Map();next=258;codeSize=9}
+        cur=k}
+    }
+    emit(cur);emit(eoi);
+    if(bitCnt>0)packed.push(bitBuf&255);
+    for(var s2=0;s2<packed.length;s2+=255){var chunk=packed.slice(s2,s2+255);bytes([chunk.length]);bytes(chunk)}
+    bytes([0]);
+  });
+  bytes([0x3B]);
+  return new Blob([new Uint8Array(out)],{type:'image/gif'});
+}
+
+
+var msg=$('msg'),file=null,loaded=null;
+function say(t,cls){msg.textContent=t;msg.className='msg '+(cls||'')}
+wireDrop($('drop'),$('fileEl'),async function(files){
+  file=files[0];say('Opening "'+file.name+'"…');
+  try{
+    if(loaded)URL.revokeObjectURL(loaded.url);
+    loaded=await loadVideoFile(file);
+    $('player').src=loaded.url;
+    $('fileInfo').textContent=file.name+' · '+fmtB(file.size)+' · '+fmtT(loaded.v.duration)+' · '+loaded.v.videoWidth+'×'+loaded.v.videoHeight;
+    $('work').hidden=false;$('thumbs').innerHTML='';
+    say('Loaded. Grab thumbnails, or scrub to a moment and save that frame.','ok');
+  }catch(err){say(err.message,'err')}
+});
+function frameBlob(v,fmt){
+  var canvas=document.createElement('canvas');
+  canvas.width=v.videoWidth||640;canvas.height=v.videoHeight||360;
+  var ctx=canvas.getContext('2d');
+  if(fmt==='jpg'){ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height)}
+  ctx.drawImage(v,0,0);
+  return new Promise(function(res,rej){canvas.toBlob(function(b){b?res(b):rej(new Error('Could not save that frame.'))},fmt==='jpg'?'image/jpeg':'image/png',0.92)});
+}
+$('frameBtn').addEventListener('click',async function(){
+  if(!loaded){say('Pick a video first.','err');return}
+  try{
+    var fmt=$('fmt').value,blob=await frameBlob($('player'),fmt);
+    dl(blob,baseName(file.name)+'-frame-'+fmtT($('player').currentTime).replace(':','m')+'s.'+fmt);
+    say('Frame saved ('+fmtB(blob.size)+'). Check your downloads.','ok');
+  }catch(err){say(err.message,'err')}
+});
+$('grabBtn').addEventListener('click',async function(){
+  if(!loaded){say('Pick a video first.','err');return}
+  var v=loaded.v,dur=v.duration||0;
+  if(!dur||!isFinite(dur)){say('Could not read that video length.','err');return}
+  var n=parseInt($('count').value,10),fmt=$('fmt').value,btn=$('grabBtn');
+  btn.disabled=true;$('prog').hidden=false;$('prog').value=0;$('thumbs').innerHTML='';
+  try{
+    for(var i=0;i<n;i++){
+      var t=dur*(i+0.5)/n;
+      await seekVideo(v,t);
+      var blob=await frameBlob(v,fmt);
+      var card=document.createElement('div');card.className='thumb';
+      var img=document.createElement('img');img.alt='Thumbnail at '+fmtT(t);img.src=URL.createObjectURL(blob);
+      var row=document.createElement('div');row.className='trow';
+      var label=document.createElement('span');label.textContent=fmtT(t);
+      var b=document.createElement('button');b.className='btn ghost';b.type='button';b.textContent='Download';
+      (function(blob,t){b.addEventListener('click',function(){dl(blob,baseName(file.name)+'-thumb-'+fmtT(t).replace(':','m')+'s.'+fmt)})})(blob,t);
+      row.appendChild(label);row.appendChild(b);
+      card.appendChild(img);card.appendChild(row);
+      $('thumbs').appendChild(card);
+      $('prog').value=(i+1)/n;
+      say('Grabbing thumbnails — '+(i+1)+' of '+n+'…');
+    }
+    say('Done — '+n+' thumbnails at full resolution. Tap Download under the one you like.','ok');
+  }catch(err){say(err.message,'err')}
+  btn.disabled=false;$('prog').hidden=true;
+});
+
+})();</script>
+</body></html>

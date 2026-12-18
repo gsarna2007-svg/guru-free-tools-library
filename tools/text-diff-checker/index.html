@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Text Diff Checker · example.com</title>
+<meta name="description" content="Free text diff checker by Guru: compare two texts line by line and see added and removed lines highlighted. Ignore case or spacing. Nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/text-diff-checker/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Text Diff Checker — Guru's free tools">
+<meta property="og:description" content="Free text diff checker by Guru: compare two texts line by line and see added and removed lines highlighted. Ignore case or spacing. Nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/text-diff-checker/">
+<meta property="og:image" content="https://example.com/assets/og-text-diff-checker.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Text Diff Checker on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Text Diff Checker — Guru's free tools">
+<meta name="twitter:description" content="Free text diff checker by Guru: compare two texts line by line and see added and removed lines highlighted. Ignore case or spacing. Nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-text-diff-checker.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}
+textarea.big{min-height:190px}textarea.out{min-height:170px;background:var(--surface)}
+.checkrow{display:flex;flex-wrap:wrap;gap:6px 22px;margin:8px 0}.checkrow label{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:650;cursor:pointer}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.btnrow .btn{flex:1 1 150px}
+.casegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:12px 0}
+.casegrid button{min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;padding:10px;overflow-wrap:anywhere}
+.casegrid button[aria-pressed="true"]{background:#6E1423;border-color:#6E1423;color:#FFF8F3}
+.kw{margin:6px 0 0;padding-left:20px}.kw li{margin:3px 0;overflow-wrap:anywhere}
+.diffbox{border:1.5px solid var(--line);border-radius:16px;overflow:auto;max-height:520px;background:var(--paper);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.55}
+.diffbox div{padding:3px 12px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.55em}
+.diffbox .add{background:rgba(38,128,66,.16)}.diffbox .del{background:rgba(178,34,52,.15)}
+.diffbox .sign{font-weight:800;display:inline-block;width:1.2em}
+@media(max-width:640px){textarea.big{min-height:160px}.btnrow .btn{flex-basis:100%}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Text Diff Checker","url":"https://example.com/tools/text-diff-checker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library · Text tools</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M5.5 8.5 8 6l2.5 2.5M16 19V5m-2.5 11.5L16 19l2.5-2.5"/></svg></span>Text <span class="accent">Diff</span> Checker</h1>
+<p class="sub">Two versions of the same text? Paste both and see exactly which lines were added, removed or left alone.</p>
+<div class="panel"><div class="row"><div class="field"><label class="f" for="a">Original text</label><textarea class="big" id="a" placeholder="Paste the first version…"></textarea></div>
+<div class="field"><label class="f" for="b">New text</label><textarea class="big" id="b" placeholder="Paste the second version…"></textarea></div></div>
+<div class="checkrow">
+<label><input type="checkbox" id="optCase"> Ignore capital letters</label>
+<label><input type="checkbox" id="optSpace"> Ignore extra spaces</label>
+</div>
+<div class="stats" id="stats"></div>
+<div class="diffbox" id="diff" aria-label="Differences"></div>
+<div class="btnrow"><button class="btn" id="copyBtn" type="button">Copy diff report</button><button class="btn ghost" id="dlBtn" type="button">Download report .txt</button><button class="btn ghost" id="exampleBtn" type="button">Try example</button><button class="btn ghost" id="clearBtn" type="button">Clear both</button></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+<p class="howto" style="text-align:left">Green lines were added in the new text, red lines were removed. Works for essays, lists, code snippets and contract drafts — up to about 2,000 lines each side.</p></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything you type stays on your device and is processed only in this browser tab. It is never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More text tools: <a href="/tools/word-counter/">Word Counter</a> · <a href="/tools/case-converter/">Case Converter</a> · <a href="/tools/remove-duplicate-lines/">Remove Duplicate Lines</a> · <a href="/tools/lorem-ipsum-generator/">Lorem Ipsum Generator</a> · <a href="/tools/text-diff-checker/">Text Diff Checker</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>function copyText(t,msg){function done(){msg.textContent='Copied \u2713';msg.className='msg ok';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback();});}else fallback();function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){msg.textContent='Copy failed \u2014 select the text and copy it manually.';msg.className='msg err';}ta.remove();}}
+function saveText(t,name){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+(function(){'use strict';var $=function(id){return document.getElementById(id)};
+var EXA='Dear team,\nThe meeting is on Monday at 10 am.\nPlease bring your reports.\nLunch will be provided.\nSee you there,\nGuru';
+var EXB='Dear team,\nThe meeting is on Tuesday at 11 am.\nPlease bring your reports and laptops.\nSee you there,\nGuru';
+var report='';
+function norm(s){var x=s;if($('optSpace').checked)x=x.replace(/\s+/g,' ').trim();if($('optCase').checked)x=x.toLowerCase();return x;}
+function update(){var A=$('a').value?$('a').value.split('\n'):[],B=$('b').value?$('b').value.split('\n'):[];
+if(A.length>2000||B.length>2000){$('msg').textContent='That is over 2,000 lines a side — trim it down and try again.';$('msg').className='msg err';return;}
+$('msg').textContent='';$('msg').className='msg';
+var na=A.map(norm),nb=B.map(norm),n=A.length,m=B.length;
+var dp=[];for(var i=0;i<=n;i++){dp.push(new Array(m+1).fill(0));}
+for(var x=n-1;x>=0;x--)for(var y=m-1;y>=0;y--)dp[x][y]=na[x]===nb[y]?dp[x+1][y+1]+1:Math.max(dp[x+1][y],dp[x][y+1]);
+var ops=[],i2=0,j2=0;
+while(i2<n&&j2<m){if(na[i2]===nb[j2]){ops.push([' ',A[i2]]);i2++;j2++;}
+else if(dp[i2+1][j2]>=dp[i2][j2+1]){ops.push(['-',A[i2]]);i2++;}
+else{ops.push(['+',B[j2]]);j2++;}}
+while(i2<n)ops.push(['-',A[i2++]]);
+while(j2<m)ops.push(['+',B[j2++]]);
+var add=ops.filter(function(o){return o[0]==='+';}).length,del=ops.filter(function(o){return o[0]==='-';}).length,same=ops.length-add-del;
+var st=[['Lines added','+'+add],['Lines removed','−'+del],['Unchanged',same],['Match',(n||m)?Math.round(same/Math.max(n,m)*100)+'%':'—']];
+$('stats').innerHTML=st.map(function(s){return '<div class="stat"><small>'+s[0]+'</small><strong>'+s[1]+'</strong></div>';}).join('');
+$('diff').innerHTML=ops.length?ops.map(function(o){var cls=o[0]==='+'?'add':o[0]==='-'?'del':'';
+return '<div class="'+cls+'"><span class="sign">'+o[0]+'</span>'+esc(o[1]||' ')+'</div>';}).join(''):'<div>Paste text on both sides to compare.</div>';
+report='Text diff report — +'+add+' added, -'+del+' removed, '+same+' unchanged\n\n'+ops.map(function(o){return o[0]+' '+o[1];}).join('\n');}
+['a','b','optCase','optSpace'].forEach(function(id){$(id).addEventListener('input',update);$(id).addEventListener('change',update);});
+$('exampleBtn').addEventListener('click',function(){$('a').value=EXA;$('b').value=EXB;update();$('msg').textContent='Example loaded — the meeting moved and lunch disappeared.';$('msg').className='msg ok';});
+$('clearBtn').addEventListener('click',function(){$('a').value='';$('b').value='';update();$('a').focus();});
+$('copyBtn').addEventListener('click',function(){copyText(report,$('msg'));});
+$('dlBtn').addEventListener('click',function(){saveText(report,'text-diff-report.txt');});
+$('a').value=EXA;$('b').value=EXB;update();})();</script>
+</body></html>

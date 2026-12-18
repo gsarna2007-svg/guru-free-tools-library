@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Timesheet Calculator · example.com</title>
+<meta name="description" content="Free timesheet calculator by Guru: add shifts, breaks and overtime, see total hours and gross pay, copy the summary or download CSV. Nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/timesheet-calculator/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Timesheet Calculator — Guru's free tools">
+<meta property="og:description" content="Shifts, breaks, overtime and gross pay — copy or CSV download.">
+<meta property="og:url" content="https://example.com/tools/timesheet-calculator/">
+<meta property="og:image" content="https://example.com/assets/og-timesheet-calculator.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Timesheet Calculator on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Timesheet Calculator — Guru's free tools">
+<meta name="twitter:description" content="Shifts, breaks, overtime and gross pay — copy or CSV download.">
+<meta name="twitter:image" content="https://example.com/assets/og-timesheet-calculator.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}
+.entry{border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;background:var(--paper)}
+.entry .row>*{flex:1 1 120px}.entry label.f{font-size:.85rem;margin-bottom:5px}.entry .field{margin-bottom:10px}
+.del{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}
+.paper{background:#fff;color:#1A1714;border-radius:16px;border:1.5px solid #E3DAD0;padding:26px 24px;text-align:left;box-shadow:0 14px 34px rgba(26,23,20,.10);overflow-wrap:anywhere;line-height:1.65;font-size:.98rem;white-space:pre-wrap}
+.paper h2{margin:0 0 6px;font-size:1.3rem;color:#6E1423;white-space:normal}.paper h3{margin:18px 0 6px;color:#6E1423;white-space:normal}
+.bar-row{display:grid;grid-template-columns:minmax(90px,1fr) 2fr auto;gap:10px;align-items:center;margin:8px 0;text-align:left;font-size:.92rem}
+.bar{height:14px;background:var(--tint);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#6E1423,#8E1B30);border-radius:999px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--surface);box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0}.sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--burg)}
+.sig-prev{background:#fff;color:#1A1714;border:1.5px solid #E3DAD0;border-radius:16px;padding:22px;text-align:left;overflow-wrap:anywhere}
+canvas.cardcv{width:100%;height:auto;border-radius:14px;box-shadow:0 14px 34px rgba(26,23,20,.16)}
+@media(max-width:560px){.paper,.sig-prev{padding:20px 16px}.bar-row{grid-template-columns:1fr auto}.bar-row .bar{grid-column:1/-1;order:3}}
+@media print{body>*{display:none!important}.paper{position:absolute;inset:0;border:none;box-shadow:none;border-radius:0}@page{size:letter;margin:16mm}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Timesheet Calculator","url":"https://example.com/tools/timesheet-calculator/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span>Timesheet <span class="accent">Calculator</span></h1>
+<p class="sub">Add your shifts and break minutes — total hours, overtime and <b>gross pay</b> work themselves out. It opens with a made-up example week.</p>
+<div class="panel"><div class="grid">
+<div>
+<div class="row"><div class="field"><label class="f" for="name">Your name</label><input id="name" type="text" placeholder="e.g. Alex Example"></div>
+<div class="field"><label class="f" for="rate">Hourly rate</label><input id="rate" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 16.50"></div>
+<div class="field"><label class="f" for="cur">Currency</label><select id="cur"><option value="CAD">CAD $</option><option value="USD">USD $</option><option value="INR">INR ₹</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option><option value="AUD">AUD $</option></select></div></div>
+<div class="field"><label class="f" for="otRule">Overtime</label><select id="otRule"><option value="day8">After 8 hours in a day, at 1.5×</option><option value="week40">After 40 hours in the list, at 1.5×</option><option value="none">No overtime</option></select></div>
+<div id="rows"></div>
+<div class="row"><button class="btn ghost" id="addBtn" type="button">+ Add a day</button><button class="btn ghost" id="exampleBtn" type="button">Load example</button><button class="btn ghost" id="blankBtn" type="button">Start blank</button></div>
+<p class="howto" style="text-align:left">Overnight shift? If the end time is earlier than the start, it counts as finishing the next morning. Break minutes are taken off. This is gross pay before tax and deductions — check your pay stub for the final number.</p>
+</div>
+<div class="preview">
+<div class="stats">
+<div class="stat"><small>Total hours</small><strong id="stHours">0</strong></div>
+<div class="stat"><small>Regular</small><strong id="stReg">0</strong></div>
+<div class="stat"><small>Overtime</small><strong id="stOt">0</strong></div>
+<div class="stat"><small>Gross pay</small><strong id="stPay">—</strong></div>
+</div>
+<div class="paper" id="paper" aria-label="Timesheet summary"></div>
+<div class="row" style="margin-top:14px"><button class="btn" id="copyBtn" type="button">Copy summary</button><button class="btn ghost" id="csvBtn" type="button">Download CSV</button><button class="btn ghost" id="printBtn" type="button">Print / PDF</button></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+</div></div></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything you type stays on your device and is processed only in this browser tab. It is never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More office tools: <a href="/tools/timesheet-calculator/">Timesheet Calculator</a> · <a href="/tools/expense-tracker/">Expense Tracker</a> · <a href="/tools/meeting-notes-generator/">Meeting Notes</a> · <a href="/tools/business-card-maker/">Business Card Maker</a> · <a href="/tools/email-signature-generator/">Email Signature</a> · <a href="/tools/invoice-generator/">Invoice Generator</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>(function(){'use strict';
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function v(id){var e=$(id);return e?(e.value||'').trim():'';}
+function dl(name,blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},3000);}
+function dlText(name,text,type){dl(name,new Blob([text],{type:type||'text/plain;charset=utf-8'}));}
+function copyTxt(t){var m=$('msg');function done(){if(m){m.textContent='Copied ✓';m.className='msg ok';}}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback();});}else fallback();
+ function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){if(m){m.textContent='Copy did not work — select the text and copy it manually.';m.className='msg err';}}ta.remove();}}
+function money(n,cur){try{return new Intl.NumberFormat(undefined,{style:'currency',currency:cur||'CAD'}).format(n);}catch(e){return (cur||'')+' '+n.toFixed(2);}}
+function csvCell(s){s=String(s==null?'':s);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+
+var rowsEl=$('rows');
+function rowHTML(d){d=d||{};return '<div class="entry"><div class="row">'
++'<div class="field"><label class="f">Date</label><input type="date" class="r-date" value="'+esc(d.date||'')+'"></div>'
++'<div class="field"><label class="f">Start</label><input type="time" class="r-start" value="'+esc(d.start||'09:00')+'"></div>'
++'<div class="field"><label class="f">End</label><input type="time" class="r-end" value="'+esc(d.end||'17:00')+'"></div>'
++'<div class="field"><label class="f">Break (mins)</label><input type="number" class="r-break" min="0" step="5" inputmode="numeric" value="'+esc(d.brk==null?30:d.brk)+'"></div></div>'
++'<div class="row"><div class="field"><label class="f">Note (optional)</label><input type="text" class="r-note" placeholder="e.g. Closing shift" value="'+esc(d.note||'')+'"></div>'
++'<button type="button" class="del">Remove day</button></div><div class="msg r-hours"></div></div>';}
+function addRow(d){var w=document.createElement('div');w.innerHTML=rowHTML(d);var el=w.firstChild;rowsEl.appendChild(el);
+ el.querySelector('.del').addEventListener('click',function(){el.remove();render();});
+ el.querySelectorAll('input').forEach(function(i){i.addEventListener('input',render);});}
+function mins(t){if(!t)return null;var p=t.split(':');return (+p[0])*60+(+p[1]||0);}
+function calc(){var rate=parseFloat(v('rate'))||0,rule=v('otRule'),out=[],tot=0,reg=0,ot=0,running=0;
+ rowsEl.querySelectorAll('.entry').forEach(function(el){
+  var date=el.querySelector('.r-date').value,start=el.querySelector('.r-start').value,end=el.querySelector('.r-end').value,
+      brk=parseFloat(el.querySelector('.r-break').value)||0,note=el.querySelector('.r-note').value.trim();
+  var s=mins(start),e=mins(end),h=0;
+  if(s!=null&&e!=null){var d=e-s;if(d<=0)d+=1440;h=Math.max(0,(d-brk)/60);}
+  var r=h,o=0;
+  if(rule==='day8'&&h>8){r=8;o=h-8;}
+  if(rule==='week40'){var before=running;running+=h;if(running>40){o=Math.min(h,running-40);r=h-o;}}
+  tot+=h;reg+=r;ot+=o;
+  el.querySelector('.r-hours').textContent=h?('= '+h.toFixed(2)+' hours'+(o?' ('+o.toFixed(2)+' overtime)':'')):'';
+  out.push({date:date,start:start,end:end,brk:brk,note:note,hours:h,reg:r,ot:o});
+ });
+ return {rows:out,tot:tot,reg:reg,ot:ot,pay:reg*rate+ot*rate*1.5,rate:rate};}
+function summaryText(c){var lines=['Timesheet'+(v('name')?' — '+v('name'):'')];
+ c.rows.forEach(function(r){if(r.hours)lines.push((r.date||'Day')+': '+r.start+'–'+r.end+', break '+r.brk+'m = '+r.hours.toFixed(2)+'h'+(r.note?' ('+r.note+')':''));});
+ lines.push('Total: '+c.tot.toFixed(2)+'h (regular '+c.reg.toFixed(2)+'h, overtime '+c.ot.toFixed(2)+'h)');
+ if(c.rate)lines.push('Gross pay at '+money(c.rate,v('cur'))+'/h: '+money(c.pay,v('cur')));
+ return lines.join('\n');}
+function render(){var c=calc();
+ $('stHours').textContent=c.tot.toFixed(2);$('stReg').textContent=c.reg.toFixed(2);$('stOt').textContent=c.ot.toFixed(2);
+ $('stPay').textContent=c.rate?money(c.pay,v('cur')):'Add rate';
+ $('paper').innerHTML='<h2>Timesheet'+(v('name')?' — '+esc(v('name')):'')+'</h2>'+esc(summaryText(c).split('\n').slice(1).join('\n'));}
+function example(){$('name').value='Alex Example';$('rate').value='16.50';$('cur').value='CAD';$('otRule').value='day8';rowsEl.innerHTML='';
+ var today=new Date();function iso(off){var d=new Date(today);d.setDate(d.getDate()+off);return d.toISOString().slice(0,10);}
+ addRow({date:iso(-4),start:'09:00',end:'17:30',brk:30,note:'Regular shift'});
+ addRow({date:iso(-3),start:'09:00',end:'18:00',brk:30,note:'Stayed late'});
+ addRow({date:iso(-2),start:'22:00',end:'06:00',brk:30,note:'Overnight'});
+ addRow({date:iso(-1),start:'10:00',end:'14:00',brk:0,note:'Short shift'});render();}
+function blank(){$('name').value='';$('rate').value='';rowsEl.innerHTML='';addRow({date:new Date().toISOString().slice(0,10)});render();$('name').focus();}
+['name','rate','cur','otRule'].forEach(function(id){$(id).addEventListener('input',render);$(id).addEventListener('change',render);});
+$('addBtn').addEventListener('click',function(){addRow({});render();});
+$('exampleBtn').addEventListener('click',example);$('blankBtn').addEventListener('click',blank);
+$('copyBtn').addEventListener('click',function(){copyTxt(summaryText(calc()));});
+$('csvBtn').addEventListener('click',function(){var c=calc();
+ var lines=[['Date','Start','End','Break mins','Hours','Regular','Overtime','Note'].join(',')];
+ c.rows.forEach(function(r){lines.push([r.date,r.start,r.end,r.brk,r.hours.toFixed(2),r.reg.toFixed(2),r.ot.toFixed(2),csvCell(r.note)].join(','));});
+ lines.push(['Total','','','',c.tot.toFixed(2),c.reg.toFixed(2),c.ot.toFixed(2),''].join(','));
+ dlText('timesheet.csv',lines.join('\n'),'text/csv;charset=utf-8');$('msg').textContent='CSV downloaded ✓';$('msg').className='msg ok';});
+$('printBtn').addEventListener('click',function(){window.print();});
+example();
+})();</script></body></html>

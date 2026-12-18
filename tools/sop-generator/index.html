@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SOP Generator · example.com</title>
+<meta name="description" content="Free SOP generator by Guru: statement of purpose for university admission, student visa or scholarship, with optional Gemini AI writing. Example included, PDF download.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/sop-generator/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="SOP Generator — Guru's free tools">
+<meta property="og:description" content="Write a statement of purpose for admission, visa or scholarship. Optional Gemini AI, PDF download.">
+<meta property="og:url" content="https://example.com/tools/sop-generator/">
+<meta property="og:image" content="https://example.com/assets/og-sop-generator.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="SOP Generator on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="SOP Generator — Guru's free tools">
+<meta name="twitter:description" content="Write a statement of purpose for admission, visa or scholarship. Optional Gemini AI, PDF download.">
+<meta name="twitter:image" content="https://example.com/assets/og-sop-generator.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>
+.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}
+textarea{width:100%;min-height:64px;resize:vertical}
+.paper{background:#fff;color:#1A1714;border-radius:16px;border:1.5px solid #E3DAD0;padding:26px 24px;text-align:left;box-shadow:0 14px 34px rgba(26,23,20,.10);overflow-wrap:anywhere;line-height:1.65;font-size:.98rem;white-space:pre-wrap}
+.paper h2{margin:0 0 14px;font-size:1.25rem;color:#6E1423;white-space:normal}
+.ai-box{border:1.5px dashed var(--line);border-radius:16px;padding:16px;margin-top:16px;text-align:left}
+.ai-box label{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;line-height:1.5;cursor:pointer}
+.ai-box input[type=checkbox]{width:24px;height:24px;flex:none;margin-top:2px}
+.hl-card{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;text-align:left}
+.hl-card p{margin:0;flex:1;line-height:1.5;overflow-wrap:anywhere}
+.hl-card .meta{font-size:.75rem;color:var(--muted);white-space:nowrap}
+.hl-copy{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;cursor:pointer;flex:none}
+@media(max-width:560px){.paper{padding:20px 16px}.hl-card{flex-wrap:wrap}}
+@media print{body>*{display:none!important}.paper{position:absolute;inset:0;border:none;box-shadow:none;border-radius:0}@page{size:letter;margin:16mm}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SOP Generator","url":"https://example.com/tools/sop-generator/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>SOP <span class="accent">Generator</span> <span class="ai-badge" aria-label="AI powered">✨ AI</span></h1>
+<p class="sub">Write a <b>Statement of Purpose</b> for university admission, a student visa, a scholarship or a program application. Fill your true details, get a clean draft on your device — or switch on optional <b>Gemini AI</b> writing. It opens with a made-up example.</p>
+<div class="panel"><div class="grid">
+<div>
+<div class="row"><div class="field"><label class="f" for="purpose">Purpose</label><select id="purpose"><option>University admission</option><option>Student visa</option><option>Scholarship</option><option>College program</option><option>Research program</option><option>Job / internship</option></select></div>
+<div class="field"><label class="f" for="country">Country</label><input id="country" type="text" placeholder="e.g. Canada"></div></div>
+<div class="field"><label class="f" for="program">University / program you are applying to</label><input id="program" type="text" placeholder="e.g. Bachelor of Commerce, Mount Allison University"></div>
+<div class="field"><label class="f" for="background">Your background (education, subjects, results)</label><textarea id="background" rows="3" placeholder="Only true facts — the tool will not invent any."></textarea></div>
+<div class="field"><label class="f" for="experience">Experience, projects or achievements</label><textarea id="experience" rows="3"></textarea></div>
+<div class="field"><label class="f" for="why">Why this program / country?</label><textarea id="why" rows="3"></textarea></div>
+<div class="field"><label class="f" for="goals">Future goals after this</label><textarea id="goals" rows="2"></textarea></div>
+<div class="row"><div class="field"><label class="f" for="words">Length</label><select id="words"><option value="500">About 500 words</option><option value="800" selected>About 800 words</option><option value="1000">About 1,000 words</option></select></div>
+<div class="field"><label class="f" for="tone">Tone</label><select id="tone"><option>Formal</option><option>Personal</option><option>Confident</option></select></div></div>
+<div class="row"><button class="btn ghost" id="exampleBtn" type="button">Load example</button><button class="btn ghost" id="blankBtn" type="button">Start blank</button></div>
+<div class="ai-box">
+<p style="margin:0 0 10px"><b>✨ Optional Gemini AI writing</b><br><span style="color:var(--muted);font-size:.9rem">This tool uses <b>Google Gemini</b> when AI is switched on. The normal generator above runs on your device and sends nothing. If you tick the box and tap the AI button, only the fields above (purpose, country, program, background, experience, why, goals, length, tone) are sent through my server to Google to write a better draft. On Google's free tier, Google may use submitted content to improve its products and human reviewers may read it — do not send sensitive or confidential information. 18+ only, and do not use the AI button from the EEA, Switzerland or UK. Details in <a href="/privacy/">Privacy</a> and <a href="/terms/">Terms</a>.</span></p>
+<p style="margin:0 0 10px"><b>Free AI limit:</b> 3 Gemini tries per person in this tool every 24 hours. Resume Builder and Cover Letter each have their own separate 3 tries. The on-device generator is unlimited.</p>
+<label><input type="checkbox" id="aiConsent"><span>I am 18 or older, I am not in the EEA/Switzerland/UK, and I agree to send the fields above to Google Gemini.</span></label>
+<input type="text" id="website2" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<button class="btn" id="aiBtn" type="button" style="width:100%;margin-top:12px">✨ Write with Gemini AI</button>
+<div class="msg" id="aiMsg" aria-live="polite"></div>
+</div>
+</div>
+<div class="preview">
+<div class="paper" id="paper" aria-label="SOP preview"></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+<div class="row" style="margin-top:14px"><button class="btn" id="dlPdf" type="button">Download PDF</button><button class="btn ghost" id="copyBtn" type="button">Copy text</button><button class="btn ghost" id="dlTxt" type="button">Download .txt</button></div>
+<p class="howto" style="text-align:left">Download PDF opens your print screen — choose “Save as PDF”. Read every line before you submit: an SOP must be <b>your</b> true story. Remove anything that is not true, and check the university or visa office word limit.</p>
+</div></div></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> the normal generator runs in this browser tab — nothing is uploaded, used, shared or sold. The only exception is the optional Gemini AI button, which sends the fields listed above to Google only after you tick consent and tap it.</span></div>
+<p class="howto">More from the library: <a href="/tools/resume-builder/">Resume Builder</a> · <a href="/tools/leave-application/">Leave Application</a> · <a href="/tools/linkedin-headline-generator/">LinkedIn Headline Generator</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function v(id){return ($(id).value||'').trim();}
+function dl(name,text){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);}
+function copyTxt(t,msgEl){if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){msgEl.textContent='Copied ✓';msgEl.className='msg ok';});}
+
+var aiText='';
+function sentence(s){s=s.replace(/\s+/g,' ').trim();if(!s)return '';return /[.!?]$/.test(s)?s:s+'.';}
+function build(){
+  if(aiText)return aiText;
+  var purpose=v('purpose'),country=v('country')||'my chosen country',program=v('program')||'this program';
+  var parts=[];
+  parts.push('Statement of Purpose');
+  parts.push('I am applying for '+program+' in '+country+'. '+(purpose==='Student visa'
+    ? 'My purpose is clear: I want to study this program seriously, follow every condition of my visa, and build skills that will help my future career.'
+    : 'This is not a random choice. It connects with what I have studied so far and with the direction I want my career to take.'));
+  if(v('background'))parts.push(sentence(v('background'))+' This foundation taught me how to study with discipline, ask better questions, and finish what I start.');
+  if(v('experience'))parts.push(sentence(v('experience'))+' These experiences showed me the practical side of the subject, not only the theory in books.');
+  if(v('why'))parts.push(sentence(v('why'))+' I have compared my options, and this program fits my goals, my budget and the way I learn best.');
+  else parts.push('I chose this program because its subjects match my interests and because studying in '+country+' will expose me to a new culture, new teaching methods and people from different backgrounds.');
+  if(v('goals'))parts.push(sentence(v('goals'))+' I understand that reaching this goal needs consistent work, and I am ready for it.');
+  parts.push('I know that studying abroad is a big responsibility for me and my family. I will attend classes regularly, respect the rules of the institution and the country, and use this opportunity honestly and fully. Thank you for considering my application.');
+  return parts.join('\n\n');
+}
+function render(){
+  var t=build();
+  $('paper').innerHTML='<h2>Statement of Purpose</h2>'+esc(t.replace(/^Statement of Purpose\n\n/,''));
+  var n=t.split(/\s+/).filter(Boolean).length;
+  $('msg').textContent=n+' words (target about '+v('words')+'). Add your true details on the left to make it yours.';
+  $('msg').className='msg ok';
+}
+function example(){
+  aiText='';
+  $('purpose').value='University admission';$('country').value='Canada';
+  $('program').value='Bachelor of Commerce at Example University';
+  $('background').value='I completed my school education with commerce subjects including accounts, business studies and economics, and I scored well in mathematics';
+  $('experience').value='I helped with social media marketing for a family business and grew its Instagram following through regular posting and customer replies';
+  $('why').value='I want to learn how real businesses work — marketing, accounting and management together — and Canada offers practical teaching with a multicultural classroom';
+  $('goals').value='After graduating, my long-term goal is to build a business of my own, starting by learning inside an established company first';
+  render();
+}
+function blank(){aiText='';['country','program','background','experience','why','goals'].forEach(function(id){$(id).value='';});render();$('program').focus();}
+['purpose','country','program','background','experience','why','goals','words','tone'].forEach(function(id){
+  $(id).addEventListener('input',function(){aiText='';render();});$(id).addEventListener('change',function(){aiText='';render();});
+});
+$('exampleBtn').addEventListener('click',example);
+$('blankBtn').addEventListener('click',blank);
+$('dlPdf').addEventListener('click',function(){window.print();});
+$('copyBtn').addEventListener('click',function(){copyTxt(build(),$('msg'));});
+$('dlTxt').addEventListener('click',function(){dl('statement-of-purpose.txt',build());});
+var aiToken='';
+fetch('ai.php',{cache:'no-store'}).then(function(r){return r.json();}).then(function(s){
+  aiToken=s.token||'';
+  if(!s.enabled){$('aiMsg').textContent='Gemini AI is not switched on yet — the on-device generator still works.';}
+}).catch(function(){});
+$('aiBtn').addEventListener('click',function(){
+  if(!$('aiConsent').checked){$('aiMsg').textContent='Please tick the consent box first.';$('aiMsg').className='msg err';return;}
+  var btn=$('aiBtn');btn.disabled=true;btn.textContent='Writing…';
+  fetch('ai.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+    consent:true,token:aiToken,website2:$('website2').value,
+    content:{purpose:v('purpose'),country:v('country'),program:v('program'),background:v('background'),experience:v('experience'),why:v('why'),goals:v('goals'),words:v('words'),tone:v('tone')}
+  })}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});}).then(function(res){
+    if(res.j.token)aiToken=res.j.token;
+    if(res.ok&&res.j.result&&res.j.result.text){aiText=res.j.result.text;render();$('aiMsg').textContent='AI draft ready — read it carefully and remove anything untrue.';$('aiMsg').className='msg ok';}
+    else{$('aiMsg').textContent=res.j.error||'AI request failed. The on-device generator still works.';$('aiMsg').className='msg err';}
+  }).catch(function(){$('aiMsg').textContent='AI could not be reached. The on-device generator still works.';$('aiMsg').className='msg err';})
+  .finally(function(){btn.disabled=false;btn.textContent='✨ Write with Gemini AI';});
+});
+example();
+})();</script></body></html>

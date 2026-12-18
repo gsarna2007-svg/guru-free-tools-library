@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Timetable Maker · example.com</title>
+<meta name="description" content="Free timetable maker by Guru: add classes, see a colour week grid, print it, download CSV, or add it to Google/Apple Calendar as a weekly .ics file. Nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/timetable-maker/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Timetable Maker — Guru's free tools">
+<meta property="og:description" content="Colour week timetable you can print or add to your calendar.">
+<meta property="og:url" content="https://example.com/tools/timetable-maker/">
+<meta property="og:image" content="https://example.com/assets/og-timetable-maker.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Timetable Maker on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Timetable Maker — Guru's free tools">
+<meta name="twitter:description" content="Colour week timetable you can print or add to your calendar.">
+<meta name="twitter:image" content="https://example.com/assets/og-timetable-maker.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}
+textarea{width:100%;min-height:64px;resize:vertical}
+.out-card{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;text-align:left}
+.out-card h3{margin:0 0 6px;font-size:.95rem;color:#6E1423}
+.out-card p{margin:0;line-height:1.6;overflow-wrap:anywhere}
+.mini{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;cursor:pointer}
+.mini:hover{border-color:#6E1423}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+@media(max-width:560px){.btnrow .btn,.btnrow .mini{flex:1}}
+.tt-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:16px;border:1.5px solid var(--line);border-radius:16px}
+table.tt{border-collapse:collapse;width:100%;min-width:720px;background:var(--surface)}
+table.tt th,table.tt td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left;font-size:.88rem;min-width:118px}
+table.tt th{background:#6E1423;color:#FFF8F3;font-size:.92rem}
+table.tt td.time{font-weight:800;white-space:nowrap;min-width:86px}
+.tt-block{border-radius:10px;padding:8px;color:#FFF8F3;margin-bottom:6px;line-height:1.35}
+.tt-block b{display:block}
+.tt-block span{opacity:.88;font-size:.8rem}
+#printArea{display:none}
+@media print{body>*{display:none!important}#printArea{display:block!important}table.tt{min-width:0}table.tt th{background:#6E1423!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.tt-block{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Timetable Maker","url":"https://example.com/tools/timetable-maker/","applicationCategory":"EducationApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></span>Timetable <span class="accent">Maker</span></h1>
+<p class="sub">Add your classes and get a <b>colour week grid</b> to print — or send it to your calendar so it repeats every week. It opens with an example.</p>
+<div class="panel">
+<div class="grid"><div>
+<div class="field"><label class="f" for="ttTitle">Timetable title</label><input id="ttTitle" type="text" placeholder="e.g. My class timetable"></div>
+<div class="field"><label class="f" for="subject">Subject / class</label><input id="subject" type="text" placeholder="e.g. Accounting 101"></div>
+<div class="row"><div class="field"><label class="f" for="day">Day</label><select id="day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div>
+<div class="field"><label class="f" for="start">Starts</label><input id="start" type="time" value="09:00"></div>
+<div class="field"><label class="f" for="end">Ends</label><input id="end" type="time" value="10:00"></div></div>
+<div class="row"><div class="field"><label class="f" for="room">Room / place (optional)</label><input id="room" type="text" placeholder="e.g. Room 204"></div>
+<div class="field"><label class="f" for="teacher">Teacher (optional)</label><input id="teacher" type="text" placeholder="e.g. Prof. Lee"></div>
+<div class="field"><label class="f" for="colour">Colour</label><input id="colour" type="color" value="#6E1423" style="height:52px;padding:6px"></div></div>
+<div class="btnrow"><button class="btn" id="addEntry" type="button">＋ Add to timetable</button><button class="btn ghost" id="exampleBtn" type="button">Load example</button><button class="btn ghost" id="blankBtn" type="button">Start blank</button></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+<h2 style="font-size:1.05rem;text-align:left;margin:18px 0 8px">Your classes <span id="entryCount"></span></h2>
+<div id="entryList"></div>
+</div>
+<div>
+<div class="btnrow" style="margin:0 0 10px"><button class="btn" id="printBtn" type="button">Print / save PDF</button><button class="mini" id="icsBtn" type="button">Add to calendar (.ics)</button><button class="mini" id="csvBtn" type="button">Download CSV</button></div>
+<p class="howto" style="text-align:left">Your timetable saves automatically in this browser. The calendar file repeats every week — import it into Google Calendar, Apple Calendar or Outlook.</p>
+</div></div>
+<div class="tt-scroll"><div id="ttGrid"></div></div>
+</div>
+<div id="printArea" aria-hidden="true"></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything you type stays on your device and is processed only in this browser tab. It is never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More from the library: <a href="/tools/citation-generator/">Citation Generator</a> · <a href="/tools/flashcard-maker/">Flashcard Maker</a> · <a href="/tools/leave-application/">Leave Application</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>(function(){
+'use strict';var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+var DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+var tt={title:'',entries:[]};
+try{var s=JSON.parse(localStorage.getItem('gp-timetable')||'null');if(s&&s.entries)tt=s}catch(e){}
+function save(){try{localStorage.setItem('gp-timetable',JSON.stringify(tt))}catch(e){}}
+function msg(t,ok){$('msg').textContent=t;$('msg').className='msg '+(ok?'ok':'')}
+function mins(t){var p=(t||'0:0').split(':');return (+p[0])*60+(+p[1]||0)}
+function fmt(t){var p=(t||'').split(':');var h=+p[0],m=p[1]||'00';var ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+m+' '+ap}
+function usedDays(){return DAYS.filter(function(d){return tt.entries.some(function(e){return e.day===d})})}
+function gridHTML(){
+ if(!tt.entries.length)return '<p class="howto" style="padding:18px">No classes yet — add one above, or load the example timetable.</p>';
+ var days=usedDays();
+ var times=[];tt.entries.forEach(function(e){if(times.indexOf(e.start)<0)times.push(e.start)});
+ times.sort(function(a,b){return mins(a)-mins(b)});
+ var html='<table class="tt"><thead><tr><th>Time</th>'+days.map(function(d){return '<th>'+d+'</th>'}).join('')+'</tr></thead><tbody>';
+ times.forEach(function(t){
+  html+='<tr><td class="time">'+fmt(t)+'</td>'+days.map(function(d){
+   var cell=tt.entries.filter(function(e){return e.day===d&&e.start===t});
+   return '<td>'+cell.map(function(e){
+    return '<div class="tt-block" style="background:'+esc(e.colour||'#6E1423')+'"><b>'+esc(e.subject)+'</b><span>'+fmt(e.start)+'–'+fmt(e.end)+(e.room?'<br>'+esc(e.room):'')+(e.teacher?'<br>'+esc(e.teacher):'')+'</span></div>'}).join('')+'</td>'}).join('')+'</tr>'});
+ return html+'</tbody></table>';
+}
+function render(){
+ $('ttTitle').value=tt.title||'';
+ $('entryCount').textContent=tt.entries.length?'('+tt.entries.length+')':'';
+ var sorted=tt.entries.slice().sort(function(a,b){return DAYS.indexOf(a.day)-DAYS.indexOf(b.day)||mins(a.start)-mins(b.start)});
+ $('entryList').innerHTML=sorted.length?sorted.map(function(e){
+  var i=tt.entries.indexOf(e);
+  return '<div class="out-card"><p><b>'+esc(e.subject)+'</b> — '+e.day+' '+fmt(e.start)+'–'+fmt(e.end)+(e.room?' · '+esc(e.room):'')+'</p><div class="btnrow"><button type="button" class="mini" data-del="'+i+'">Remove</button></div></div>'}).join('')
+ :'<p class="howto" style="text-align:left">Nothing here yet.</p>';
+ $('entryList').querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){
+  tt.entries.splice(+b.dataset.del,1);save();render()})});
+ $('ttGrid').innerHTML=gridHTML();
+}
+$('addEntry').addEventListener('click',function(){
+ var subject=$('subject').value.trim();
+ if(!subject){msg('Type the subject first.');return}
+ if(mins($('end').value)<=mins($('start').value)){msg('The end time must be after the start time.');return}
+ tt.title=$('ttTitle').value.trim();
+ tt.entries.push({subject:subject,day:$('day').value,start:$('start').value,end:$('end').value,
+  room:$('room').value.trim(),teacher:$('teacher').value.trim(),colour:$('colour').value});
+ save();render();msg(subject+' added on '+$('day').value+' ✓',true);$('subject').value='';$('subject').focus()});
+$('ttTitle').addEventListener('input',function(){tt.title=$('ttTitle').value.trim();save()});
+function example(){tt={title:'My class timetable',entries:[
+ {subject:'Accounting 101',day:'Monday',start:'09:00',end:'10:30',room:'Room 204',teacher:'Prof. Lee',colour:'#6E1423'},
+ {subject:'Marketing Basics',day:'Monday',start:'11:00',end:'12:30',room:'Room 118',teacher:'',colour:'#8E1B30'},
+ {subject:'French',day:'Tuesday',start:'10:00',end:'11:00',room:'Language lab',teacher:'Mme Roy',colour:'#2E5E4E'},
+ {subject:'Economics',day:'Wednesday',start:'09:00',end:'10:30',room:'Room 204',teacher:'Prof. Lee',colour:'#6E1423'},
+ {subject:'Business Math',day:'Thursday',start:'13:00',end:'14:30',room:'Room 310',teacher:'',colour:'#5B4A8A'},
+ {subject:'French',day:'Friday',start:'10:00',end:'11:00',room:'Language lab',teacher:'Mme Roy',colour:'#2E5E4E'}]};
+ save();render();msg('Example timetable loaded — change it to your classes.',true)}
+$('exampleBtn').addEventListener('click',example);
+$('blankBtn').addEventListener('click',function(){tt={title:'',entries:[]};save();render();$('ttTitle').focus()});
+$('printBtn').addEventListener('click',function(){
+ $('printArea').innerHTML='<h1>'+esc(tt.title||'My timetable')+'</h1>'+gridHTML()+'<p>Made free at example.com/tools/timetable-maker/</p>';
+ window.print()});
+function dl(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+$('csvBtn').addEventListener('click',function(){
+ var rows=[['Subject','Day','Start','End','Room','Teacher']].concat(tt.entries.map(function(e){
+  return [e.subject,e.day,e.start,e.end,e.room,e.teacher]}));
+ dl('timetable.csv',rows.map(function(r){return r.map(function(c){return '"'+String(c||'').replace(/"/g,'""')+'"'}).join(',')}).join('\n'),'text/csv')});
+$('icsBtn').addEventListener('click',function(){
+ if(!tt.entries.length){msg('Add at least one class first.');return}
+ var BY=['MO','TU','WE','TH','FR','SA','SU'];
+ var now=new Date();var monday=new Date(now);var shift=(now.getDay()+6)%7;monday.setDate(now.getDate()-shift);
+ function stamp(d,t){var p=t.split(':');var x=new Date(d);x.setHours(+p[0],+p[1]||0,0,0);
+  function z(n){return (n<10?'0':'')+n}
+  return x.getFullYear()+z(x.getMonth()+1)+z(x.getDate())+'T'+z(x.getHours())+z(x.getMinutes())+'00'}
+ var lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//example.com//Timetable Maker//EN'];
+ tt.entries.forEach(function(e,i){
+  var d=new Date(monday);d.setDate(monday.getDate()+DAYS.indexOf(e.day));
+  lines.push('BEGIN:VEVENT','UID:gp-tt-'+i+'-'+Date.now()+'@example.com','DTSTAMP:'+stamp(now,now.getHours()+':'+now.getMinutes()),
+   'DTSTART:'+stamp(d,e.start),'DTEND:'+stamp(d,e.end),'RRULE:FREQ=WEEKLY;BYDAY='+BY[DAYS.indexOf(e.day)],
+   'SUMMARY:'+e.subject.replace(/,/g,'\\,'),'LOCATION:'+(e.room||'').replace(/,/g,'\\,'),
+   'DESCRIPTION:'+(e.teacher?'Teacher: '+e.teacher:'').replace(/,/g,'\\,'),'END:VEVENT')});
+ lines.push('END:VCALENDAR');
+ dl('timetable.ics',lines.join('\r\n'),'text/calendar');
+ msg('Calendar file downloaded — import it and your classes repeat every week.',true)});
+if(!tt.entries.length)example();else render();
+})();</script></body></html>

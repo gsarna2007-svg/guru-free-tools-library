@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study Timer · example.com</title>
+<meta name="description" content="Free Pomodoro study timer by Guru: 25/5 and 50/10 presets or your own focus and break lengths, rounds, gentle beep, session counter. Works on phone, nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/study-timer/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Study Timer — Guru's free tools">
+<meta property="og:description" content="Free Pomodoro study timer by Guru: 25/5 and 50/10 presets or your own focus and break lengths, rounds, gentle beep, session counter. Works on phone, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/study-timer/">
+<meta property="og:image" content="https://example.com/assets/og-study-timer.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Study Timer on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Study Timer — Guru's free tools">
+<meta name="twitter:description" content="Free Pomodoro study timer by Guru: 25/5 and 50/10 presets or your own focus and break lengths, rounds, gentle beep, session counter. Works on phone, nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-study-timer.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}
+.result{margin-top:16px;background:var(--tint,#EFE7DD);border:1.5px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+.result .big{font-size:clamp(2rem,8vw,3.2rem);font-weight:900;color:var(--burg);line-height:1.05;overflow-wrap:anywhere}
+.result p{margin:8px 0 0;color:var(--muted);font-weight:650}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px;margin-top:14px}
+.stat{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.35rem;color:var(--burg)} .stat span{color:var(--muted);font-size:.9rem;font-weight:650}
+.course{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr) minmax(0,.9fr) auto;gap:8px;margin-bottom:10px;align-items:end}
+.course .btn{min-height:52px;padding:0 14px}
+@media(max-width:640px){.course{grid-template-columns:minmax(0,1fr) minmax(0,.6fr)}.course .gradef{grid-column:1}.course .rm{grid-column:2}}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.seg button{min-height:48px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--burg);border-color:var(--burg);color:#FFF8F3}
+.timerface{font-size:clamp(3.4rem,16vw,6rem);font-weight:900;text-align:center;color:var(--burg);line-height:1;font-variant-numeric:tabular-nums;margin:10px 0}
+.progress{height:14px;border-radius:999px;background:var(--tint,#EFE7DD);overflow:hidden;border:1.5px solid var(--line)}
+.progress i{display:block;height:100%;width:0;background:var(--burg);border-radius:999px;transition:width .3s linear}
+.passage{font-size:1.15rem;line-height:1.75;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:16px;overflow-wrap:anywhere}
+.passage .ok{color:#1E7B34}.passage .bad{color:#B3261E;background:rgba(179,38,30,.12);border-radius:3px}
+.passage .cur{border-bottom:3px solid var(--burg)}
+textarea.typebox{width:100%;min-height:110px;font-size:16px}
+@media(max-width:640px){.row .btn{flex:1 1 100%}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Study Timer","url":"https://example.com/tools/study-timer/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9.5 2.5h5M12 2.5V5"/></svg></span>Study <span class="accent">Timer</span></h1>
+<p class="sub">A Pomodoro timer for study sessions: focus, break, repeat. Presets for 25/5 and 50/10, or set your own lengths and rounds.</p>
+<div class="panel"><div class="seg" id="presets" role="group" aria-label="Timer presets">
+<button type="button" data-f="25" data-b="5" aria-pressed="true">25 / 5 Pomodoro</button>
+<button type="button" data-f="50" data-b="10" aria-pressed="false">50 / 10 Deep work</button>
+<button type="button" data-f="15" data-b="3" aria-pressed="false">15 / 3 Quick</button></div>
+<div class="row"><div class="field"><label class="f" for="focusMin">Focus (minutes)</label><input type="number" id="focusMin" min="1" max="180" value="25" inputmode="numeric"></div>
+<div class="field"><label class="f" for="breakMin">Break (minutes)</label><input type="number" id="breakMin" min="1" max="60" value="5" inputmode="numeric"></div>
+<div class="field"><label class="f" for="rounds">Rounds</label><input type="number" id="rounds" min="1" max="12" value="4" inputmode="numeric"></div></div>
+<p class="howto" id="phaseLabel" style="text-align:center;font-weight:850">Ready — focus round 1 of 4</p>
+<div class="timerface" id="face" aria-live="off">25:00</div>
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+<div class="row" style="margin-top:16px"><button class="btn" id="startBtn" type="button">Start focus</button><button class="btn ghost" id="resetBtn" type="button">Reset</button><button class="btn ghost" id="exampleBtn" type="button">Try example</button></div>
+<div class="stats"><div class="stat"><b id="stToday">0</b><span>focus sessions today</span></div><div class="stat"><b id="stTotal">0</b><span>focus sessions total</span></div><div class="stat"><b id="stRound">1 / 4</b><span>round</span></div></div>
+<p class="howto" style="text-align:left">A gentle beep plays when focus or break time ends (sound starts after you tap Start). Session counts are saved only on this device.</p></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything you type stays on your device and is processed only in this browser tab. It is never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More calculators &amp; student tools: <a href="/tools/gpa-calculator/">GPA Calculator</a> · <a href="/tools/percentage-calculator/">Percentage Calculator</a> · <a href="/tools/age-calculator/">Age Calculator</a> · <a href="/tools/bmi-calculator/">BMI Calculator</a> · <a href="/tools/typing-speed-test/">Typing Speed Test</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>(function(){'use strict';var $=function(id){return document.getElementById(id)};
+var phase='focus',round=1,total=25*60,left=total,timer=null,endAt=0,running=false,actx=null;
+var KEY='gp-study-sessions';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+function todayKey(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function counts(){var s=load();$('stToday').textContent=s[todayKey()]||0;$('stTotal').textContent=s.total||0}
+function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+[880,1174].forEach(function(f,i){var o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.type='sine';
+g.gain.setValueAtTime(.0001,actx.currentTime+i*.25);g.gain.exponentialRampToValueAtTime(.25,actx.currentTime+i*.25+.03);
+g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+i*.25+.45);o.connect(g);g.connect(actx.destination);
+o.start(actx.currentTime+i*.25);o.stop(actx.currentTime+i*.25+.5)});}catch(e){}}
+function fmt(s){s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function rounds(){return Math.max(1,Math.min(12,parseInt($('rounds').value,10)||4))}
+function draw(){$('face').textContent=fmt(left);
+$('bar').style.width=(total>0?(100*(1-left/total)):0)+'%';
+$('stRound').textContent=round+' / '+rounds();
+$('phaseLabel').textContent=(phase==='focus'?'🎯 Focus':'☕ Break')+' — round '+round+' of '+rounds()+(running?'':' (paused)');
+document.title=fmt(left)+' · '+(phase==='focus'?'Focus':'Break')+' · Study Timer';}
+function setPhase(p){phase=p;total=(p==='focus'?parseFloat($('focusMin').value):parseFloat($('breakMin').value))*60;
+if(!(total>0))total=p==='focus'?1500:300;left=total;draw();}
+function stop(){running=false;clearInterval(timer);timer=null;$('startBtn').textContent='Start '+(phase==='focus'?'focus':'break');draw();}
+function finish(){beep();
+if(phase==='focus'){var s=load();s[todayKey()]=(s[todayKey()]||0)+1;s.total=(s.total||0)+1;save(s);counts();
+if(round>=rounds()){stop();setPhase('focus');round=1;draw();$('phaseLabel').textContent='🎉 All rounds done — nice work!';$('startBtn').textContent='Start focus';return}
+setPhase('break');}
+else{round++;setPhase('focus');}
+endAt=Date.now()+left*1000;$('startBtn').textContent='Pause';draw();}
+function tick(){left=(endAt-Date.now())/1000;if(left<=0){left=0;draw();finish();return}draw();}
+$('startBtn').addEventListener('click',function(){
+if(running){left=Math.max(0,(endAt-Date.now())/1000);stop();return}
+running=true;endAt=Date.now()+left*1000;timer=setInterval(tick,250);$('startBtn').textContent='Pause';draw();});
+$('resetBtn').addEventListener('click',function(){stop();round=1;setPhase('focus');$('startBtn').textContent='Start focus';});
+document.querySelectorAll('#presets button').forEach(function(x){x.addEventListener('click',function(){
+document.querySelectorAll('#presets button').forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});
+$('focusMin').value=x.dataset.f;$('breakMin').value=x.dataset.b;stop();round=1;setPhase('focus');$('startBtn').textContent='Start focus';})});
+['focusMin','breakMin','rounds'].forEach(function(id){$(id).addEventListener('change',function(){if(!running){round=1;setPhase('focus');$('startBtn').textContent='Start focus';}})});
+$('exampleBtn').addEventListener('click',function(){document.querySelector('[data-f="25"]').click();$('rounds').value=4;round=1;setPhase('focus');$('startBtn').focus();});
+counts();setPhase('focus');})();</script>
+</body></html>

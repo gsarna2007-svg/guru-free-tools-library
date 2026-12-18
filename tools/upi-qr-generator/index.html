@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UPI QR Code Generator · example.com</title>
+<meta name="description" content="Free UPI QR code generator by Guru: your UPI ID, name and optional amount in a scannable code for GPay, PhonePe and Paytm. Nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/upi-qr-generator/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="UPI QR Code Generator — Guru's free tools">
+<meta property="og:description" content="Free UPI QR code generator by Guru: your UPI ID, name and optional amount in a scannable code for GPay, PhonePe and Paytm. Nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/upi-qr-generator/">
+<meta property="og:image" content="https://example.com/assets/og-upi-qr-generator.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="UPI QR Code Generator on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="UPI QR Code Generator — Guru's free tools">
+<meta name="twitter:description" content="Free UPI QR code generator by Guru: your UPI ID, name and optional amount in a scannable code for GPay, PhonePe and Paytm. Nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-upi-qr-generator.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}canvas.qrprev{width:min(100%,380px);height:auto;display:block;margin:0 auto;border-radius:18px;border:1.5px solid var(--line);background:#fff}textarea.code{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;word-break:break-all}.checkrow{display:flex;flex-wrap:wrap;gap:10px 22px;margin:8px 0}.checkrow label{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:650;cursor:pointer}.pwlist{display:grid;gap:10px;margin-top:14px}.pwrow{display:flex;gap:10px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}.pwrow code{flex:1;min-width:0;word-break:break-all;font-size:15px}@media(max-width:640px){.pwrow{flex-wrap:wrap}.pwrow code{flex-basis:100%}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"UPI QR Code Generator","url":"https://example.com/tools/upi-qr-generator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></span>UPI QR Code <span class="accent">Generator</span></h1>
+<p class="sub">For shops, freelancers and market stalls in India: enter your UPI ID, add an amount if you like, and download a code customers can scan with GPay, PhonePe, Paytm or any UPI app.</p>
+<div class="panel"><div class="grid"><div>
+<div class="field"><label class="f" for="upiId">Your UPI ID (VPA)</label><input id="upiId" value="gurkirat@okhdfcbank" autocomplete="off" spellcheck="false" placeholder="yourname@okbank"></div>
+<div class="field"><label class="f" for="upiName">Name shown to payer</label><input id="upiName" value="Gurkirat Sarna" autocomplete="name"></div>
+<div class="row"><div class="field"><label class="f" for="upiAmt">Amount ₹ <small>(optional)</small></label><input id="upiAmt" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Leave blank = any amount"></div>
+<div class="field"><label class="f" for="upiNote">Note <small>(optional)</small></label><input id="upiNote" placeholder="e.g. Invoice 12"></div></div>
+<div class="field"><label class="f" for="linkOut">UPI payment link</label><textarea id="linkOut" class="code" rows="2" readonly></textarea></div>
+<div class="row"><button class="btn ghost" id="copyLink" type="button">Copy payment link</button><button class="btn ghost" id="exampleBtn" type="button">Try example</button></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+<p class="howto" style="text-align:left">⚠ Check the UPI ID letter by letter and test with a ₹1 payment first. Receiving money never needs your UPI PIN or an OTP — never share those with anyone.</p>
+</div><div class="preview"><canvas id="qrCanvas" class="qrprev" width="1024" height="1024" role="img" aria-label="Your UPI QR code preview"></canvas>
+<div class="row" style="margin-top:14px"><button class="btn" id="dlPng" type="button">Download PNG</button><button class="btn ghost" id="dlJpg" type="button">JPG</button></div>
+<p class="howto" style="text-align:left">Print it for the counter. A fixed amount is handy for a set price; leave it blank when every customer pays a different amount.</p></div></div></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything you type stays on your device and is processed only in this browser tab. It is never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More from the library: <a href="/tools/qr/">QR Code Generator</a> · <a href="/tools/barcode-generator/">Barcode Generator</a> · <a href="/ls/">Short Link with Gurkirat</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script src="/tools/qrcode.js?v=20261218a"></script>
+<script>function drawQR(canvas,text){var qr=new GurkiratQR.QRCode(0,GurkiratQR.QRErrorCorrectLevel.M);qr.addData(unescape(encodeURIComponent(text)));qr.make();var n=qr.getModuleCount(),size=1024,q=4,cell=size/(n+q*2);canvas.width=size;canvas.height=size;var c=canvas.getContext('2d');c.fillStyle='#ffffff';c.fillRect(0,0,size,size);c.fillStyle='#1a1714';for(var r=0;r<n;r++)for(var col=0;col<n;col++)if(qr.isDark(r,col))c.fillRect((col+q)*cell,(r+q)*cell,cell+0.5,cell+0.5);}
+function saveBlob(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);}
+function copyText(t,msg){function done(){msg.textContent='Copied ✓';msg.className='msg ok';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback();});}else fallback();function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){msg.textContent='Copy failed — select the text and copy it manually.';msg.className='msg err';}ta.remove();}}
+(function(){'use strict';var $=function(id){return document.getElementById(id)};var msg=$('msg'),link='';
+function render(){var id=$('upiId').value.trim(),name=$('upiName').value.trim(),amt=$('upiAmt').value.trim(),note=$('upiNote').value.trim();
+if(!/^[A-Za-z0-9._-]{2,}@[A-Za-z][A-Za-z0-9.-]{1,}$/.test(id)){link='';$('linkOut').value='';msg.textContent='Enter a valid UPI ID like yourname@okbank.';msg.className='msg err';setBtns();return;}
+if(amt&&(!(parseFloat(amt)>0))){link='';$('linkOut').value='';msg.textContent='Amount must be more than ₹0, or leave it blank.';msg.className='msg err';setBtns();return;}
+var p=['pa='+encodeURIComponent(id)];if(name)p.push('pn='+encodeURIComponent(name));
+if(amt)p.push('am='+encodeURIComponent(parseFloat(amt).toFixed(2)));
+p.push('cu=INR');if(note)p.push('tn='+encodeURIComponent(note));
+link='upi://pay?'+p.join('&');$('linkOut').value=link;
+try{drawQR($('qrCanvas'),link);msg.textContent='Ready — test with ₹1 first, then print or share.';msg.className='msg ok';}catch(e){msg.textContent='Note is too long for one QR code. Shorten it.';msg.className='msg err';}
+setBtns();}
+function setBtns(){['copyLink','dlPng','dlJpg'].forEach(function(id){$(id).disabled=!link;});}
+['upiId','upiName','upiAmt','upiNote'].forEach(function(id){$(id).addEventListener('input',render);});
+$('exampleBtn').addEventListener('click',function(){$('upiId').value='gurkirat@okhdfcbank';$('upiName').value='Gurkirat Sarna';$('upiAmt').value='';$('upiNote').value='';render();msg.textContent='Example loaded — replace it with your own UPI ID before using.';msg.className='msg ok';});
+$('copyLink').addEventListener('click',function(){if(link)copyText(link,msg);});
+$('dlPng').addEventListener('click',function(){if(link)$('qrCanvas').toBlob(function(b){saveBlob(b,'upi-qr-gurkirat-pro.png');},'image/png');});
+$('dlJpg').addEventListener('click',function(){if(link)$('qrCanvas').toBlob(function(b){saveBlob(b,'upi-qr-gurkirat-pro.jpg');},'image/jpeg',0.95);});
+render();})();</script>
+</body></html>

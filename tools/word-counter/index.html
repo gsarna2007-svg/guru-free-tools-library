@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Word Counter · example.com</title>
+<meta name="description" content="Free word counter by Guru: words, characters, sentences, paragraphs, reading and speaking time, plus keyword density. Paste text and see counts live. Nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/word-counter/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Word Counter — Guru's free tools">
+<meta property="og:description" content="Free word counter by Guru: words, characters, sentences, paragraphs, reading and speaking time, plus keyword density. Paste text and see counts live. Nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/word-counter/">
+<meta property="og:image" content="https://example.com/assets/og-word-counter.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Word Counter on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Word Counter — Guru's free tools">
+<meta name="twitter:description" content="Free word counter by Guru: words, characters, sentences, paragraphs, reading and speaking time, plus keyword density. Paste text and see counts live. Nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-word-counter.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}
+textarea.big{min-height:190px}textarea.out{min-height:170px;background:var(--surface)}
+.checkrow{display:flex;flex-wrap:wrap;gap:6px 22px;margin:8px 0}.checkrow label{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:650;cursor:pointer}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.btnrow .btn{flex:1 1 150px}
+.casegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:12px 0}
+.casegrid button{min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;padding:10px;overflow-wrap:anywhere}
+.casegrid button[aria-pressed="true"]{background:#6E1423;border-color:#6E1423;color:#FFF8F3}
+.kw{margin:6px 0 0;padding-left:20px}.kw li{margin:3px 0;overflow-wrap:anywhere}
+.diffbox{border:1.5px solid var(--line);border-radius:16px;overflow:auto;max-height:520px;background:var(--paper);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.55}
+.diffbox div{padding:3px 12px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.55em}
+.diffbox .add{background:rgba(38,128,66,.16)}.diffbox .del{background:rgba(178,34,52,.15)}
+.diffbox .sign{font-weight:800;display:inline-block;width:1.2em}
+@media(max-width:640px){textarea.big{min-height:160px}.btnrow .btn{flex-basis:100%}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Word Counter","url":"https://example.com/tools/word-counter/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library · Text tools</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14M5 10h14M5 15h8"/><path d="M17.5 15.5v5M15 18h5"/></svg></span>Word <span class="accent">Counter</span></h1>
+<p class="sub">Paste your essay, caption or cover letter and watch the counts update live — words, characters, sentences, reading time and your most-used words.</p>
+<div class="panel"><div class="field"><label class="f" for="txt">Your text</label><textarea class="big" id="txt" placeholder="Paste or type your text here…"></textarea></div>
+<div class="stats" id="stats"></div>
+<div class="row"><div class="field"><label class="f" for="goal">Word goal (optional)</label><input type="number" id="goal" min="1" placeholder="e.g. 500"></div>
+<div class="field"><label class="f">Progress</label><div class="msg" id="goalMsg" aria-live="polite">Set a goal to track it.</div></div></div>
+<h3 style="margin:16px 0 4px">Most-used words</h3><ul class="kw" id="kw"></ul>
+<div class="btnrow"><button class="btn" id="copyBtn" type="button">Copy text</button><button class="btn ghost" id="dlBtn" type="button">Download .txt</button><button class="btn ghost" id="exampleBtn" type="button">Try example</button><button class="btn ghost" id="clearBtn" type="button">Clear</button></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+<p class="howto" style="text-align:left">Reading time assumes about 200 words a minute; speaking about 130. Handy for essays with a word limit, Instagram captions and speeches.</p></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything you type stays on your device and is processed only in this browser tab. It is never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More text tools: <a href="/tools/word-counter/">Word Counter</a> · <a href="/tools/case-converter/">Case Converter</a> · <a href="/tools/remove-duplicate-lines/">Remove Duplicate Lines</a> · <a href="/tools/lorem-ipsum-generator/">Lorem Ipsum Generator</a> · <a href="/tools/text-diff-checker/">Text Diff Checker</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>function copyText(t,msg){function done(){msg.textContent='Copied \u2713';msg.className='msg ok';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback();});}else fallback();function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){msg.textContent='Copy failed \u2014 select the text and copy it manually.';msg.className='msg err';}ta.remove();}}
+function saveText(t,name){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+(function(){'use strict';var $=function(id){return document.getElementById(id)};
+var EX="Moving to a new country is exciting and a little scary. There are forms to fill, bags to pack, and goodbyes to say. But every big change starts with one small step. This example paragraph is here so you can see the counter working. Try changing a few words and watch the numbers move. Words matter, and counting them should be easy.";
+function fmt(n){return n.toLocaleString('en-CA');}
+function time(words,wpm){if(!words)return '0 sec';var s=Math.round(words/wpm*60);if(s<60)return s+' sec';var m=Math.floor(s/60);return m+' min '+(s%60)+' sec';}
+function update(){var t=$('txt').value;
+var words=(t.match(/[^\s]+/g)||[]).length;
+var chars=t.length,charsNo=t.replace(/\s/g,'').length;
+var sentences=(t.match(/[^.!?]+[.!?]+/g)||[]).length;
+var paras=t.trim()?t.trim().split(/\n\s*\n/).filter(function(p){return p.trim();}).length:0;
+var lines=t?t.split('\n').length:0;
+var wl=t.toLowerCase().match(/[a-z0-9']+/g)||[];
+var avg=wl.length?(wl.join('').length/wl.length):0;
+var longest=wl.reduce(function(a,w){return w.length>a.length?w:a;},'');
+var st=[['Words',fmt(words)],['Characters',fmt(chars)],['Without spaces',fmt(charsNo)],['Sentences',fmt(sentences)],['Paragraphs',fmt(paras)],['Lines',fmt(lines)],['Reading time',time(words,200)],['Speaking time',time(words,130)],['Avg word length',avg?avg.toFixed(1)+' letters':'—'],['Longest word',longest||'—']];
+$('stats').innerHTML=st.map(function(s){return '<div class="stat"><small>'+s[0]+'</small><strong>'+esc(String(s[1]))+'</strong></div>';}).join('');
+var stop={the:1,and:1,for:1,with:1,this:1,that:1,from:1,your:1,you:1,are:1,was:1,were:1,have:1,has:1,will:1,can:1,all:1,one:1,our:1,their:1,they:1,but:1,not:1,what:1,when:1};
+var freq={};wl.forEach(function(w){if(w.length>2&&!stop[w])freq[w]=(freq[w]||0)+1;});
+var top=Object.keys(freq).sort(function(a,b){return freq[b]-freq[a];}).slice(0,8);
+$('kw').innerHTML=top.length?top.map(function(w){var pct=words?(freq[w]/words*100).toFixed(1):'0';return '<li><b>'+esc(w)+'</b> — '+freq[w]+'× ('+pct+'%)</li>';}).join(''):'<li>No repeated keywords yet.</li>';
+var g=parseInt($('goal').value,10);
+if(g>0){var pct2=Math.min(100,Math.round(words/g*100));$('goalMsg').textContent=fmt(words)+' of '+fmt(g)+' words ('+pct2+'%)'+(words>=g?' — goal reached 🎉':' — '+(g-words)+' to go');$('goalMsg').className='msg '+(words>=g?'ok':'');}
+else{$('goalMsg').textContent='Set a goal to track it.';$('goalMsg').className='msg';}}
+$('txt').addEventListener('input',update);$('goal').addEventListener('input',update);
+$('exampleBtn').addEventListener('click',function(){$('txt').value=EX;$('goal').value=80;update();$('msg').textContent='Example loaded — now paste your own text over it.';$('msg').className='msg ok';});
+$('clearBtn').addEventListener('click',function(){$('txt').value='';update();$('txt').focus();});
+$('copyBtn').addEventListener('click',function(){copyText($('txt').value,$('msg'));});
+$('dlBtn').addEventListener('click',function(){saveText($('txt').value,'word-count.txt');});
+$('txt').value=EX;$('goal').value=80;update();})();</script>
+</body></html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>URL Encoder / Decoder · example.com</title>
+<meta name="description" content="Free URL encoder and decoder by Guru: percent-encode links and text, or decode %20-style URLs back to readable form. Runs in your browser, nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/url-encoder-decoder/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="URL Encoder / Decoder — Guru's free tools">
+<meta property="og:description" content="Free URL encoder and decoder by Guru: percent-encode links and text, or decode %20-style URLs back to readable form. Runs in your browser, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/url-encoder-decoder/">
+<meta property="og:image" content="https://example.com/assets/og-url-encoder-decoder.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="URL Encoder / Decoder on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="URL Encoder / Decoder — Guru's free tools">
+<meta name="twitter:description" content="Free URL encoder and decoder by Guru: percent-encode links and text, or decode %20-style URLs back to readable form. Runs in your browser, nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-url-encoder-decoder.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}canvas.qrprev{width:min(100%,380px);height:auto;display:block;margin:0 auto;border-radius:18px;border:1.5px solid var(--line);background:#fff}textarea.code{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;word-break:break-all}.checkrow{display:flex;flex-wrap:wrap;gap:10px 22px;margin:8px 0}.checkrow label{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:650;cursor:pointer}.pwlist{display:grid;gap:10px;margin-top:14px}.pwrow{display:flex;gap:10px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}.pwrow code{flex:1;min-width:0;word-break:break-all;font-size:15px}@media(max-width:640px){.pwrow{flex-wrap:wrap}.pwrow code{flex-basis:100%}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"URL Encoder / Decoder","url":"https://example.com/tools/url-encoder-decoder/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>URL Encoder / <span class="accent">Decoder</span></h1>
+<p class="sub">Turn spaces and special characters into safe %20-style codes for links, or decode a messy encoded URL back into readable text. Handy for query strings, redirects and debugging.</p>
+<div class="panel"><div class="field"><label class="f" for="input">Text or URL</label><textarea id="input" class="code" rows="4" spellcheck="false">https://example.com/tools/?q=coffee &amp; cake</textarea>
+<div class="msg" id="inCount" aria-live="polite"></div></div>
+<div class="checkrow" role="radiogroup" aria-label="Encoding mode">
+<label><input type="radio" name="mode" value="component" checked> Encode everything (query value)</label>
+<label><input type="radio" name="mode" value="full"> Keep URL structure (full link)</label></div>
+<div class="row"><button class="btn" id="encBtn" type="button">Encode →</button><button class="btn" id="decBtn" type="button">← Decode</button><button class="btn ghost" id="swapBtn" type="button">Swap ↑↓</button><button class="btn ghost" id="exampleBtn" type="button">Try example</button><button class="btn ghost" id="clearBtn" type="button">Clear</button></div>
+<div class="field" style="margin-top:16px"><label class="f" for="output">Result</label><textarea id="output" class="code" rows="4" readonly spellcheck="false"></textarea>
+<div class="msg" id="msg" aria-live="polite"></div></div>
+<div class="row"><button class="btn" id="copyBtn" type="button">Copy result</button></div>
+<p class="howto" style="text-align:left">“Encode everything” is right for one value inside a link (a search term or message). “Keep URL structure” leaves <code>://</code>, <code>/</code>, <code>?</code> and <code>&amp;</code> alone and only fixes spaces and unsafe characters.</p></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything you type stays on your device and is processed only in this browser tab. It is never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More from the library: <a href="/tools/qr/">QR Code Generator</a> · <a href="/tools/barcode-generator/">Barcode Generator</a> · <a href="/ls/">Short Link with Gurkirat</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+
+<script>function copyText(t,msg){function done(){msg.textContent='Copied ✓';msg.className='msg ok';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback();});}else fallback();function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){msg.textContent='Copy failed — select the text and copy it manually.';msg.className='msg err';}ta.remove();}}
+(function(){'use strict';var $=function(id){return document.getElementById(id)};var msg=$('msg');
+function mode(){return document.querySelector('input[name="mode"]:checked').value;}
+function count(){$('inCount').textContent=$('input').value.length+' characters in · '+$('output').value.length+' characters out';}
+function run(enc){var v=$('input').value;
+if(!v){msg.textContent='Type or paste something first.';msg.className='msg err';return;}
+try{var out;
+if(enc)out=mode()==='component'?encodeURIComponent(v):encodeURI(v);
+else out=mode()==='component'?decodeURIComponent(v.replace(/\+/g,' ')):decodeURI(v);
+$('output').value=out;msg.textContent=enc?'Encoded ✓':'Decoded ✓';msg.className='msg ok';}
+catch(e){msg.textContent='That could not be decoded — it may contain a broken % code.';msg.className='msg err';}
+count();}
+$('encBtn').addEventListener('click',function(){run(true);});
+$('decBtn').addEventListener('click',function(){run(false);});
+$('swapBtn').addEventListener('click',function(){var a=$('input').value;$('input').value=$('output').value;$('output').value=a;count();});
+$('clearBtn').addEventListener('click',function(){$('input').value='';$('output').value='';msg.textContent='';count();$('input').focus();});
+$('exampleBtn').addEventListener('click',function(){$('input').value='https://example.com/tools/?q=coffee & cake';run(true);});
+$('copyBtn').addEventListener('click',function(){if($('output').value)copyText($('output').value,msg);});
+$('input').addEventListener('input',count);
+run(true);})();</script>
+</body></html>
