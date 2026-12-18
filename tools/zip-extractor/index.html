@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZIP Extractor · example.com</title>
+<meta name="description" content="Free ZIP extractor by Guru: open a ZIP file in your browser, see everything inside, and download the files you need. Nothing uploaded, no sign-up.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/zip-extractor/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="ZIP Extractor — Guru's free tools">
+<meta property="og:description" content="Open a ZIP, see what is inside, download what you need. Free, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/zip-extractor/">
+<meta property="og:image" content="https://example.com/assets/og-zip-extractor.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="ZIP Extractor on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ZIP Extractor — Guru's free tools">
+<meta name="twitter:description" content="Open a ZIP, see what is inside, download what you need. Free, nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-zip-extractor.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ZIP Extractor","url":"https://example.com/tools/zip-extractor/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+<style>.app-ico{display:inline-flex;width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-9px;margin-right:10px;box-shadow:0 8px 20px rgba(110,20,35,.28)}.app-ico svg{width:26px;height:26px}
+.flist{list-style:none;margin:16px 0 4px;padding:0;display:grid;gap:8px;max-height:380px;overflow:auto}.flist li{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:9px 12px;background:var(--card,#fff);min-width:0}.flist .fn{flex:1;min-width:0}.flist .fn b{display:block;overflow-wrap:anywhere;font-size:.95em}.flist .fn span{opacity:.75;font-size:.88em}.flist input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:#6E1423}.flist .btn{flex:none}
+.bar{height:12px;border-radius:999px;background:var(--tint);border:1.5px solid var(--line);overflow:hidden;margin:14px 0 4px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6E1423,#8E1B30);border-radius:999px;transition:width .25s ease}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}.seg button{flex:1;min-width:140px;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;padding:10px}.seg button[aria-pressed="true"]{background:#6E1423;border-color:#6E1423;color:#FFF8F3}
+.group{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;background:var(--card,#fff)}.group h3{margin:0 0 6px;font-size:1em;overflow-wrap:anywhere}.group ul{margin:0;padding-left:20px}.group li{overflow-wrap:anywhere;margin:3px 0}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}</style>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10M8 9l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>ZIP <span class="accent">Extractor</span></h1>
+<p class="sub">Someone sent you a ZIP and you just need the files inside? Open it here, see the list, and download one file or the ones you tick. Your ZIP never leaves your device.</p>
+<div class="panel">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Tap to choose your ZIP file"><b>Tap to choose your ZIP file</b><br>or drop it here. One .zip file — it stays on your device.</div>
+<input type="file" id="fileInput" accept=".zip,application/zip,application/x-zip-compressed" hidden>
+<div class="row" style="margin-top:12px"><button class="btn ghost" id="exampleBtn" type="button">Try example</button></div>
+<div id="work" hidden>
+<div class="stats"><div class="stat"><small>Files inside</small><strong id="stFiles">—</strong></div><div class="stat"><small>Archive size</small><strong id="stArc">—</strong></div><div class="stat"><small>Unpacked size</small><strong id="stOut">—</strong></div><div class="stat"><small>Selected</small><strong id="stSel">—</strong></div></div>
+<ul class="flist" id="flist"></ul>
+<div class="row"><button class="btn" id="dlSel" type="button">Download selected</button><button class="btn ghost" id="selAll" type="button">Select all</button><button class="btn ghost" id="clearBtn" type="button">Clear</button></div>
+<p class="howto" style="text-align:left">One selected file downloads as itself. Several selected files download together in one ZIP, keeping their folders — your browser cannot save a whole folder at once, so that is the tidy way.</p>
+<div class="msg" id="msg" aria-live="polite"></div>
+</div></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything happens only in this browser tab, on your device. Your files are never uploaded, used, shared or sold — not now, not later — and closing the tab removes them completely.</span></div>
+<p class="howto"><b>Honest notes:</b> password-protected ZIPs cannot be opened here, and very large ZIP64 archives (usually over 4 GB) need your computer's built-in unzip. Files are checked while unpacking, so a damaged ZIP tells you instead of giving you a broken file.</p>
+<p class="howto">More from the library: <a href="/tools/zip-compressor/">Elephant Zip Compressor</a> · <a href="/tools/dinosaur-zip-compressor/">Dinosaur Zip Compressor</a> · <a href="/tools/file-converter/">File Converter</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>(function(){'use strict';
+function $(id){return document.getElementById(id)}
+function fmt(n){if(n<1024)return n+' B';var u=['KB','MB','GB'],i=-1;do{n/=1024;i++}while(n>=1024&&i<2);return n.toFixed(n>=100?0:1)+' '+u[i]}
+function saveBlob(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function baseName(p){var s=String(p).replace(/\\/g,'/').split('/').filter(function(x){return x&&x!=='.'&&x!=='..'});return s.length?s[s.length-1]:'file'}
+var CRC_T=null;function crc32(bytes){if(!CRC_T){CRC_T=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CRC_T[n]=c>>>0}}var crc=0xFFFFFFFF;for(var i=0;i<bytes.length;i++)crc=CRC_T[(crc^bytes[i])&255]^(crc>>>8);return (crc^0xFFFFFFFF)>>>0}
+function storeZip(files){ /* files: [{name,bytes}] -> Blob, stored (no compression) */
+ var enc=new TextEncoder(),chunks=[],central=[],offset=0;
+ files.forEach(function(f){var name=enc.encode(f.name),crc=crc32(f.bytes),size=f.bytes.length;
+  var lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);lh.setUint32(14,crc,true);lh.setUint32(18,size,true);lh.setUint32(22,size,true);lh.setUint16(26,name.length,true);
+  chunks.push(new Uint8Array(lh.buffer),name,f.bytes);
+  var ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(10,0,true);ch.setUint32(16,crc,true);ch.setUint32(20,size,true);ch.setUint32(24,size,true);ch.setUint16(28,name.length,true);ch.setUint32(42,offset,true);
+  central.push(new Uint8Array(ch.buffer),name);offset+=30+name.length+size;});
+ var cdSize=central.reduce(function(a,c){return a+c.length},0);
+ var end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,cdSize,true);end.setUint32(16,offset,true);
+ return new Blob(chunks.concat(central,[new Uint8Array(end.buffer)]),{type:'application/zip'});}
+async function inflate(bytes,format){var ds=new DecompressionStream(format);var buf=await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer();return new Uint8Array(buf)}
+
+async function parseZip(buf){
+ var dv=new DataView(buf),bytes=new Uint8Array(buf),len=buf.byteLength;
+ var eocd=-1;for(var i=len-22;i>=Math.max(0,len-22-65536);i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}}
+ if(eocd<0)throw new Error('That does not look like a ZIP file. Choose a .zip file and try again.');
+ var count=dv.getUint16(eocd+10,true),cdOff=dv.getUint32(eocd+16,true);
+ if(count===0xFFFF||cdOff===0xFFFFFFFF)throw new Error('This is a ZIP64 archive (very large). It cannot be opened in the browser here — use your computer\'s built-in unzip for this one.');
+ if(count>10000)throw new Error('This ZIP has more than 10,000 files inside. That is too many to open safely in a browser tab.');
+ var dec=new TextDecoder(),entries=[],p=cdOff,total=0;
+ for(var n=0;n<count;n++){
+  if(p+46>len||dv.getUint32(p,true)!==0x02014b50)throw new Error('This ZIP looks damaged — its file list does not read correctly.');
+  var flags=dv.getUint16(p+8,true),method=dv.getUint16(p+10,true),crc=dv.getUint32(p+16,true),
+      csize=dv.getUint32(p+20,true),usize=dv.getUint32(p+24,true),
+      nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lho=dv.getUint32(p+42,true);
+  var name=dec.decode(bytes.subarray(p+46,p+46+nl));
+  total+=usize;
+  if(total>500*1024*1024)throw new Error('The files inside add up to more than 500 MB unpacked. That is too much for a browser tab — unzip it on your computer instead.');
+  entries.push({name:name,method:method,flags:flags,crc:crc,csize:csize,usize:usize,lho:lho,dir:/\/$/.test(name)});
+  p+=46+nl+xl+cl;}
+ return {entries:entries,bytes:bytes,dv:dv};}
+async function zipEntryBytes(z,e){
+ if(e.flags&1)throw new Error('“'+e.name+'” is password-protected. Password ZIPs cannot be opened here.');
+ if(e.method!==0&&e.method!==8)throw new Error('“'+e.name+'” uses a compression method this browser tool does not support (method '+e.method+').');
+ var dv=z.dv;if(dv.getUint32(e.lho,true)!==0x04034b50)throw new Error('This ZIP looks damaged near “'+e.name+'”.');
+ var nl=dv.getUint16(e.lho+26,true),xl=dv.getUint16(e.lho+28,true),start=e.lho+30+nl+xl;
+ var raw=z.bytes.subarray(start,start+e.csize);
+ var out=e.method===0?raw.slice():await inflate(raw,'deflate-raw');
+ if(out.length!==e.usize||crc32(out)!==e.crc)throw new Error('“'+e.name+'” did not unpack correctly — the ZIP may be damaged.');
+ return out;}
+
+var entries=[],arcName='';
+function renderList(){
+ var ul=$('flist');ul.innerHTML='';
+ entries.forEach(function(e,i){
+  var li=document.createElement('li');
+  li.innerHTML='<input type="checkbox" data-i="'+i+'" '+(e.dir?'disabled':'checked')+' aria-label="Select '+esc(e.name)+'"><div class="fn"><b>'+esc(e.name)+'</b><span>'+(e.dir?'Folder':fmt(e.usize))+'</span></div>'+(e.dir?'':'<button class="btn ghost" type="button" data-dl="'+i+'">Download</button>');
+  ul.appendChild(li);});
+ ul.querySelectorAll('input[type=checkbox]').forEach(function(c){c.addEventListener('change',updSel)});
+ ul.querySelectorAll('[data-dl]').forEach(function(b){b.addEventListener('click',function(){downloadOne(+b.getAttribute('data-dl'))})});
+ $('stFiles').textContent=entries.filter(function(e){return !e.dir}).length;
+ $('stOut').textContent=fmt(entries.reduce(function(a,e){return a+(e.dir?0:e.usize)},0));
+ updSel();}
+function selected(){return Array.prototype.slice.call(document.querySelectorAll('#flist input[type=checkbox]:checked')).map(function(c){return entries[+c.getAttribute('data-i')]})}
+function updSel(){$('stSel').textContent=selected().length;$('dlSel').disabled=!selected().length}
+async function entryBlob(e){var bytes=await e.getBytes();return new Blob([bytes])}
+async function downloadOne(i){var e=entries[i],msg=$('msg');try{saveBlob(await entryBlob(e),baseName(e.name));msg.textContent='Downloaded '+baseName(e.name)+' ✓';msg.className='msg ok';}catch(err){msg.textContent=err.message;msg.className='msg err';}}
+$('dlSel').addEventListener('click',async function(){var sel=selected(),msg=$('msg');if(!sel.length)return;
+ try{if(sel.length===1){await downloadOne(entries.indexOf(sel[0]));return;}
+  msg.textContent='Packing '+sel.length+' files…';msg.className='msg';
+  var files=[];for(var i=0;i<sel.length;i++){files.push({name:sel[i].name.replace(/^\/+/,'').replace(/\.\.(\/|$)/g,''),bytes:await sel[i].getBytes()});}
+  saveBlob(storeZip(files),(arcName||'extracted')+'-files.zip');
+  msg.textContent='Downloaded '+sel.length+' files in one ZIP ✓';msg.className='msg ok';
+ }catch(err){msg.textContent=err.message;msg.className='msg err';}});
+$('selAll').addEventListener('click',function(){document.querySelectorAll('#flist input[type=checkbox]:not(:disabled)').forEach(function(c){c.checked=true});updSel();});
+$('clearBtn').addEventListener('click',function(){entries=[];$('work').hidden=true;$('fileInput').value='';});
+var drop=$('drop'),fi=$('fileInput');
+drop.addEventListener('click',function(){fi.click()});
+drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click();}});
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over')})});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over')})});
+drop.addEventListener('drop',function(e){var f=e.dataTransfer.files[0];if(f)openFile(f);});
+fi.addEventListener('change',function(){if(fi.files[0])openFile(fi.files[0]);});
+
+async function openFile(f){var msg=$('msg');try{
+ var buf=await f.arrayBuffer();var z=await parseZip(buf);
+ arcName=f.name.replace(/\.zip$/i,'');
+ entries=z.entries.map(function(e){return {name:e.name,usize:e.usize,dir:e.dir,getBytes:function(){return zipEntryBytes(z,e)}}});
+ $('stArc').textContent=fmt(f.size);$('work').hidden=false;renderList();
+ msg.textContent='Opened '+f.name+' — tick the files you want, or download one at a time.';msg.className='msg ok';
+}catch(err){$('work').hidden=false;msg.textContent=err.message;msg.className='msg err';}}
+$('exampleBtn').addEventListener('click',async function(){try{var r=await fetch('/tools/examples/example.zip');var b=await r.blob();openFile(new File([b],'example.zip',{type:'application/zip'}));}catch(e){$('work').hidden=false;$('msg').textContent='Example could not load — choose your own ZIP.';$('msg').className='msg err';}});
+})();</script>
+</body></html>

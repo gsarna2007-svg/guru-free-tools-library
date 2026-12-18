@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Word to Text · example.com</title>
+<meta name="description" content="Free Word to text converter by Guru: extract plain text from a .docx — copy it or download a .txt. Nothing uploaded, no sign-up.">
+<meta name="author" content="Gurkiratsingh Sarna">
+<link rel="canonical" href="https://example.com/tools/word-to-text/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Word to Text — Guru's free tools">
+<meta property="og:description" content="Free Word to text converter by Guru: extract plain text from a .docx — copy it or download a .txt. Nothing uploaded, no sign-up.">
+<meta property="og:url" content="https://example.com/tools/word-to-text/">
+<meta property="og:image" content="https://example.com/assets/og-word-to-text.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Word to Text on example.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Word to Text — Guru's free tools">
+<meta name="twitter:description" content="Free Word to text converter by Guru: extract plain text from a .docx — copy it or download a .txt. Nothing uploaded, no sign-up.">
+<meta name="twitter:image" content="https://example.com/assets/og-word-to-text.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Word to Text","url":"https://example.com/tools/word-to-text/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+<style>.app-ico{display:inline-flex;width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-9px;margin-right:10px;box-shadow:0 8px 20px rgba(110,20,35,.28)}.app-ico svg{width:25px;height:25px}
+.gp-prev-table{border-collapse:collapse;min-width:100%;font-size:.92rem;background:var(--paper)}
+.gp-prev-table th,.gp-prev-table td{border:1px solid var(--line);padding:8px 10px;text-align:left;white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis}
+.gp-prev-table th{background:var(--burg);color:#FFF8F3}
+.gp-prev-note{color:var(--muted);font-size:.9rem}
+.checkrow{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 14px}
+.checkrow label{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;cursor:pointer}
+.checkrow input{width:22px;height:22px;accent-color:var(--burg)}
+.outbox{width:100%;min-height:220px;white-space:pre-wrap;overflow-wrap:anywhere}
+#preview{margin:14px 0}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span>
+    <span class="sp"></span>
+    <button class="pill" id="shareTool" type="button">Share</button>
+    <button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button>
+    <a class="pill" href="/tools/">All tools</a>
+  </header>
+  <p class="eyebrow">Guru's free tool library</p>
+  <h1><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16M15.5 4v16"/></svg></span>Word to <span class="accent">Text</span></h1>
+  <p class="sub">Get the plain words out of a Word document — copy them straight away or save a .txt file. Your file stays on your device.</p>
+  <div class="panel">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Tap to choose a Word file"><b>Tap to choose a Word file (.docx)</b><br>or drop it here. It stays on your device.</div>
+<input type="file" id="dropInput" accept=".docx,.txt,.md,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+<div id="work" hidden>
+<div class="stats"><div class="stat"><small>File</small><strong id="stFile">—</strong></div><div class="stat"><small>Words</small><strong id="stWords">—</strong></div><div class="stat"><small>Characters</small><strong id="stChars">—</strong></div></div>
+<div class="checkrow"><label><input type="checkbox" id="optTables" checked> Include tables (tab-separated)</label></div>
+<div class="field"><label class="f" for="outText">Extracted text</label>
+<textarea id="outText" class="outbox" readonly placeholder="Your text will appear here…"></textarea></div>
+<div class="row"><button class="btn" id="copyBtn" type="button">Copy text</button><button class="btn ghost" id="dlBtn" type="button">Download .txt</button><button class="btn ghost" id="clearBtn" type="button">Clear</button></div>
+<div class="msg" id="msg" aria-live="polite"></div></div>
+  </div>
+  <div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything happens only in this browser tab, on your device. Your files are never uploaded, used, shared or sold — not now, not later — and closing the tab removes them completely.</span></div>
+  <p class="howto"><b>Good to know:</b> headings, bold and layout become plain lines — that is the point of plain text. Headers, footers, footnotes and text inside images are not included.</p>
+  <p class="howto">More from the library: <a href="/tools/word-to-excel/">Word to Excel</a> · <a href="/tools/word-to-pdf/">Word to PDF</a> · <a href="/tools/pdf-to-word/">PDF to Word</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+  <footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script src="/tools/pdf-common.js?v=20261219a"></script>
+<script src="/tools/office-common.js?v=20261219a"></script>
+<script>(function(){'use strict';
+function $(id){return document.getElementById(id);}
+function say(t,cls){var m=$('msg');if(m){m.textContent=t;m.className='msg '+(cls||'');}}
+function fail(e){say(e&&e.message?e.message:'Something went wrong. Try again.','err');}
+var file=null,data=null,plain='';
+function render(){
+ if(plain){$('outText').value=plain;}
+ else if(data){
+  var parts=[];
+  data.blocks.forEach(function(b){
+   if(b.type==='p'){if(b.text.trim())parts.push(b.text.trim());}
+   else if($('optTables').checked){
+    parts.push(b.rows.map(function(r){return r.map(function(c){return c.replace(/\s*\n\s*/g,' ');}).join('\t');}).join('\n'));
+   }
+  });
+  $('outText').value=parts.join('\n\n');
+ }
+ var t=$('outText').value;
+ $('stWords').textContent=t.trim()?t.trim().split(/\s+/).length:0;
+ $('stChars').textContent=t.length;
+}
+GPPdf.wireDrop($('drop'),$('dropInput'),async function(list){
+ var f=list&&list[0];if(!f)return;
+ file=f;data=null;plain='';say('Reading the document…','');
+ try{
+  if(/\.docx$/i.test(f.name))data=await GPOffice.parseDocx(f);
+  else if(/\.(txt|md)$/i.test(f.name))plain=await f.text();
+  else throw new Error('Choose a modern Word file (.docx). Old .doc files cannot be opened here.');
+  $('work').hidden=false;$('stFile').textContent=f.name;render();
+  say('Ready — copy the text or download it.','ok');
+ }catch(e){fail(e);}
+});
+$('optTables').addEventListener('change',render);
+$('copyBtn').addEventListener('click',function(){
+ var t=$('outText').value;if(!t)return;
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){say('Copied ✓','ok');}).catch(function(){$('outText').select();say('Select-all is ready — press Ctrl+C / long-press to copy.','');});
+ else{$('outText').select();say('Select-all is ready — press Ctrl+C / long-press to copy.','');}
+});
+$('dlBtn').addEventListener('click',function(){
+ if(!$('outText').value)return;
+ GPPdf.downloadBlob(new Blob([$ ('outText').value],{type:'text/plain;charset=utf-8'}),GPOffice.baseName(file.name)+'.txt');
+ say('Downloaded ✓','ok');
+});
+$('clearBtn').addEventListener('click',function(){file=null;data=null;plain='';$('work').hidden=true;say('Cleared.','');});
+})();
+</script>
+</body>
+</html>
