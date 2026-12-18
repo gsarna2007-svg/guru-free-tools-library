@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meeting Notes Generator · example.com</title>
+<meta name="description" content="Free meeting notes generator by Guru: agenda, notes, decisions and action items with owners and due dates. Copy, Markdown download or print PDF. Nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/meeting-notes-generator/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Meeting Notes Generator — Guru's free tools">
+<meta property="og:description" content="Agenda, decisions and action items — copy, .md or PDF.">
+<meta property="og:url" content="https://example.com/tools/meeting-notes-generator/">
+<meta property="og:image" content="https://example.com/assets/og-meeting-notes-generator.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Meeting Notes Generator on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Meeting Notes Generator — Guru's free tools">
+<meta name="twitter:description" content="Agenda, decisions and action items — copy, .md or PDF.">
+<meta name="twitter:image" content="https://example.com/assets/og-meeting-notes-generator.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}
+.entry{border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;background:var(--paper)}
+.entry .row>*{flex:1 1 120px}.entry label.f{font-size:.85rem;margin-bottom:5px}.entry .field{margin-bottom:10px}
+.del{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}
+.paper{background:#fff;color:#1A1714;border-radius:16px;border:1.5px solid #E3DAD0;padding:26px 24px;text-align:left;box-shadow:0 14px 34px rgba(26,23,20,.10);overflow-wrap:anywhere;line-height:1.65;font-size:.98rem;white-space:pre-wrap}
+.paper h2{margin:0 0 6px;font-size:1.3rem;color:#6E1423;white-space:normal}.paper h3{margin:18px 0 6px;color:#6E1423;white-space:normal}
+.bar-row{display:grid;grid-template-columns:minmax(90px,1fr) 2fr auto;gap:10px;align-items:center;margin:8px 0;text-align:left;font-size:.92rem}
+.bar{height:14px;background:var(--tint);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#6E1423,#8E1B30);border-radius:999px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--surface);box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0}.sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--burg)}
+.sig-prev{background:#fff;color:#1A1714;border:1.5px solid #E3DAD0;border-radius:16px;padding:22px;text-align:left;overflow-wrap:anywhere}
+canvas.cardcv{width:100%;height:auto;border-radius:14px;box-shadow:0 14px 34px rgba(26,23,20,.16)}
+@media(max-width:560px){.paper,.sig-prev{padding:20px 16px}.bar-row{grid-template-columns:1fr auto}.bar-row .bar{grid-column:1/-1;order:3}}
+@media print{body>*{display:none!important}.paper{position:absolute;inset:0;border:none;box-shadow:none;border-radius:0}@page{size:letter;margin:16mm}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Meeting Notes Generator","url":"https://example.com/tools/meeting-notes-generator/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg></span>Meeting Notes <span class="accent">Generator</span></h1>
+<p class="sub">Turn a meeting into clean notes with <b>decisions and action items</b> — who does what, by when. It opens with a made-up example.</p>
+<div class="panel"><div class="grid">
+<div>
+<div class="field"><label class="f" for="title">Meeting title</label><input id="title" type="text" placeholder="e.g. Weekly team sync"></div>
+<div class="row"><div class="field"><label class="f" for="date">Date</label><input id="date" type="date"></div>
+<div class="field"><label class="f" for="time">Time (optional)</label><input id="time" type="time"></div></div>
+<div class="field"><label class="f" for="people">Who was there <small>(comma separated)</small></label><input id="people" type="text" placeholder="e.g. Alex, Priya, Sam"></div>
+<div class="field"><label class="f" for="agenda">Agenda <small>(one point per line)</small></label><textarea id="agenda" placeholder="Sales update&#10;New hire start date"></textarea></div>
+<div class="field"><label class="f" for="notes">Notes <small>(one point per line)</small></label><textarea id="notes" placeholder="What was discussed…"></textarea></div>
+<div class="field"><label class="f" for="decisions">Decisions <small>(one per line)</small></label><textarea id="decisions" placeholder="What was agreed…"></textarea></div>
+<div class="field"><label class="f" for="actions">Action items <small>(task | owner | due date, one per line)</small></label><textarea id="actions" placeholder="Send the report | Alex | Friday"></textarea></div>
+<div class="field"><label class="f" for="next">Next meeting (optional)</label><input id="next" type="text" placeholder="e.g. Monday 10:00, same room"></div>
+<div class="row"><button class="btn ghost" id="exampleBtn" type="button">Load example</button><button class="btn ghost" id="blankBtn" type="button">Start blank</button></div>
+</div>
+<div class="preview">
+<div class="paper" id="paper" aria-label="Meeting notes preview"></div>
+<div class="row" style="margin-top:14px"><button class="btn" id="copyBtn" type="button">Copy notes</button><button class="btn ghost" id="mdBtn" type="button">Download .md</button><button class="btn ghost" id="printBtn" type="button">Print / PDF</button></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+<p class="howto" style="text-align:left">Copy pastes cleanly into email, WhatsApp, Notion or Google Docs. The .md file is Markdown, handy for notes apps.</p>
+</div></div></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything you type stays on your device and is processed only in this browser tab. It is never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More office tools: <a href="/tools/timesheet-calculator/">Timesheet Calculator</a> · <a href="/tools/expense-tracker/">Expense Tracker</a> · <a href="/tools/meeting-notes-generator/">Meeting Notes</a> · <a href="/tools/business-card-maker/">Business Card Maker</a> · <a href="/tools/email-signature-generator/">Email Signature</a> · <a href="/tools/invoice-generator/">Invoice Generator</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>(function(){'use strict';
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function v(id){var e=$(id);return e?(e.value||'').trim():'';}
+function dl(name,blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},3000);}
+function dlText(name,text,type){dl(name,new Blob([text],{type:type||'text/plain;charset=utf-8'}));}
+function copyTxt(t){var m=$('msg');function done(){if(m){m.textContent='Copied ✓';m.className='msg ok';}}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback();});}else fallback();
+ function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){if(m){m.textContent='Copy did not work — select the text and copy it manually.';m.className='msg err';}}ta.remove();}}
+function money(n,cur){try{return new Intl.NumberFormat(undefined,{style:'currency',currency:cur||'CAD'}).format(n);}catch(e){return (cur||'')+' '+n.toFixed(2);}}
+function csvCell(s){s=String(s==null?'':s);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+
+function lines(id){return v(id).split('\n').map(function(s){return s.trim();}).filter(Boolean);}
+function actionRows(){return lines('actions').map(function(l){var p=l.split('|').map(function(s){return s.trim();});
+ return {task:p[0]||'',owner:p[1]||'',due:p[2]||''};}).filter(function(a){return a.task;});}
+function dateNice(){var d=v('date');if(!d)return '';try{return new Date(d+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});}catch(e){return d;}}
+function md(){var out=['# '+(v('title')||'Meeting notes')];
+ var when=[dateNice(),v('time')].filter(Boolean).join(' · ');if(when)out.push('',when);
+ if(v('people'))out.push('','**Attendees:** '+v('people'));
+ function sec(name,arr,fmt){if(arr.length){out.push('','## '+name);arr.forEach(function(x){out.push(fmt(x));});}}
+ sec('Agenda',lines('agenda'),function(x){return '- '+x;});
+ sec('Notes',lines('notes'),function(x){return '- '+x;});
+ sec('Decisions',lines('decisions'),function(x){return '- '+x;});
+ sec('Action items',actionRows(),function(a){return '- [ ] '+a.task+(a.owner?' — '+a.owner:'')+(a.due?' (due '+a.due+')':'');});
+ if(v('next'))out.push('','**Next meeting:** '+v('next'));
+ return out.join('\n');}
+function render(){var html='<h2>'+esc(v('title')||'Meeting notes')+'</h2>';
+ var when=[dateNice(),v('time')].filter(Boolean).join(' · ');
+ if(when)html+=esc(when)+'\n';
+ if(v('people'))html+='<b>Attendees:</b> '+esc(v('people'))+'\n';
+ function sec(name,arr){if(arr.length)html+='<h3>'+name+'</h3>'+arr.map(function(x){return '• '+esc(x);}).join('\n')+'\n';}
+ sec('Agenda',lines('agenda'));sec('Notes',lines('notes'));sec('Decisions',lines('decisions'));
+ var acts=actionRows();
+ if(acts.length)html+='<h3>Action items</h3>'+acts.map(function(a){return '☐ '+esc(a.task)+(a.owner?' — <b>'+esc(a.owner)+'</b>':'')+(a.due?' (due '+esc(a.due)+')':'');}).join('\n')+'\n';
+ if(v('next'))html+='\n<b>Next meeting:</b> '+esc(v('next'));
+ $('paper').innerHTML=html;}
+function example(){$('title').value='Weekly team sync';$('date').value=new Date().toISOString().slice(0,10);$('time').value='10:00';
+ $('people').value='Alex Example, Priya, Sam';
+ $('agenda').value='Sales update\nNew hire start date\nWebsite launch checklist';
+ $('notes').value='Sales are up 8% this week\nNew hire can start Monday\nLaunch needs final photos from Priya';
+ $('decisions').value='Launch moves to next Friday\nSam owns the launch checklist';
+ $('actions').value='Send final photos | Priya | Wednesday\nBook onboarding room | Alex | Thursday\nShare launch checklist | Sam | Friday';
+ $('next').value='Monday 10:00, same room';render();}
+function blank(){['title','time','people','agenda','notes','decisions','actions','next'].forEach(function(id){$(id).value='';});
+ $('date').value=new Date().toISOString().slice(0,10);render();$('title').focus();}
+['title','date','time','people','agenda','notes','decisions','actions','next'].forEach(function(id){
+ $(id).addEventListener('input',render);$(id).addEventListener('change',render);});
+$('exampleBtn').addEventListener('click',example);$('blankBtn').addEventListener('click',blank);
+$('copyBtn').addEventListener('click',function(){copyTxt(md().replace(/^# /,'').replace(/^## /gm,'').replace(/\*\*/g,''));});
+$('mdBtn').addEventListener('click',function(){dlText('meeting-notes.md',md(),'text/markdown;charset=utf-8');
+ $('msg').textContent='Markdown file downloaded ✓';$('msg').className='msg ok';});
+$('printBtn').addEventListener('click',function(){window.print();});
+example();
+})();</script></body></html>

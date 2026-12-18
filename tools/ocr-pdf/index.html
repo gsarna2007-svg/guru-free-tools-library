@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OCR PDF & Image · example.com</title>
+<meta name="description" content="Free OCR by Guru: pull text out of a PDF or photo in your browser — text layer first, on-device text recognition for scans where your browser supports it. Nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna">
+<link rel="canonical" href="https://example.com/tools/ocr-pdf/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="OCR PDF & Image — Guru's free tools">
+<meta property="og:description" content="Get the words out of a scan or photo. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/ocr-pdf/">
+<meta property="og:image" content="https://example.com/assets/og-ocr-pdf.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="OCR PDF & Image on example.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OCR PDF & Image — Guru's free tools">
+<meta name="twitter:description" content="Get the words out of a scan or photo. Free, no sign-up, nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-ocr-pdf.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"OCR PDF & Image","url":"https://example.com/tools/ocr-pdf/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+<style>.app-ico{display:inline-flex;width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-9px;margin-right:10px;box-shadow:0 8px 20px rgba(110,20,35,.28)}
+.app-ico svg{width:25px;height:25px}
+.ai-badge{display:inline-flex;vertical-align:middle;margin-left:8px;padding:3px 9px;border-radius:999px;background:#FFDD00;color:#111;border:1.5px solid #111;font-size:.72rem;font-weight:900;letter-spacing:.04em;line-height:1.2;white-space:nowrap}
+.bar{height:12px;border-radius:999px;background:var(--tint);border:1.5px solid var(--line);overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6E1423,#8E1B30);border-radius:999px;transition:width .25s ease}
+.outbox{width:100%;min-height:180px;white-space:pre-wrap;overflow-wrap:anywhere}
+.diff{border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;background:var(--paper);max-height:420px;overflow:auto;line-height:1.55;font-size:.95rem}
+.diff .add{background:rgba(30,122,70,.16);border-radius:6px;padding:1px 4px}
+.diff .del{background:rgba(179,38,30,.14);border-radius:6px;padding:1px 4px;text-decoration:line-through}
+.diff p{margin:0 0 8px}
+.cropwrap{position:relative;max-width:520px;margin:0 auto}
+.cropwrap canvas{width:100%;height:auto;display:block;border-radius:14px;border:1.5px solid var(--line);background:#fff}
+.cropbox{position:absolute;border:2.5px dashed #6E1423;background:rgba(110,20,35,.08);pointer-events:none;border-radius:4px}
+.checkrow{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 14px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span>
+    <span class="sp"></span>
+    <button class="pill" id="shareTool" type="button">Share</button>
+    <button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button>
+    <a class="pill" href="/tools/">All tools</a>
+  </header>
+  <p class="eyebrow">Guru's free tool library</p>
+  <h1><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M7 10h10M7 14h6"/></svg></span>OCR <span class="accent">PDF & Image</span> <span class="ai-badge" aria-label="AI powered, runs on your device">✨ AI</span></h1>
+  <p class="sub">Turn a scanned PDF or a photo of a page into text you can copy. If the PDF already has a text layer I read it directly; for scans and photos I use your browser’s built-in on-device text recognition. Nothing is uploaded.</p>
+  <div class="panel">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Tap to choose a PDF or photo"><b>Tap to choose a PDF or photo</b><br>or drop it here. It stays on your device.</div>
+    <input type="file" id="dropInput" accept="application/pdf,.pdf,image/*" hidden>
+    <div id="work" hidden>
+<div class="stats"><div class="stat"><small>File</small><strong id="stFile">—</strong></div><div class="stat"><small>Size</small><strong id="stSize">—</strong></div><div class="stat"><small>Pages read</small><strong id="stPages">—</strong></div><div class="stat"><small>Words</small><strong id="stWords">—</strong></div></div>
+      <div class="bar" id="barWrap" hidden><i id="barFill"></i></div>
+      <div class="field"><label class="f" for="outText">Text found</label><textarea id="outText" class="outbox" placeholder="The text will appear here…"></textarea></div>
+      <div class="row"><button class="btn" id="goBtn" type="button">Read the text</button><button class="btn ghost" id="copyBtn" type="button">Copy text</button><button class="btn ghost" id="dlBtn" type="button" disabled>Download .txt</button><button class="btn ghost" id="clearBtn" type="button">Clear</button></div>
+      <div class="msg" id="msg" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything happens only in this browser tab, on your device. Your files are never uploaded, used, shared or sold — not now, not later — and closing the tab removes them completely.</span></div>
+  <p class="howto"><b>Good to know:</b> Honest limit: scan/photo recognition needs a browser with built-in text detection (Chrome and Edge on desktop/Android). On iPhone/Safari, PDFs with a text layer still work, but scanned pages cannot be read here yet — no upload sites, no fake promises. Handwriting and blurry photos are hard for any OCR; always proofread.</p>
+  <p class="howto">More from the library: <a href="/tools/pdf-to-word/">PDF to Word</a> · <a href="/tools/pdf-to-excel/">PDF to Excel</a> · <a href="/tools/redact-image/">Redact Image</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+  <footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script src="/tools/pdf-common.js?v=20261219a"></script>
+<script>(function(){'use strict';
+function $(id){return document.getElementById(id)}
+
+var file=null,busy=false;
+function say(t,cls){var m=$('msg');m.textContent=t;m.className='msg '+(cls||'');}
+function progress(p){$('barWrap').hidden=false;$('barFill').style.width=Math.round(p*100)+'%';}
+function setText(t,pages){
+  $('outText').value=t;
+  $('stPages').textContent=pages;
+  $('stWords').textContent=t.trim()?t.trim().split(/\s+/).length:0;
+  $('dlBtn').disabled=!t.trim();
+}
+GPPdf.wireDrop($('drop'),$('dropInput'),function(list){
+  var f=list&&list[0];if(!f)return;
+  if(!GPPdf.isPdf(f)&&!/^image\//.test(f.type)){say('Choose a PDF or a photo.','err');return;}
+  file=f;$('work').hidden=false;setText('',0);
+  $('stFile').textContent=f.name;$('stSize').textContent=GPTools.fmtBytes(f.size);
+  say('Ready: '+f.name+'. Tap “Read the text”.','');
+});
+$('clearBtn').addEventListener('click',function(){file=null;$('work').hidden=true;setText('',0);say('Cleared.','');});
+$('copyBtn').addEventListener('click',function(){
+  var t=$('outText').value;if(!t.trim()){say('Nothing to copy yet.','err');return;}
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){say('Copied ✓','ok');});
+  else{$('outText').select();document.execCommand('copy');say('Copied ✓','ok');}
+});
+$('dlBtn').addEventListener('click',function(){
+  var t=$('outText').value;if(!t.trim())return;
+  GPPdf.downloadBlob(new Blob([t],{type:'text/plain;charset=utf-8'}),GPPdf.baseName(file?file.name:'ocr')+'.txt');
+  say('Downloaded ✓','ok');
+});
+async function detectText(canvas){
+  if(!('TextDetector' in window))return null;
+  var detector=new window.TextDetector();
+  var blocks=await detector.detect(canvas);
+  blocks.sort(function(a,b){return (a.boundingBox.y-b.boundingBox.y)||(a.boundingBox.x-b.boundingBox.x);});
+  return blocks.map(function(b){return b.rawValue;}).filter(Boolean).join('\n');
+}
+$('goBtn').addEventListener('click',async function(){
+  if(busy||!file)return;busy=true;$('goBtn').disabled=true;progress(0.05);
+  try{
+    if(GPPdf.isPdf(file)){
+      say('Reading the PDF…','');
+      var pages=await GPPdf.extractText(file,function(p,total){progress(0.05+0.5*p/total);});
+      var withText=pages.filter(function(p){return p.text.trim().length>20;});
+      if(withText.length===pages.length){
+        setText(pages.map(function(p){return p.text;}).join('\n\n'),pages.length);
+        progress(1);say('Done — this PDF has a text layer, so the words came out clean.','ok');
+      }else{
+        if(!('TextDetector' in window)){
+          setText(pages.map(function(p){return p.text;}).join('\n\n').trim(),pages.length);
+          progress(1);
+          say('This looks like a scanned PDF with little or no text layer, and this browser has no built-in text recognition (try Chrome or Edge). Whatever text existed is above.','err');
+        }else{
+          say('Scanned pages found — recognising text on your device…','');
+          var doc=await GPPdf.openPdfJs(file),out=[];
+          for(var i=1;i<=doc.numPages;i++){
+            var existing=pages[i-1].text;
+            if(existing.trim().length>20){out.push(existing);}
+            else{
+              var canvas=await GPPdf.renderPage(doc,i,2);
+              var found=await detectText(canvas);
+              out.push(found||'');
+            }
+            progress(0.55+0.45*i/doc.numPages);
+          }
+          setText(out.join('\n\n').trim(),doc.numPages);
+          progress(1);say('Done — proofread it, OCR is never perfect.','ok');
+        }
+      }
+    }else{
+      if(!('TextDetector' in window))throw new Error('This browser has no built-in text recognition for photos (try Chrome or Edge). Your photo was not uploaded anywhere.');
+      say('Recognising text on your device…','');
+      var bmp=await createImageBitmap(file);
+      var scale=Math.min(1,2400/Math.max(bmp.width,bmp.height));
+      var canvas=document.createElement('canvas');
+      canvas.width=Math.round(bmp.width*scale);canvas.height=Math.round(bmp.height*scale);
+      canvas.getContext('2d').drawImage(bmp,0,0,canvas.width,canvas.height);
+      var found=await detectText(canvas);
+      setText(found||'',1);progress(1);
+      say(found?'Done — proofread it, OCR is never perfect.':'No readable text found in that photo. Try a sharper, straighter shot.',found?'ok':'err');
+    }
+  }catch(e){say(e&&e.message?e.message:'Something went wrong reading that file.','err');$('barWrap').hidden=true;}
+  busy=false;$('goBtn').disabled=false;
+});
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Logo Maker · example.com</title>
+<meta name="description" content="Free logo maker by Guru: type your brand name, pick an icon, layout, font and colours, then download a transparent PNG, JPG or SVG logo. Nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/logo-maker/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Logo Maker — Guru's free tools">
+<meta property="og:description" content="Make a clean logo with icon, font and colours. Download transparent PNG, JPG or SVG. Free, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/logo-maker/">
+<meta property="og:image" content="https://example.com/assets/og-logo-maker.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Logo Maker on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Logo Maker — Guru's free tools">
+<meta name="twitter:description" content="Make a clean logo with icon, font and colours. Download transparent PNG, JPG or SVG. Free, nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-logo-maker.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>
+.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}
+canvas.preview{width:100%;height:auto;display:block;border-radius:18px;border:1.5px solid var(--line);background:repeating-conic-gradient(#ddd6cc 0 25%,#f4efe7 0 50%) 0 0/22px 22px}
+.preset-row{display:flex;flex-wrap:wrap;gap:9px}
+.preset{min-height:48px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:750;cursor:pointer}
+textarea.code{width:100%;min-height:74px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+
+.logo-wrap{max-width:520px;margin:0 auto}
+.checkrow{display:flex;align-items:center;gap:10px;min-height:48px;font-weight:700}
+.checkrow input{width:24px;height:24px}
+
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Logo Maker","url":"https://example.com/tools/logo-maker/","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5 15.5 16h-7z"/></svg></span>Logo <span class="accent">Maker</span></h1>
+<p class="sub">Make a clean logo for your shop, channel or side project: your name, an icon or initials, a font and colours you like. Download it as a transparent PNG, JPG or SVG — no sign-up, no watermark, nothing uploaded.</p>
+<div class="panel">
+
+<div class="logo-wrap"><canvas class="preview" id="logoCanvas" width="900" height="900" role="img" aria-label="Logo preview"></canvas></div>
+<div class="row" style="margin-top:16px">
+<div class="field"><label class="f" for="brandName">Brand name</label><input id="brandName" type="text" value="Your Brand" maxlength="40"></div>
+<div class="field"><label class="f" for="tagline">Tagline (optional)</label><input id="tagline" type="text" value="MADE WITH CARE" maxlength="48"></div>
+</div>
+<div class="row">
+<div class="field"><label class="f" for="iconPick">Icon</label><select id="iconPick">
+<option value="initials" selected>Initials monogram</option><option value="bolt">⚡ Bolt</option><option value="star">★ Star</option>
+<option value="leaf">Leaf</option><option value="coffee">Coffee cup</option><option value="crown">Crown</option>
+<option value="mountain">Mountain</option><option value="wave">Wave</option><option value="heart">Heart</option>
+<option value="diamond">Diamond</option><option value="check">Check mark</option><option value="none">No icon — text only</option></select></div>
+<div class="field"><label class="f" for="layoutPick">Layout</label><select id="layoutPick">
+<option value="top" selected>Icon on top</option><option value="left">Icon on left</option><option value="badge">Badge — icon in shape, name below</option></select></div>
+<div class="field"><label class="f" for="fontPick">Font style</label><select id="fontPick">
+<option value="Georgia,serif" selected>Classic serif</option><option value="system-ui,Arial,sans-serif">Clean sans</option>
+<option value="Verdana,sans-serif">Bold friendly</option><option value="'Trebuchet MS',sans-serif">Soft modern</option>
+<option value="Impact,sans-serif">Strong poster</option><option value="'Courier New',monospace">Typewriter</option>
+<option value="'Brush Script MT',cursive">Handwritten</option></select></div>
+</div>
+<div class="row">
+<div class="field"><label class="f" for="iconColor">Icon colour</label><input type="color" id="iconColor" value="#6e1423"></div>
+<div class="field"><label class="f" for="textColor">Text colour</label><input type="color" id="textColor" value="#1a1714"></div>
+<div class="field"><label class="f" for="bgMode">Background</label><select id="bgMode">
+<option value="transparent" selected>Transparent</option><option value="solid">Solid colour</option><option value="gradient">Gradient</option></select></div>
+<div class="field"><label class="f" for="bgColor">Background colour</label><input type="color" id="bgColor" value="#faf7f2"></div>
+<div class="field"><label class="f" for="bgColor2">Gradient end</label><input type="color" id="bgColor2" value="#c89b6d"></div>
+</div>
+<div class="row"><button class="btn ghost" id="exampleBtn" type="button">Try example logo</button><button class="btn ghost" id="shuffleLogo" type="button">🎲 Surprise me</button></div>
+<p class="howto" style="text-align:left">Transparent PNG drops cleanly onto websites, invoices and social profiles. SVG stays sharp at any size for print and web.</p>
+<div class="row"><button class="btn" id="dlPng" type="button">Download PNG</button><button class="btn ghost" id="dlJpg" type="button">Download JPG</button><button class="btn ghost" id="dlSvg" type="button">Download SVG</button></div>
+<div class="msg" id="lMsg" aria-live="polite"></div>
+
+</div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> your design stays on your device and is made only in this browser tab. Nothing is uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More from the library: <a href="/tools/gradient-generator/">Gradient Generator</a> · <a href="/tools/social-post-maker/">Social Post Maker</a> · <a href="/tools/color-palette-generator/">Color Palette Generator</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>
+
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var PATHS={
+ bolt:'M13 2 4 14h6l-1 8 9-12h-6z',
+ star:'M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z',
+ leaf:'M5 19C5 10 11 4 20 4c0 9-6 15-15 15zm0 0c3-6 7-9 11-11',
+ coffee:'M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zm11 1h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2',
+ crown:'M3 18h18M4 18l-1-9 5.5 4L12 6l3.5 7L21 9l-1 9z',
+ mountain:'M3 19 9 8l4 6 3-4 5 9z',
+ wave:'M2 9c3-3 6-3 10 0s7 3 10 0M2 15c3-3 6-3 10 0s7 3 10 0',
+ heart:'M12 20.5S3.5 15 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3C20.5 15 12 20.5 12 20.5z',
+ diamond:'M7 3h10l4 6-9 12L3 9zm-4 6h18M12 21 8.5 9 12 3l3.5 6z',
+ check:'M4 12.5 9.5 18 20 6.5'
+};
+function initials(name){
+  var w=name.trim().split(/\s+/).filter(Boolean);
+  if(!w.length)return 'G';
+  return (w[0][0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase();
+}
+function drawIcon(ctx,kind,x,y,size,color,name){
+  ctx.save();ctx.translate(x-size/2,y-size/2);ctx.scale(size/24,size/24);
+  ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=1.7;ctx.lineJoin='round';ctx.lineCap='round';
+  if(kind==='initials'){
+    ctx.font='700 11px Georgia,serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(initials(name),12,12.8);
+  }else if(PATHS[kind]){
+    var p=new Path2D(PATHS[kind]);
+    if(kind==='bolt'||kind==='star'||kind==='heart'||kind==='crown')ctx.fill(p);else ctx.stroke(p);
+  }
+  ctx.restore();
+}
+function fitFont(ctx,text,weight,size,font,maxW){
+  var s=size;
+  while(s>18){ctx.font=weight+' '+s+'px '+font;if(ctx.measureText(text).width<=maxW)break;s-=4;}
+  return s;
+}
+function draw(ctx,W,H){
+  var name=$('brandName').value.trim()||'Your Brand',tag=$('tagline').value.trim();
+  var icon=$('iconPick').value,layout=$('layoutPick').value,font=$('fontPick').value;
+  var ic=$('iconColor').value,tc=$('textColor').value,bg=$('bgMode').value;
+  ctx.clearRect(0,0,W,H);
+  if(bg==='solid'){ctx.fillStyle=$('bgColor').value;ctx.fillRect(0,0,W,H);}
+  else if(bg==='gradient'){var g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,$('bgColor').value);g.addColorStop(1,$('bgColor2').value);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
+  ctx.textBaseline='middle';
+  var hasIcon=icon!=='none';
+  if(layout==='left'&&hasIcon){
+    drawIcon(ctx,icon,W*0.24,H/2,W*0.34,ic,name);
+    ctx.fillStyle=tc;ctx.textAlign='left';
+    var s=fitFont(ctx,name,'700',W*0.105,font,W*0.52);
+    ctx.font='700 '+s+'px '+font;ctx.fillText(name,W*0.44,tag?H*0.44:H/2);
+    if(tag){ctx.font='600 '+(W*0.032)+'px system-ui,sans-serif';ctx.globalAlpha=.75;ctx.fillText(tag.toUpperCase(),W*0.445,H*0.60);ctx.globalAlpha=1;}
+  }else{
+    var cy=hasIcon?H*0.34:H*0.42;
+    if(hasIcon&&layout==='badge'){
+      ctx.fillStyle=ic;ctx.beginPath();ctx.arc(W/2,cy,W*0.165,0,7);ctx.fill();
+      drawIcon(ctx,icon,W/2,cy,W*0.24,bg==='transparent'?'#FFF8F3':$('bgColor').value,name);
+    }else if(hasIcon){
+      drawIcon(ctx,icon,W/2,cy,W*0.34,ic,name);
+    }
+    ctx.fillStyle=tc;ctx.textAlign='center';
+    var s2=fitFont(ctx,name,'700',W*0.11,font,W*0.86);
+    ctx.font='700 '+s2+'px '+font;ctx.fillText(name,W/2,hasIcon?H*0.66:H*0.5);
+    if(tag){ctx.font='600 '+(W*0.033)+'px system-ui,sans-serif';ctx.globalAlpha=.75;
+      try{ctx.letterSpacing='6px';}catch(e){}
+      ctx.fillText(tag.toUpperCase(),W/2,hasIcon?H*0.78:H*0.63);
+      try{ctx.letterSpacing='0px';}catch(e){}ctx.globalAlpha=1;}
+  }
+}
+function render(){draw($('logoCanvas').getContext('2d'),900,900);}
+function msg(t){$('lMsg').textContent=t;$('lMsg').className='msg ok';}
+['brandName','tagline','iconPick','layoutPick','fontPick','iconColor','textColor','bgMode','bgColor','bgColor2'].forEach(function(id){
+  $(id).addEventListener('input',render);$(id).addEventListener('change',render);
+});
+$('exampleBtn').addEventListener('click',function(){
+  $('brandName').value='Guru Coffee';$('tagline').value='FRESH · LOCAL · DAILY';
+  $('iconPick').value='coffee';$('layoutPick').value='badge';$('fontPick').value='Georgia,serif';
+  $('iconColor').value='#6e1423';$('textColor').value='#1a1714';$('bgMode').value='transparent';
+  render();msg('Example logo loaded — change the name to yours.');
+});
+$('shuffleLogo').addEventListener('click',function(){
+  var icons=['initials','bolt','star','leaf','coffee','crown','mountain','wave','heart','diamond','check'];
+  var cols=['#6E1423','#0B3954','#1B4332','#5F0F40','#9A031E','#087E8B','#3E2723'];
+  $('iconPick').value=icons[Math.floor(Math.random()*icons.length)];
+  $('layoutPick').value=['top','left','badge'][Math.floor(Math.random()*3)];
+  $('iconColor').value=cols[Math.floor(Math.random()*cols.length)];
+  render();msg('Surprise combo — keep shuffling or fine-tune.');
+});
+function download(type){
+  var cv=document.createElement('canvas');cv.width=1024;cv.height=1024;var ctx=cv.getContext('2d');
+  if(type==='jpg'&&$('bgMode').value==='transparent'){ctx.fillStyle='#FAF7F2';ctx.fillRect(0,0,1024,1024);}
+  draw(ctx,1024,1024);
+  cv.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);
+    a.download='logo-'+($('brandName').value.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-')||'brand')+'.'+type;
+    document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    msg('Logo '+type.toUpperCase()+' downloaded ✓');},type==='jpg'?'image/jpeg':'image/png',0.94);
+}
+$('dlPng').addEventListener('click',function(){download('png');});
+$('dlJpg').addEventListener('click',function(){download('jpg');});
+$('dlSvg').addEventListener('click',function(){
+  var cv=document.createElement('canvas');cv.width=1024;cv.height=1024;draw(cv.getContext('2d'),1024,1024);
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><image width="1024" height="1024" href="'+cv.toDataURL('image/png')+'"/></svg>';
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+  a.download='logo-'+($('brandName').value.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-')||'brand')+'.svg';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  msg('Logo SVG downloaded ✓');
+});
+render();
+})();
+
+</script></body></html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lorem Ipsum Generator · example.com</title>
+<meta name="description" content="Free Lorem Ipsum generator by Guru: placeholder paragraphs, sentences or words for designs and mockups, with optional HTML tags. Copy or download. Nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/lorem-ipsum-generator/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Lorem Ipsum Generator — Guru's free tools">
+<meta property="og:description" content="Free Lorem Ipsum generator by Guru: placeholder paragraphs, sentences or words for designs and mockups, with optional HTML tags. Copy or download. Nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/lorem-ipsum-generator/">
+<meta property="og:image" content="https://example.com/assets/og-lorem-ipsum-generator.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Lorem Ipsum Generator on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Lorem Ipsum Generator — Guru's free tools">
+<meta name="twitter:description" content="Free Lorem Ipsum generator by Guru: placeholder paragraphs, sentences or words for designs and mockups, with optional HTML tags. Copy or download. Nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-lorem-ipsum-generator.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}
+textarea.big{min-height:190px}textarea.out{min-height:170px;background:var(--surface)}
+.checkrow{display:flex;flex-wrap:wrap;gap:6px 22px;margin:8px 0}.checkrow label{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:650;cursor:pointer}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.btnrow .btn{flex:1 1 150px}
+.casegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:12px 0}
+.casegrid button{min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;padding:10px;overflow-wrap:anywhere}
+.casegrid button[aria-pressed="true"]{background:#6E1423;border-color:#6E1423;color:#FFF8F3}
+.kw{margin:6px 0 0;padding-left:20px}.kw li{margin:3px 0;overflow-wrap:anywhere}
+.diffbox{border:1.5px solid var(--line);border-radius:16px;overflow:auto;max-height:520px;background:var(--paper);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.55}
+.diffbox div{padding:3px 12px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.55em}
+.diffbox .add{background:rgba(38,128,66,.16)}.diffbox .del{background:rgba(178,34,52,.15)}
+.diffbox .sign{font-weight:800;display:inline-block;width:1.2em}
+@media(max-width:640px){textarea.big{min-height:160px}.btnrow .btn{flex-basis:100%}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Lorem Ipsum Generator","url":"https://example.com/tools/lorem-ipsum-generator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library · Text tools</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5v14M6 5h8a3.5 3.5 0 0 1 0 7H6"/><path d="M15 12v7M19 12v7"/></svg></span>Lorem <span class="accent">Ipsum</span> Generator</h1>
+<p class="sub">Placeholder text for a design, mockup or website draft — pick how much, generate, copy.</p>
+<div class="panel"><div class="row"><div class="field"><label class="f" for="kind">Generate</label><select id="kind"><option value="paragraphs" selected>Paragraphs</option><option value="sentences">Sentences</option><option value="words">Words</option></select></div>
+<div class="field"><label class="f" for="count">How many</label><input type="number" id="count" min="1" max="100" value="3"></div></div>
+<div class="checkrow">
+<label><input type="checkbox" id="optStart" checked> Start with “Lorem ipsum dolor sit amet…”</label>
+<label><input type="checkbox" id="optHtml"> Wrap paragraphs in &lt;p&gt; tags</label>
+</div>
+<div class="field"><label class="f" for="out">Your placeholder text</label><textarea class="out" id="out" readonly></textarea></div>
+<div class="stats" id="stats"></div>
+<div class="btnrow"><button class="btn" id="genBtn" type="button">Generate again</button><button class="btn ghost" id="copyBtn" type="button">Copy text</button><button class="btn ghost" id="dlBtn" type="button">Download .txt</button><button class="btn ghost" id="exampleBtn" type="button">Try example</button></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+<p class="howto" style="text-align:left">Lorem ipsum is the classic dummy text designers use so layout can be judged before real words exist. Remember to swap it for real content before you publish.</p></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything you type stays on your device and is processed only in this browser tab. It is never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More text tools: <a href="/tools/word-counter/">Word Counter</a> · <a href="/tools/case-converter/">Case Converter</a> · <a href="/tools/remove-duplicate-lines/">Remove Duplicate Lines</a> · <a href="/tools/lorem-ipsum-generator/">Lorem Ipsum Generator</a> · <a href="/tools/text-diff-checker/">Text Diff Checker</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>function copyText(t,msg){function done(){msg.textContent='Copied \u2713';msg.className='msg ok';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback();});}else fallback();function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){msg.textContent='Copy failed \u2014 select the text and copy it manually.';msg.className='msg err';}ta.remove();}}
+function saveText(t,name){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+(function(){'use strict';var $=function(id){return document.getElementById(id)};
+var BANK='lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum perspiciatis unde omnis iste natus error voluptatem accusantium doloremque laudantium totam rem aperiam eaque ipsa quae ab illo inventore veritatis quasi architecto beatae vitae dicta explicabo nemo enim ipsam voluptatem quia voluptas aspernatur odit aut fugit consequuntur magni dolores eos ratione sequi nesciunt neque porro quisquam numquam eius modi tempora incidunt magnam quaerat'.split(' ');
+function pick(){return BANK[Math.floor(Math.random()*BANK.length)];}
+function sentence(){var n=6+Math.floor(Math.random()*10),w=[];for(var i=0;i<n;i++)w.push(pick());
+if(Math.random()<0.4&&n>8)w.splice(3+Math.floor(Math.random()*3),0,w.splice(3,1)[0]+',');
+var s=w.join(' ');return s.charAt(0).toUpperCase()+s.slice(1)+'.';}
+function para(){var n=3+Math.floor(Math.random()*4),s=[];for(var i=0;i<n;i++)s.push(sentence());return s.join(' ');}
+function gen(){var kind=$('kind').value,n=Math.max(1,Math.min(100,parseInt($('count').value,10)||1));$('count').value=n;
+var out='';
+if(kind==='words'){var w=[];for(var i=0;i<n;i++)w.push(pick());out=w.join(' ');
+if($('optStart').checked)out=('lorem ipsum dolor sit amet '+out).split(' ').slice(0,n).join(' ');}
+else if(kind==='sentences'){var s=[];for(var j=0;j<n;j++)s.push(sentence());out=s.join(' ');
+if($('optStart').checked)out=out.replace(/^[^.]+\./,'Lorem ipsum dolor sit amet, consectetur adipiscing elit.');}
+else{var p=[];for(var k=0;k<n;k++)p.push(para());
+if($('optStart').checked)p[0]='Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. '+p[0];
+out=$('optHtml').checked?p.map(function(x){return '<p>'+x+'</p>';}).join('\n'):p.join('\n\n');}
+$('out').value=out;
+var words=(out.replace(/<[^>]+>/g,'').match(/[^\s]+/g)||[]).length;
+$('stats').innerHTML='<div class="stat"><small>Words</small><strong>'+words+'</strong></div><div class="stat"><small>Characters</small><strong>'+out.length+'</strong></div>';}
+['kind','count','optStart','optHtml'].forEach(function(id){$(id).addEventListener('change',gen);});
+$('genBtn').addEventListener('click',gen);
+$('exampleBtn').addEventListener('click',function(){$('kind').value='paragraphs';$('count').value=2;$('optStart').checked=true;$('optHtml').checked=false;gen();$('msg').textContent='Example: 2 classic paragraphs. Change the amount and generate again.';$('msg').className='msg ok';});
+$('copyBtn').addEventListener('click',function(){copyText($('out').value,$('msg'));});
+$('dlBtn').addEventListener('click',function(){saveText($('out').value,'lorem-ipsum.txt');});
+gen();})();</script>
+</body></html>

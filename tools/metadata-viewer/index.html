@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Metadata Viewer · example.com</title>
+<meta name="description" content="Free metadata viewer by Guru: see the hidden EXIF, GPS location, camera and date data inside a photo or PDF. Read on your device, nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/metadata-viewer/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Metadata Viewer — Guru's free tools">
+<meta property="og:description" content="Free metadata viewer by Guru: see the hidden EXIF, GPS location, camera and date data inside a photo or PDF. Read on your device, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/metadata-viewer/">
+<meta property="og:image" content="https://example.com/assets/og-metadata-viewer.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Metadata Viewer on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Metadata Viewer — Guru's free tools">
+<meta name="twitter:description" content="Free metadata viewer by Guru: see the hidden EXIF, GPS location, camera and date data inside a photo or PDF. Read on your device, nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-metadata-viewer.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Metadata Viewer","url":"https://example.com/tools/metadata-viewer/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+<style>
+.app-ico{display:inline-flex;width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-9px;margin-right:10px;box-shadow:0 8px 20px rgba(110,20,35,.28)}
+.app-ico svg{width:25px;height:25px}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.modes button{min-height:48px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:inherit;font:inherit;font-weight:750;cursor:pointer}
+.modes button[aria-pressed="true"]{background:#6E1423;border-color:#6E1423;color:#FFF8F3}
+.stage{position:relative;margin:14px auto;max-width:100%;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;touch-action:none;cursor:crosshair}
+.stage canvas{display:block;width:100%;height:auto}
+.stage .hint{position:absolute;left:10px;bottom:10px;background:rgba(26,23,20,.82);color:#FFF8F3;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;pointer-events:none}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;margin:14px 0}
+select{width:100%}
+.metatable{width:100%;border-collapse:collapse;margin:12px 0;font-size:.96rem}
+.metatable th,.metatable td{text-align:left;padding:9px 10px;border-bottom:1.5px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.metatable th{width:38%;color:var(--muted);font-weight:750}
+.warnbox{background:rgba(255,221,0,.18);border:1.5px solid #C9A400;border-radius:14px;padding:13px 15px;margin:12px 0;font-weight:650}
+.okbox{background:rgba(30,122,70,.12);border:1.5px solid #1E7A46;border-radius:14px;padding:13px 15px;margin:12px 0;font-weight:650}
+.filelist{display:grid;gap:10px;margin:14px 0}
+.filerow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:11px 13px}
+.filerow b{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
+.badge{display:inline-flex;padding:3px 10px;border-radius:999px;background:#6E1423;color:#FFF8F3;font-size:.8rem;font-weight:800}
+.badge.soft{background:var(--tint);color:var(--burg)}
+textarea.out{width:100%;min-height:300px;font:inherit;font-size:16px;line-height:1.55;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+@media(max-width:560px){.metatable th{width:44%}.filerow .btn{flex:1}}
+</style></head><body>
+<div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>Metadata <span class="accent">Viewer</span></h1>
+<p class="sub">See the hidden information inside a photo or PDF — GPS location, camera, date, software — before you share the original file. Everything is read on your device.</p>
+<div class="panel">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a file"><b>Tap to choose a photo or PDF</b><br>or drop / paste it here. It stays on your device — nothing is uploaded.</div>
+<input type="file" id="file" accept="image/*,.pdf,application/pdf" hidden>
+<div id="work" hidden>
+<div id="alert"></div>
+<table class="metatable" id="table" aria-label="File metadata"></table>
+<div class="row"><button class="btn" id="copyBtn" type="button">Copy report</button><button class="btn ghost" id="txtBtn" type="button">Download .txt</button><a class="btn ghost" href="/tools/exif-remover/" style="text-decoration:none;display:inline-flex;align-items:center">Remove this data →</a><button class="btn ghost" id="resetBtn" type="button">Different file</button></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+</div></div>
+<p class="howto"><b>What is metadata?</b> Hidden information saved inside a photo — where it was taken (GPS), when, with which phone or camera, and what software edited it. Anyone you send the original file to can read it. Many apps strip it when you post, but emailing or messaging the original file usually keeps it. Check here, then clean it with the <a href="/tools/exif-remover/">EXIF / Metadata Remover</a> before sharing.</p>
+<p class="howto">More from the library: <a href="/tools/exif-remover/">EXIF Remover</a> · <a href="/tools/blur-face/">Blur Face</a> · <a href="/tools/redact-image/">Redact Image</a> · <a href="/tools/">All tools</a></p>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything happens only in this browser tab, on your device. Your file is never uploaded, used, shared or sold — not now, not later — and closing the tab removes it completely.</span></div>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+
+<script>
+
+/*META-PARSER-START*/
+function gpParseMeta(buf,name){
+ var b=new Uint8Array(buf),dv=new DataView(buf),rows=[],out={format:'Unknown',rows:rows,gps:null,hasExif:false,hasGps:false,hasXmp:false,width:0,height:0};
+ function ascii(off,len){var s='';for(var i=0;i<len&&off+i<b.length;i++){var c=b[off+i];if(c===0)break;s+=String.fromCharCode(c);}return s.trim();}
+ function fmtBytes(n){if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';return (n/1048576).toFixed(2)+' MB';}
+ rows.push(['File name',name||'—']);rows.push(['File size',fmtBytes(b.length)]);
+ function parseTiff(start){
+   if(start+8>b.length)return;
+   var le=ascii(start,2)==='II';if(!le&&ascii(start,2)!=='MM')return;
+   function u16(o){return dv.getUint16(o,le);}function u32(o){return dv.getUint32(o,le);}
+   if(u16(start+2)!==42)return;
+   out.hasExif=true;
+   var sizes={1:1,2:1,3:2,4:4,5:8,6:1,7:1,8:2,9:4,10:8,11:4,12:8};
+   function val(off,type,count){
+     var total=(sizes[type]||1)*count,vo=total<=4?off:start+u32(off);
+     if(vo<0||vo>=b.length)return null;
+     if(type===2)return ascii(vo,count);
+     var vals=[];
+     for(var i=0;i<Math.min(count,8);i++){
+       var p=vo+i*(sizes[type]||1);if(p>=b.length)break;
+       if(type===3)vals.push(dv.getUint16(p,le));
+       else if(type===4)vals.push(dv.getUint32(p,le));
+       else if(type===9)vals.push(dv.getInt32(p,le));
+       else if(type===5){var d=dv.getUint32(p+4,le);vals.push(d?dv.getUint32(p,le)/d:0);}
+       else if(type===10){var d2=dv.getInt32(p+4,le);vals.push(d2?dv.getInt32(p,le)/d2:0);}
+       else vals.push(b[p]);
+     }
+     return vals;
+   }
+   var names={0x010F:'Camera make',0x0110:'Camera model',0x0112:'Orientation',0x0131:'Software',0x0132:'Date / time',0x0100:'Image width',0x0101:'Image height',0x9003:'Taken (original)',0x9004:'Digitized',0x829A:'Exposure time',0x829D:'Aperture (f-number)',0x8827:'ISO',0x920A:'Focal length',0xA405:'Focal length (35mm)',0x9286:'User comment',0x010E:'Description',0x013B:'Artist',0x8298:'Copyright'};
+   function fmtVal(tag,v){
+     if(v===null||v===undefined||v===''||(Array.isArray(v)&&!v.length))return null;
+     if(typeof v==='string')return v;
+     if(tag===0x829A)return v[0]<1?'1/'+Math.round(1/v[0])+' s':v[0]+' s';
+     if(tag===0x829D)return 'f/'+(Math.round(v[0]*10)/10);
+     if(tag===0x920A||tag===0xA405)return Math.round(v[0])+' mm';
+     return v.map(function(x){return typeof x==='number'?Math.round(x*1000)/1000:x;}).join(', ');
+   }
+   function readIFD(relOff,kind){
+     var off=start+relOff;if(relOff<=0||off+2>b.length)return;
+     var n=u16(off),gpsData={};
+     for(var i=0;i<n;i++){
+       var e=off+2+i*12;if(e+12>b.length)break;
+       var tag=u16(e),type=u16(e+2),count=u32(e+4),v=val(e+8,type,count);
+       if(tag===0x8769){readIFD(u32(e+8),'exif');continue;}
+       if(tag===0x8825){readIFD(u32(e+8),'gps');continue;}
+       if(tag===0x927C){rows.push(['Maker notes','Present ('+count+' bytes, camera-private data)']);continue;}
+       if(kind==='gps'){gpsData[tag]=v;continue;}
+       if(names[tag]){var fv=fmtVal(tag,v);if(fv)rows.push([names[tag],fv]);}
+     }
+     if(kind==='gps'&&gpsData[2]&&gpsData[4]){
+       function dms(a){return a[0]+a[1]/60+a[2]/3600;}
+       var lat=dms(gpsData[2]),lon=dms(gpsData[4]);
+       if(gpsData[1]==='S')lat=-lat;if(gpsData[3]==='W')lon=-lon;
+       out.gps={lat:lat,lon:lon};out.hasGps=true;
+       rows.push(['GPS latitude',lat.toFixed(6)+'°']);rows.push(['GPS longitude',lon.toFixed(6)+'°']);
+       if(gpsData[6])rows.push(['GPS altitude',Math.round(gpsData[6][0])+' m']);
+     }
+   }
+   readIFD(u32(start+4),'ifd0');
+ }
+ if(b[0]===0xFF&&b[1]===0xD8){
+   out.format='JPEG image';var off=2;
+   while(off+4<=b.length){
+     if(b[off]!==0xFF)break;var marker=b[off+1];
+     if(marker===0xDA||marker===0xD9)break;
+     var len=dv.getUint16(off+2);if(len<2)break;
+     var seg=off+4;
+     if(marker===0xE1&&ascii(seg,4)==='Exif')parseTiff(seg+6);
+     else if(marker===0xE1&&ascii(seg,28).indexOf('xmp')>-1){out.hasXmp=true;rows.push(['XMP data','Present ('+(len-2)+' bytes of editing / caption data)']);}
+     else if(marker===0xFE){var c=ascii(seg,len-2);if(c)rows.push(['JPEG comment',c.slice(0,200)]);}
+     else if(marker>=0xC0&&marker<=0xCF&&marker!==0xC4&&marker!==0xC8&&marker!==0xCC){out.height=dv.getUint16(seg+1);out.width=dv.getUint16(seg+3);}
+     off+=2+len;
+   }
+ }else if(b[0]===0x89&&ascii(1,3)==='PNG'){
+   out.format='PNG image';var o=8;
+   while(o+12<=b.length){
+     var ln=dv.getUint32(o),type=ascii(o+4,4),data=o+8;
+     if(type==='IHDR'){out.width=dv.getUint32(data);out.height=dv.getUint32(data+4);}
+     else if(type==='tEXt'||type==='iTXt'){var z=ascii(data,Math.min(ln,400));var parts=z.split('\0');if(parts[1])rows.push(['PNG text: '+parts[0],parts.slice(1).join(' ').slice(0,300)]);}
+     else if(type==='eXIf'){parseTiff(data);}
+     else if(type==='tIME'&&ln>=7){rows.push(['Last modified (PNG)',dv.getUint16(data)+'-'+b[data+2]+'-'+b[data+3]+' '+b[data+4]+':'+b[data+5]]);}
+     else if(type==='IEND')break;
+     o+=12+ln;
+   }
+ }else if(ascii(0,4)==='RIFF'&&ascii(8,4)==='WEBP'){
+   out.format='WebP image';var o2=12;
+   while(o2+8<=b.length){
+     var t=ascii(o2,4),ln2=dv.getUint32(o2+4,true),d2=o2+8;
+     if(t==='VP8X'&&ln2>=10){out.width=1+(b[d2+4]|b[d2+5]<<8|b[d2+6]<<16);out.height=1+(b[d2+7]|b[d2+8]<<8|b[d2+9]<<16);
+       if(b[d2]&0x08)rows.push(['EXIF chunk','Flagged in file header']);
+       if(b[d2]&0x04){out.hasXmp=true;rows.push(['XMP data','Present']);}
+     }
+     else if(t==='EXIF')parseTiff(d2);
+     else if(t==='XMP '){out.hasXmp=true;}
+     o2=d2+ln2+(ln2%2);
+   }
+ }else if(ascii(0,4)==='%PDF'){
+   out.format='PDF document';
+   var txt='';for(var i=0;i<Math.min(b.length,2000000);i++)txt+=String.fromCharCode(b[i]);
+   ['Title','Author','Creator','Producer','Subject','Keywords'].forEach(function(k){
+     var m=txt.match(new RegExp('/'+k+'\\s*\\(([^)]{1,200})\\)'));
+     if(m)rows.push([k,m[1].replace(/\\([()\\])/g,'$1')]);
+   });
+   var cd=txt.match(/\/CreationDate\s*\(D:(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})/);
+   if(cd)rows.push(['Created',cd[1]+'-'+cd[2]+'-'+cd[3]+' '+cd[4]+':'+cd[5]]);
+   var pages=(txt.match(/\/Type\s*\/Page[^s]/g)||[]).length;
+   if(pages)rows.push(['Pages (approx.)',String(pages)]);
+ }else if(ascii(0,3)==='GIF'){
+   out.format='GIF image';out.width=dv.getUint16(6,true);out.height=dv.getUint16(8,true);
+ }else{
+   out.format='File (type not recognised for metadata)';
+ }
+ rows.splice(2,0,['Format',out.format]);
+ if(out.width)rows.splice(3,0,['Dimensions',out.width+' × '+out.height+' px']);
+ return out;
+}
+/*META-PARSER-END*/
+
+(function(){'use strict';
+var $=function(id){return document.getElementById(id)};
+var drop=$('drop'),fileEl=$('file'),msg=$('msg'),report='',baseName='metadata';
+function say(t,c){msg.textContent=t;msg.className='msg '+(c||'');}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+drop.addEventListener('click',function(){fileEl.click();});
+drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fileEl.click();}});
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){var f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f)load(f);});
+document.addEventListener('paste',function(e){var items=e.clipboardData&&e.clipboardData.files;if(items&&items[0])load(items[0]);});
+fileEl.addEventListener('change',function(){if(fileEl.files[0])load(fileEl.files[0]);});
+async function load(f){
+ say('Reading metadata on your device…','');
+ try{
+  var meta=gpParseMeta(await f.arrayBuffer(),f.name);
+  baseName=f.name.replace(/\.[^.]+$/,'')||'metadata';
+  $('table').innerHTML=meta.rows.map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>';}).join('');
+  report='Metadata report — '+f.name+'\n'+meta.rows.map(function(r){return r[0]+': '+r[1];}).join('\n');
+  var alert='';
+  if(meta.hasGps){
+    var q=meta.gps.lat.toFixed(6)+','+meta.gps.lon.toFixed(6);
+    alert='<div class="warnbox">📍 <b>This file contains GPS location</b> ('+q+'). Anyone with the original file can see where it was taken. <a href="https://www.google.com/maps?q='+q+'" target="_blank" rel="noopener noreferrer">See it on a map</a> (opens Google Maps), then remove it with the <a href="/tools/exif-remover/">EXIF Remover</a> before sharing.</div>';
+  }else if(meta.hasExif||meta.hasXmp){
+    alert='<div class="warnbox">ℹ️ This file contains hidden metadata (camera / date / software details below), but no GPS location was found. Remove it before sharing if you want it gone.</div>';
+  }else{
+    alert='<div class="okbox">✓ No EXIF, GPS or XMP metadata found in this file. It looks clean to share.</div>';
+  }
+  $('alert').innerHTML=alert;
+  drop.innerHTML='<b>'+esc(f.name)+'</b><br>Tap to choose a different file.';
+  $('work').hidden=false;
+  say('Done — read entirely on your device.','ok');
+  $('work').scrollIntoView({behavior:'smooth',block:'nearest'});
+ }catch(e){say('Could not read that file. Try a JPG, PNG, WebP photo or a PDF.','err');}
+}
+$('copyBtn').addEventListener('click',function(){
+ function done(){say('Report copied ✓','ok');}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(report).then(done).catch(function(){say('Copy failed — download the .txt instead.','err');});
+ else say('Copy is not available here — download the .txt instead.','err');
+});
+$('txtBtn').addEventListener('click',function(){
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([report],{type:'text/plain'}));a.download=baseName+'-metadata.txt';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+});
+$('resetBtn').addEventListener('click',function(){fileEl.click();});
+})();
+
+</script>
+</body></html>

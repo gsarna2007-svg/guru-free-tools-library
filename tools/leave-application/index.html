@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leave Application Generator · example.com</title>
+<meta name="description" content="Free leave application generator by Guru: formal or short leave letter for school, college or office with dates counted for you. Copy, download PDF or txt. Nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/leave-application/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Leave Application Generator — Guru's free tools">
+<meta property="og:description" content="Formal or short leave letter for school, college or office. Dates counted, PDF download.">
+<meta property="og:url" content="https://example.com/tools/leave-application/">
+<meta property="og:image" content="https://example.com/assets/og-leave-application.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Leave Application Generator on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Leave Application Generator — Guru's free tools">
+<meta name="twitter:description" content="Formal or short leave letter for school, college or office. Dates counted, PDF download.">
+<meta name="twitter:image" content="https://example.com/assets/og-leave-application.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>
+.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}
+textarea{width:100%;min-height:64px;resize:vertical}
+.paper{background:#fff;color:#1A1714;border-radius:16px;border:1.5px solid #E3DAD0;padding:26px 24px;text-align:left;box-shadow:0 14px 34px rgba(26,23,20,.10);overflow-wrap:anywhere;line-height:1.65;font-size:.98rem;white-space:pre-wrap}
+.paper h2{margin:0 0 14px;font-size:1.25rem;color:#6E1423;white-space:normal}
+.ai-box{border:1.5px dashed var(--line);border-radius:16px;padding:16px;margin-top:16px;text-align:left}
+.ai-box label{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;line-height:1.5;cursor:pointer}
+.ai-box input[type=checkbox]{width:24px;height:24px;flex:none;margin-top:2px}
+.hl-card{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;text-align:left}
+.hl-card p{margin:0;flex:1;line-height:1.5;overflow-wrap:anywhere}
+.hl-card .meta{font-size:.75rem;color:var(--muted);white-space:nowrap}
+.hl-copy{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;cursor:pointer;flex:none}
+@media(max-width:560px){.paper{padding:20px 16px}.hl-card{flex-wrap:wrap}}
+@media print{body>*{display:none!important}.paper{position:absolute;inset:0;border:none;box-shadow:none;border-radius:0}@page{size:letter;margin:16mm}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Leave Application Generator","url":"https://example.com/tools/leave-application/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Leave Application <span class="accent">Generator</span></h1>
+<p class="sub">A clean leave application for <b>school, college or office</b> in under a minute. Pick the reason and dates — the days are counted for you — then copy it or download the PDF. It opens with a made-up example.</p>
+<div class="panel"><div class="grid">
+<div>
+<div class="row"><div class="field"><label class="f" for="kind">Leave from</label><select id="kind"><option>School</option><option>College / University</option><option>Office / Job</option></select></div>
+<div class="field"><label class="f" for="style">Style</label><select id="style"><option>Formal</option><option>Short &amp; simple</option></select></div></div>
+<div class="row"><div class="field"><label class="f" for="name">Your name</label><input id="name" type="text" autocomplete="name"></div>
+<div class="field"><label class="f" for="role">Class / role</label><input id="role" type="text" placeholder="e.g. Grade 10-B, or Sales Assistant"></div></div>
+<div class="field"><label class="f" for="to">Addressed to</label><input id="to" type="text" placeholder="e.g. The Principal, Example School"></div>
+<div class="row"><div class="field"><label class="f" for="reason">Reason</label><select id="reason"><option>Family function</option><option>Not feeling well</option><option>Personal work</option><option>Family emergency</option><option>Travel</option><option>Exam preparation</option><option>Other</option></select></div>
+<div class="field"><label class="f" for="detail">Reason detail (optional)</label><input id="detail" type="text" placeholder="e.g. my cousin's wedding in another city"></div></div>
+<div class="row"><div class="field"><label class="f" for="from">From date</label><input id="from" type="date"></div>
+<div class="field"><label class="f" for="till">To date</label><input id="till" type="date"></div></div>
+<div class="field"><label class="f" for="handover">Work / studies cover (optional)</label><input id="handover" type="text" placeholder="e.g. I will complete pending homework before leaving"></div>
+<div class="field"><label class="f" for="contact">Contact while away (optional)</label><input id="contact" type="text" placeholder="Phone or email"></div>
+<div class="row"><button class="btn ghost" id="exampleBtn" type="button">Load example</button><button class="btn ghost" id="blankBtn" type="button">Start blank</button></div>
+</div>
+<div class="preview">
+<div class="paper" id="paper" aria-label="Leave application preview"></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+<div class="row" style="margin-top:14px"><button class="btn" id="dlPdf" type="button">Download PDF</button><button class="btn ghost" id="copyBtn" type="button">Copy text</button><button class="btn ghost" id="dlTxt" type="button">Download .txt</button></div>
+<p class="howto" style="text-align:left">Download PDF opens your print screen — choose “Save as PDF”, or copy the text into an email. Apply as early as you can, and keep the reason honest and short.</p>
+</div></div></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> your name and reason stay on your device and are processed only in this browser tab. They are never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More from the library: <a href="/tools/sop-generator/">SOP Generator</a> · <a href="/tools/resume-builder/">Resume Builder</a> · <a href="/tools/linkedin-headline-generator/">LinkedIn Headline Generator</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function v(id){return ($(id).value||'').trim();}
+function dl(name,text){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);}
+function copyTxt(t,msgEl){if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){msgEl.textContent='Copied ✓';msgEl.className='msg ok';});}
+
+function today(off){var d=new Date();d.setDate(d.getDate()+(off||0));return d.toISOString().slice(0,10);}
+function fmt(vv){if(!vv)return '—';var d=new Date(vv+'T12:00:00');return isNaN(d)?vv:d.toLocaleDateString('en-CA',{weekday:'short',year:'numeric',month:'long',day:'numeric'});}
+function days(){var a=new Date(v('from')+'T12:00:00'),b=new Date(v('till')+'T12:00:00');if(isNaN(a)||isNaN(b))return 0;return Math.round((b-a)/86400000)+1;}
+function build(){
+  var n=days(),kind=v('kind'),name=v('name')||'Your Name',role=v('role');
+  var reason=v('detail')||v('reason').toLowerCase();
+  var span=n===1?('on '+fmt(v('from'))):('from '+fmt(v('from'))+' to '+fmt(v('till'))+' ('+n+' days)');
+  var subject='Subject: Application for leave '+(n===1?'for one day':'for '+n+' days');
+  if(v('style')==='Short & simple'){
+    return 'To,\n'+(v('to')||'The Principal / Manager')+'\n\n'+subject+'\n\nRespected Sir/Madam,\n\nI request leave '+span+' because of '+reason+'.'
+      +(v('handover')?' '+v('handover')+'.':'')
+      +'\n\nPlease grant me leave for these days. I will be thankful to you.'
+      +'\n\nYours sincerely,\n'+name+(role?'\n'+role:'')+(v('contact')?'\n'+v('contact'):'');
+  }
+  var place=kind==='Office / Job'?'work':(kind==='School'?'school':'college');
+  return 'To,\n'+(v('to')||'The Principal / Manager')+'\n\nDate: '+fmt(today(0))+'\n\n'+subject+'\n\nRespected Sir/Madam,\n\nWith due respect, I, '+name+(role?', '+role+',':'')
+    +' would like to request leave from '+place+' '+span+'. The reason for my leave is '+reason+'.'
+    +(v('handover')?' Before leaving, I will make sure that '+v('handover').charAt(0).toLowerCase()+v('handover').slice(1)+'.':'')
+    +(v('contact')?' In case of anything urgent, I can be reached at '+v('contact')+'.':'')
+    +'\n\nI will return on the next working day after my leave and catch up on anything I have missed. I kindly request you to grant me leave for the above-mentioned period. I shall be very thankful to you.'
+    +'\n\nYours sincerely,\n'+name+(role?'\n'+role:'')+(v('contact')?'\n'+v('contact'):'');
+}
+function render(){
+  $('paper').textContent=build();
+  var n=days();
+  $('msg').textContent=n>0?('Ready — '+n+(n===1?' day':' days')+' of leave. Download the PDF or copy the text.'):'Pick valid from and to dates.';
+  $('msg').className='msg '+(n>0?'ok':'err');
+}
+function example(){
+  $('kind').value='College / University';$('style').value='Formal';
+  $('name').value='Alex Example';$('role').value='First-year Commerce student';
+  $('to').value='The Dean, Example University';$('reason').value='Family function';
+  $('detail').value='a family function in my hometown';$('from').value=today(7);$('till').value=today(9);
+  $('handover').value='I will submit my assignment before leaving';$('contact').value='alex@example.com';
+  render();
+}
+function blank(){['name','role','to','detail','handover','contact'].forEach(function(id){$(id).value='';});$('from').value=today(1);$('till').value=today(1);render();$('name').focus();}
+['kind','style','name','role','to','reason','detail','from','till','handover','contact'].forEach(function(id){
+  $(id).addEventListener('input',render);$(id).addEventListener('change',render);
+});
+$('exampleBtn').addEventListener('click',example);
+$('blankBtn').addEventListener('click',blank);
+$('dlPdf').addEventListener('click',function(){window.print();});
+$('copyBtn').addEventListener('click',function(){copyTxt(build(),$('msg'));});
+$('dlTxt').addEventListener('click',function(){dl('leave-application.txt',build());});
+example();
+})();</script></body></html>
