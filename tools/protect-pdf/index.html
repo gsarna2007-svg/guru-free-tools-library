@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Protect PDF — Add a Password · example.com</title>
+<meta name="description" content="Free tool by Guru: add a password to a PDF with AES-256 encryption, right in your browser. No sign-up, your PDF and password are never uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/protect-pdf/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Protect PDF — Guru's free tools">
+<meta property="og:description" content="Add an AES-256 password to a PDF in your browser. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/protect-pdf/">
+<meta property="og:image" content="https://example.com/assets/og-protect-pdf.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Protect PDF on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Protect PDF — Guru's free tools">
+<meta name="twitter:description" content="Add a password to a PDF in your browser. Free, no sign-up, nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-protect-pdf.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Protect PDF","url":"https://example.com/tools/protect-pdf/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+<style>
+.app-ico{display:inline-flex;width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-9px;margin-right:10px;box-shadow:0 8px 20px rgba(110,20,35,.28)}
+.app-ico svg{width:25px;height:25px}
+.pw-row{display:flex;gap:10px;align-items:stretch}.pw-row input{flex:1;min-width:0}
+.pw-row button{min-height:52px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;line-height:1.4}
+.check input{flex:none}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;margin:14px 0}
+.grid2 .field{min-width:0}
+input[type=password],input[type=text],select{width:100%}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;width:0;background:#6E1423;border-radius:99px;transition:width .25s}
+</style></head><body>
+<div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span>
+<button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.4" fill="currentColor" stroke="none"/></svg></span>Protect <span class="accent">PDF</span></h1>
+<p class="sub">Sending a passport copy, a contract or bank details? Add a password before it leaves your hands. This encrypts the PDF with <b>AES-256</b> right in your browser — your PDF and password never leave your device and are never uploaded, used, shared or sold. Share the password separately, not in the same email.</p>
+<div class="panel">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a PDF to protect"><b>Tap to choose a PDF</b><br>or drop it here. It stays on your device.</div>
+<input type="file" id="file" accept="application/pdf,.pdf" hidden>
+<div id="work" hidden>
+<div class="stats"><div class="stat"><small>File</small><strong id="stName">—</strong></div><div class="stat"><small>Pages</small><strong id="stPages">—</strong></div><div class="stat"><small>Size</small><strong id="stSize">—</strong></div></div>
+<div class="grid2">
+<div class="field"><label class="f" for="pw">Password to open the PDF</label>
+<div class="pw-row"><input type="password" id="pw" autocomplete="new-password" autocapitalize="none" spellcheck="false" placeholder="At least 4 characters — longer is stronger"><button type="button" id="showPw" aria-pressed="false">Show</button></div>
+<div class="meter" aria-hidden="true"><i id="meterFill"></i></div><small id="strength">A short phrase you can remember beats a short word. 12+ characters is a good target.</small></div>
+<div class="field"><label class="f" for="pw2">Type it again</label><input type="password" id="pw2" autocomplete="new-password" autocapitalize="none" spellcheck="false" placeholder="Same password again">
+<label class="f" for="algo" style="margin-top:12px">Encryption</label><select id="algo"><option value="AES-256" selected>AES-256 (strongest, modern readers)</option><option value="AES-128">AES-128 (older readers)</option></select></div>
+</div>
+<div class="grid2">
+<div class="field"><span class="f">After opening, allow:</span>
+<label class="check"><input type="checkbox" id="allowPrint" checked> Printing</label>
+<label class="check"><input type="checkbox" id="allowCopy" checked> Copying text</label>
+<label class="check"><input type="checkbox" id="allowEdit"> Editing / filling forms</label></div>
+<div class="field"><p class="howto" style="margin:0"><b>Please remember:</b> if you forget this password, nobody can recover the file — not even me. Keep your original PDF and store the password somewhere safe. Permission switches are polite requests that some readers ignore; the password itself is the real lock.</p></div>
+</div>
+<div class="row"><button class="btn" id="goBtn" type="button">Add password &amp; download</button><button class="btn ghost" id="resetBtn" type="button">Different PDF</button></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+</div></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> encryption happens only in this browser tab, on your device. Your PDF and password are never uploaded, used, shared or sold — not now, not later — and closing the tab removes them completely. The password boxes are cleared as soon as you download.</span></div>
+<p class="howto"><b>Good to know:</b> AES-256 needs a modern reader (current Acrobat, Preview, Chrome, Edge and Firefox are fine). Pick AES-128 only if the person receiving it uses very old software. A digital signature on the original will no longer validate on the protected copy. Already have a locked PDF and know its password? Use <a href="/tools/remove-pdf-password/">Remove PDF Password</a>.</p>
+<p class="howto">More from the library: <a href="/tools/remove-pdf-password/">Remove PDF Password</a> · <a href="/tools/redact-pdf/">Redact PDF</a> · <a href="/tools/sign-pdf/">Sign PDF</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>
+(function(){'use strict';
+var $=function(id){return document.getElementById(id)};
+var drop=$('drop'),fileEl=$('file'),msg=$('msg');
+var origFile=null,srcBytes=null,busy=false,libP=null,pages=0;
+function say(t,c){msg.textContent=t;msg.className='msg '+(c||'');}
+function loadLib(){if(window.PDFLib)return Promise.resolve();if(!libP)libP=new Promise(function(res,rej){var s=document.createElement('script');s.src='/tools/pdf-lib-crypto.min.js?v=20261219a';s.onload=res;s.onerror=function(){libP=null;rej(new Error('Could not load the PDF engine. Check your connection and try again.'));};document.head.appendChild(s);});return libP;}
+drop.addEventListener('click',function(){fileEl.click();});
+drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fileEl.click();}});
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){var f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f)load(f);});
+fileEl.addEventListener('change',function(){if(fileEl.files[0])load(fileEl.files[0]);});
+$('showPw').addEventListener('click',function(){var show=$('pw').type==='password';$('pw').type=show?'text':'password';$('pw2').type=show?'text':'password';this.textContent=show?'Hide':'Show';this.setAttribute('aria-pressed',show?'true':'false');$('pw').focus();});
+$('pw').addEventListener('input',function(){
+ var v=this.value,score=0;
+ if(v.length>=4)score++;if(v.length>=8)score++;if(v.length>=12)score++;
+ if(/[a-z]/.test(v)&&/[A-Z]/.test(v))score++;if(/\d/.test(v))score++;if(/[^A-Za-z0-9]/.test(v))score++;
+ var labels=['Too short','Weak','Okay','Good','Strong','Very strong','Excellent'];
+ $('meterFill').style.width=Math.min(100,score*17)+'%';
+ $('strength').textContent=v?('Strength: '+labels[Math.min(score,6)]+(v.length<12?' — longer is stronger.':' — nice.')):'A short phrase you can remember beats a short word. 12+ characters is a good target.';
+});
+async function load(f){
+ if(!f||(!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf')){say('That file is not a PDF.','err');return;}
+ origFile=f;say('Opening your PDF…','');
+ try{await loadLib();srcBytes=new Uint8Array(await f.arrayBuffer());
+  var doc=await PDFLib.PDFDocument.load(srcBytes,{ignoreEncryption:true,updateMetadata:false});
+  if(doc.isEncrypted){$('work').hidden=true;say('This PDF already has a password. Remove it first with the Remove PDF Password tool, then protect it with your new one.','err');return;}
+  pages=doc.getPageCount();
+  $('stName').textContent=f.name;$('stPages').textContent=pages;$('stSize').textContent=GPTools.fmtBytes(f.size);
+  drop.innerHTML='<b>'+f.name.replace(/[<>&"]/g,'')+'</b> ('+GPTools.fmtBytes(f.size)+')<br>Tap to choose a different PDF.';
+  $('work').hidden=false;
+  say(pages+' page'+(pages===1?'':'s')+' loaded. Choose a password below.','ok');
+  $('work').scrollIntoView({behavior:'smooth',block:'nearest'});
+ }catch(e){say('Could not open that PDF. It may be damaged.','err');}
+}
+function randomOwner(){var a=new Uint8Array(24);crypto.getRandomValues(a);return Array.from(a,function(b){return b.toString(16).padStart(2,'0')}).join('');}
+function download(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);}
+$('goBtn').addEventListener('click',async function(){
+ if(!origFile||busy)return;
+ var pw=$('pw').value,pw2=$('pw2').value;
+ if(pw.length<4){say('Choose a password of at least 4 characters. Longer is much stronger.','err');$('pw').focus();return;}
+ if(pw!==pw2){say('The two passwords do not match. Type them again.','err');$('pw2').focus();return;}
+ busy=true;$('goBtn').disabled=true;say('Encrypting on your device…','');
+ try{
+  var doc=await PDFLib.PDFDocument.load(srcBytes,{updateMetadata:false});
+  doc.encrypt({userPassword:pw,ownerPassword:randomOwner(),algorithm:$('algo').value,
+   permissions:{printing:$('allowPrint').checked?'highResolution':false,copying:$('allowCopy').checked,modifying:$('allowEdit').checked,fillingForms:$('allowEdit').checked,annotating:$('allowEdit').checked}});
+  var out=await doc.save({useObjectStreams:true});
+  var lockedOk=false;
+  try{await PDFLib.PDFDocument.load(out,{updateMetadata:false});}catch(e){lockedOk=true;}
+  var check=await PDFLib.PDFDocument.load(out,{password:pw,updateMetadata:false});
+  if(!lockedOk||check.getPageCount()!==pages)throw new Error('The protected copy did not verify, so nothing was downloaded. Your original is untouched.');
+  var base=(origFile.name.replace(/\.pdf$/i,'')||'document');
+  download(new Blob([out],{type:'application/pdf'}),base+'-protected.pdf');
+  $('pw').value='';$('pw2').value='';$('pw').type='password';$('pw2').type='password';$('showPw').textContent='Show';$('meterFill').style.width='0';
+  say('Downloaded '+base+'-protected.pdf ('+pages+' page'+(pages===1?'':'s')+', '+GPTools.fmtBytes(out.length)+') ✓ It now asks for your password. Send the password separately — and do not forget it.','ok');
+ }catch(e){say(e&&e.message?e.message:'Something went wrong protecting that PDF.','err');}
+ busy=false;$('goBtn').disabled=false;
+});
+$('resetBtn').addEventListener('click',function(){origFile=null;srcBytes=null;pages=0;fileEl.value='';$('pw').value='';$('pw2').value='';$('work').hidden=true;
+ drop.innerHTML='<b>Tap to choose a PDF</b><br>or drop it here. It stays on your device.';drop.scrollIntoView({behavior:'smooth',block:'center'});});
+})();
+</script></body></html>

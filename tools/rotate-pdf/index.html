@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rotate PDF · example.com</title>
+<meta name="description" content="Free PDF rotator by Guru: rotate all, odd, even or chosen PDF pages 90, 180 or 270 degrees in your browser. Nothing uploaded, no sign-up, no watermark.">
+<meta name="author" content="Gurkiratsingh Sarna">
+<link rel="canonical" href="https://example.com/tools/rotate-pdf/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Rotate PDF — Guru's free tools">
+<meta property="og:description" content="Turn sideways PDF pages upright. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/rotate-pdf/">
+<meta property="og:image" content="https://example.com/assets/og-rotate-pdf.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Rotate PDF on example.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rotate PDF — Guru's free tools">
+<meta name="twitter:description" content="Turn sideways PDF pages upright. Free, no sign-up, nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-rotate-pdf.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Rotate PDF","url":"https://example.com/tools/rotate-pdf/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+<style>.app-ico{display:inline-flex;width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-9px;margin-right:10px;box-shadow:0 8px 20px rgba(110,20,35,.28)}
+.app-ico svg{width:25px;height:25px}
+.ai-badge{display:inline-flex;vertical-align:middle;margin-left:8px;padding:3px 9px;border-radius:999px;background:#FFDD00;color:#111;border:1.5px solid #111;font-size:.72rem;font-weight:900;letter-spacing:.04em;line-height:1.2;white-space:nowrap}
+.bar{height:12px;border-radius:999px;background:var(--tint);border:1.5px solid var(--line);overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6E1423,#8E1B30);border-radius:999px;transition:width .25s ease}
+.outbox{width:100%;min-height:180px;white-space:pre-wrap;overflow-wrap:anywhere}
+.diff{border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;background:var(--paper);max-height:420px;overflow:auto;line-height:1.55;font-size:.95rem}
+.diff .add{background:rgba(30,122,70,.16);border-radius:6px;padding:1px 4px}
+.diff .del{background:rgba(179,38,30,.14);border-radius:6px;padding:1px 4px;text-decoration:line-through}
+.diff p{margin:0 0 8px}
+.cropwrap{position:relative;max-width:520px;margin:0 auto}
+.cropwrap canvas{width:100%;height:auto;display:block;border-radius:14px;border:1.5px solid var(--line);background:#fff}
+.cropbox{position:absolute;border:2.5px dashed #6E1423;background:rgba(110,20,35,.08);pointer-events:none;border-radius:4px}
+.checkrow{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 14px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span>
+    <span class="sp"></span>
+    <button class="pill" id="shareTool" type="button">Share</button>
+    <button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button>
+    <a class="pill" href="/tools/">All tools</a>
+  </header>
+  <p class="eyebrow">Guru's free tool library</p>
+  <h1><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/></svg></span>Rotate <span class="accent">PDF</span></h1>
+  <p class="sub">Scanned a page sideways? Turn it upright — every page, just the odd or even ones, or only the pages you pick. Your PDF stays on your device.</p>
+  <div class="panel">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Tap to choose a PDF"><b>Tap to choose a PDF</b><br>or drop it here. It stays on your device.</div>
+    <input type="file" id="dropInput" accept="application/pdf,.pdf" hidden>
+    <div id="work" hidden>
+      <div class="grid" style="margin-top:16px">
+        <div class="field"><label class="f" for="angle">Turn by</label>
+        <select id="angle"><option value="90">90° clockwise</option><option value="180">180° (upside down)</option><option value="270">90° anticlockwise</option></select></div>
+        <div class="field"><label class="f" for="which">Which pages</label>
+        <select id="which"><option value="all">All pages</option><option value="odd">Odd pages (1, 3, 5…)</option><option value="even">Even pages (2, 4, 6…)</option><option value="pick">Pages I pick</option></select></div>
+      </div>
+      <div class="field" id="pickField" hidden><label class="f" for="pages">Pages</label><input id="pages" type="text" placeholder="1, 3-5, 9" autocomplete="off"></div>
+<div class="stats"><div class="stat"><small>File</small><strong id="stFile">—</strong></div><div class="stat"><small>Size</small><strong id="stSize">—</strong></div><div class="stat"><small>Pages</small><strong id="stPages">—</strong></div><div class="stat"><small>Rotated</small><strong id="stDone">—</strong></div></div><div class="bar" id="barWrap" hidden><i id="barFill"></i></div>
+      <div class="row"><button class="btn" id="goBtn" type="button">Rotate pages</button><button class="btn ghost" id="dlBtn" type="button" disabled>Download rotated PDF</button><button class="btn ghost" id="clearBtn" type="button">Clear</button></div>
+      <div class="msg" id="msg" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything happens only in this browser tab, on your device. Your files are never uploaded, used, shared or sold — not now, not later — and closing the tab removes them completely.</span></div>
+  <p class="howto"><b>Good to know:</b> Rotation is saved into the file, so it opens the right way everywhere. Pages keep their original quality. Password-protected PDFs cannot be opened here.</p>
+  <p class="howto">More from the library: <a href="/tools/split-pdf/">Split PDF</a> · <a href="/tools/crop-pdf/">Crop PDF</a> · <a href="/tools/pdf-editor/">PDF Editor</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+  <footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script src="/tools/pdf-common.js?v=20261219a"></script>
+<script>(function(){'use strict';
+function $(id){return document.getElementById(id)}
+var file=null,outBlob=null,outName='',busy=false;
+function say(t,cls){var m=$('msg');m.textContent=t;m.className='msg '+(cls||'');}
+function progress(p){$('barWrap').hidden=false;$('barFill').style.width=Math.round(p*100)+'%';}
+function setOut(blob,name){outBlob=blob;outName=name;$('dlBtn').disabled=!blob;}
+function download(){if(!outBlob)return;GPPdf.downloadBlob(outBlob,outName);say('Downloaded '+outName+' ✓','ok');}
+function busySet(b){busy=b;$('goBtn').disabled=b;}
+function fail(e){say(e&&e.message?e.message:'Something went wrong. Try again.','err');$('barWrap').hidden=true;}
+function pick(onPick){
+  GPPdf.wireDrop($('drop'),$('dropInput'),function(list){
+    var f=list&&list[0];if(!f)return;
+    if(!GPPdf.isPdf(f)){say('That is not a PDF. Choose a .pdf file.','err');return;}
+    file=f;setOut(null,'');$('work').hidden=false;
+    if($('stFile'))$('stFile').textContent=f.name;
+    if($('stSize'))$('stSize').textContent=GPTools.fmtBytes(f.size);
+    say('Ready: '+f.name,'');
+    if(onPick)onPick(f);
+  });
+  $('dlBtn').addEventListener('click',download);
+  $('clearBtn').addEventListener('click',function(){file=null;setOut(null,'');$('work').hidden=true;$('barWrap').hidden=true;say('Cleared.','');});
+}
+
+pick(async function(f){try{var d=await GPPdf.openPdfLib(f);$('stPages').textContent=d.getPageCount();}catch(e){fail(e);}});
+$('which').addEventListener('change',function(){$('pickField').hidden=$('which').value!=='pick';});
+$('goBtn').addEventListener('click',async function(){
+  if(busy||!file)return;busySet(true);progress(0.05);say('Loading the PDF engine…','');
+  try{
+    var PDFLib=await GPPdf.loadPdfLib();
+    var doc=await GPPdf.openPdfLib(file),total=doc.getPageCount(),angle=parseInt($('angle').value,10);
+    var targets=[];
+    if($('which').value==='all'){for(var i=0;i<total;i++)targets.push(i);}
+    else if($('which').value==='odd'){for(var i=0;i<total;i+=2)targets.push(i);}
+    else if($('which').value==='even'){for(var i=1;i<total;i+=2)targets.push(i);}
+    else targets=GPPdf.parsePageList($('pages').value,total);
+    targets.forEach(function(i){
+      var page=doc.getPage(i),cur=page.getRotation().angle||0;
+      page.setRotation(PDFLib.degrees(((cur+angle)%360+360)%360));
+    });
+    progress(0.8);
+    var bytes=await doc.save({useObjectStreams:true});
+    setOut(new Blob([bytes],{type:'application/pdf'}),GPPdf.baseName(file.name)+'-rotated.pdf');
+    $('stPages').textContent=total;$('stDone').textContent=targets.length;
+    progress(1);say('Done — '+targets.length+' of '+total+' pages turned '+angle+'°. Download below.','ok');
+  }catch(e){fail(e);}
+  busySet(false);
+});
+
+})();
+</script>
+</body>
+</html>

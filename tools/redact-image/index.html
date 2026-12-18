@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Redact Image · example.com</title>
+<meta name="description" content="Free redact image tool by Guru: cover names, addresses, faces and account numbers in a photo or screenshot with black boxes, blur or pixelate. Nothing uploaded, no sign-up.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/redact-image/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Redact Image — Guru's free tools">
+<meta property="og:description" content="Black out, blur or pixelate private parts of a photo or screenshot — in your browser. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/redact-image/">
+<meta property="og:image" content="https://example.com/assets/og-redact-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Redact Image on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Redact Image — Guru's free tools">
+<meta name="twitter:description" content="Black out, blur or pixelate private parts of a photo or screenshot — in your browser. Free, no sign-up, nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-redact-image.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Redact Image","url":"https://example.com/tools/redact-image/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+<style>
+.app-ico{display:inline-flex;width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-9px;margin-right:10px;box-shadow:0 8px 20px rgba(110,20,35,.28)}
+.app-ico svg{width:25px;height:25px}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.modes button{min-height:48px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:inherit;font:inherit;font-weight:750;cursor:pointer}
+.modes button[aria-pressed="true"]{background:#6E1423;border-color:#6E1423;color:#FFF8F3}
+.stage{position:relative;margin:14px auto;max-width:100%;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;touch-action:none;cursor:crosshair}
+.stage canvas{display:block;width:100%;height:auto}
+.stage .hint{position:absolute;left:10px;bottom:10px;background:rgba(26,23,20,.82);color:#FFF8F3;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;pointer-events:none}
+.pager{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.pager button{min-height:48px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:inherit;font:inherit;font-weight:750;cursor:pointer}
+.pager button:disabled{opacity:.4;cursor:default}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;margin:14px 0}
+select{width:100%}
+</style></head><body>
+<div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span>
+<button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m5 17 4.5-4.5 3 3L16 12l3 3"/><rect x="9" y="8.6" width="9" height="3.4" rx=".6" fill="currentColor" stroke="none"/></svg></span>Redact <span class="accent">Image</span></h1>
+<p class="sub">Sharing a screenshot with your address, account number or a face in it? Drag a box over the private part — black box, blur or pixelate — and download a safe copy. It all happens in your browser; your image never leaves your device and is never uploaded, used, shared or sold.</p>
+<div class="panel">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose an image to redact"><b>Tap to choose an image</b><br>or drop / paste it here. It stays on your device.</div>
+<input type="file" id="file" accept="image/*" hidden>
+<div id="work" hidden>
+<div class="modes" id="modes" role="group" aria-label="Redaction style">
+<button type="button" data-mode="black" aria-pressed="true">⬛ Black box</button>
+<button type="button" data-mode="blur" aria-pressed="false">🌫️ Blur</button>
+<button type="button" data-mode="pixel" aria-pressed="false">▦ Pixelate</button></div>
+<p class="howto">Drag a box over anything private — a name, address, account number, a face. Pick black box, blur or pixelate first; each box keeps the style you chose for it.</p>
+<div class="stage" id="stage"><canvas id="cv"></canvas><span class="hint">Drag to cover</span></div>
+<div class="stats"><div class="stat"><small>Image</small><strong id="stName">—</strong></div><div class="stat"><small>Boxes</small><strong id="stBoxes">0</strong></div><div class="stat"><small>Size</small><strong id="stSize">—</strong></div></div>
+<div class="grid2"><div class="field"><label class="f" for="fmt">Download as</label><select id="fmt"><option value="png">PNG (best quality)</option><option value="jpeg">JPG (smaller)</option><option value="webp">WebP</option></select></div></div>
+<div class="row"><button class="btn" id="goBtn" type="button">Download redacted image</button><button class="btn ghost" id="undoBtn" type="button">↩ Undo box</button><button class="btn ghost" id="clearBtn" type="button">Clear boxes</button><button class="btn ghost" id="resetBtn" type="button">Different image</button></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+</div></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> redaction happens only in this browser tab, on your device. Your file is never uploaded, used, shared or sold — not now, not later — and closing the tab removes it completely.</span></div>
+<p class="howto"><b>Good to know:</b> the boxes are burned into the pixels of the downloaded image, so what is under a black box cannot be recovered from the file. Blur and pixelate hide detail too, but for account numbers and IDs the black box is the safest. HEIC photos: convert first with the <a href="/tools/heic-to-jpg/">HEIC to JPG</a> tool if your browser cannot open them.</p>
+<p class="howto">More from the library: <a href="/tools/redact-pdf/">Redact PDF</a> · <a href="/tools/image-compressor/">Image Compressor</a> · <a href="/tools/background-remover/">Background Remover</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>
+function applyBox(ctx,srcCanvas,b,W,H){
+ var x=Math.round(b.x*W),y=Math.round(b.y*H),w=Math.max(1,Math.round(b.w*W)),h=Math.max(1,Math.round(b.h*H));
+ if(b.mode==='black'){ctx.fillStyle='#000';ctx.fillRect(x,y,w,h);return;}
+ if(b.mode==='pixel'){
+   var px=Math.max(6,Math.round(Math.min(w,h)/6));
+   var tw=Math.max(1,Math.round(w/px)),th=Math.max(1,Math.round(h/px));
+   var t=document.createElement('canvas');t.width=tw;t.height=th;
+   var sx=srcCanvas.width/W,sy=srcCanvas.height/H;t.getContext('2d').drawImage(srcCanvas,x*sx,y*sy,w*sx,h*sy,0,0,tw,th);
+   ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(t,x,y,w,h);ctx.restore();return;
+ }
+ // blur: shrink hard then stretch back, twice for strength
+ var f=0.04,tw2=Math.max(1,Math.round(w*f)),th2=Math.max(1,Math.round(h*f));
+ var t2=document.createElement('canvas');t2.width=tw2;t2.height=th2;
+ var tc=t2.getContext('2d');var sx2=srcCanvas.width/W,sy2=srcCanvas.height/H;tc.imageSmoothingEnabled=true;tc.drawImage(srcCanvas,x*sx2,y*sy2,w*sx2,h*sy2,0,0,tw2,th2);
+ ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.imageSmoothingEnabled=true;try{ctx.filter='blur('+Math.max(2,Math.round(Math.min(w,h)/18))+'px)';}catch(e){}
+ ctx.drawImage(t2,x-Math.round(w*0.04),y-Math.round(h*0.04),Math.round(w*1.08),Math.round(h*1.08));
+ ctx.restore();
+}
+function drawBoxes(ctx,src,boxes,W,H){boxes.forEach(function(b){applyBox(ctx,src,b,W,H);});}
+function modeButtons(id){var el=document.getElementById(id);var mode='black';
+ el.querySelectorAll('button').forEach(function(btn){btn.addEventListener('click',function(){mode=btn.dataset.mode;el.querySelectorAll('button').forEach(function(b2){b2.setAttribute('aria-pressed',b2===btn?'true':'false');});});});
+ return function(){return mode;};}
+function dragBoxes(stage,getMode,onAdd,onPreview){
+ var start=null;
+ function pos(e){var r=stage.getBoundingClientRect();return{x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))};}
+ stage.addEventListener('pointerdown',function(e){if(e.button!==undefined&&e.button!==0)return;start=pos(e);try{stage.setPointerCapture(e.pointerId);}catch(err){}e.preventDefault();});
+ stage.addEventListener('pointermove',function(e){if(!start)return;var p=pos(e);onPreview({x:Math.min(start.x,p.x),y:Math.min(start.y,p.y),w:Math.abs(p.x-start.x),h:Math.abs(p.y-start.y),mode:getMode()});});
+ function end(e){if(!start)return;var p=pos(e);var b={x:Math.min(start.x,p.x),y:Math.min(start.y,p.y),w:Math.abs(p.x-start.x),h:Math.abs(p.y-start.y),mode:getMode()};start=null;onPreview(null);if(b.w>0.004&&b.h>0.004)onAdd(b);}
+ stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',function(){start=null;onPreview(null);});
+}
+(function(){'use strict';
+var $=function(id){return document.getElementById(id)};
+var drop=$('drop'),fileEl=$('file'),msg=$('msg'),stage=$('stage'),cv=$('cv');
+var src=null,origName='image',boxes=[],preview=null,getMode=modeButtons('modes');
+function say(t,c){msg.textContent=t;msg.className='msg '+(c||'');}
+drop.addEventListener('click',function(){fileEl.click();});
+drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fileEl.click();}});
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){var f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f)load(f);});
+document.addEventListener('paste',function(e){var items=e.clipboardData&&e.clipboardData.files;if(items&&items[0])load(items[0]);});
+fileEl.addEventListener('change',function(){if(fileEl.files[0])load(fileEl.files[0]);});
+async function load(f){
+ if(!/^image\//.test(f.type)&&!/\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(f.name)){say('That file is not an image this browser can open.','err');return;}
+ say('Opening your image…','');
+ try{
+  var bmp;
+  try{bmp=await createImageBitmap(f,{imageOrientation:'from-image'});}catch(e){bmp=await createImageBitmap(f);}
+  var cap=4096,sc=Math.min(1,cap/Math.max(bmp.width,bmp.height));
+  src=document.createElement('canvas');src.width=Math.round(bmp.width*sc);src.height=Math.round(bmp.height*sc);
+  src.getContext('2d').drawImage(bmp,0,0,src.width,src.height);
+  origName=f.name.replace(/\.[^.]+$/,'')||'image';boxes=[];preview=null;
+  $('stName').textContent=f.name;$('stSize').textContent=src.width+'×'+src.height;
+  drop.innerHTML='<b>'+f.name.replace(/[<>&"]/g,'')+'</b><br>Tap to choose a different image.';
+  $('work').hidden=false;render();
+  say('Drag boxes over the private parts, then download.','ok');
+  $('work').scrollIntoView({behavior:'smooth',block:'nearest'});
+ }catch(e){say('Could not open that image. HEIC photos may need the HEIC to JPG tool first.','err');}
+}
+function render(){
+ if(!src)return;
+ var dispW=Math.min(src.width,1100),dispH=Math.round(src.height*dispW/src.width);
+ cv.width=dispW;cv.height=dispH;
+ var ctx=cv.getContext('2d');ctx.drawImage(src,0,0,dispW,dispH);
+ var all=preview?boxes.concat([preview]):boxes;
+ drawBoxes(ctx,src,all,dispW,dispH);
+ if(preview){ctx.strokeStyle='#6E1423';ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.strokeRect(preview.x*dispW,preview.y*dispH,preview.w*dispW,preview.h*dispH);}
+ $('stBoxes').textContent=boxes.length;
+}
+dragBoxes(stage,getMode,function(b){boxes.push(b);render();say(boxes.length+' box'+(boxes.length===1?'':'es')+' placed. Drag more, or download.','ok');},
+ function(p){preview=p;render();});
+$('undoBtn').addEventListener('click',function(){boxes.pop();render();});
+$('clearBtn').addEventListener('click',function(){boxes=[];render();say('Boxes cleared.','');});
+$('resetBtn').addEventListener('click',function(){fileEl.click();});
+$('goBtn').addEventListener('click',function(){
+ if(!src)return;
+ if(!boxes.length){say('Drag at least one box over the private part first.','err');return;}
+ var out=document.createElement('canvas');out.width=src.width;out.height=src.height;
+ var ctx=out.getContext('2d');
+ if($('fmt').value==='jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,out.width,out.height);}
+ ctx.drawImage(src,0,0);drawBoxes(ctx,src,boxes,out.width,out.height);
+ var fmt=$('fmt').value,ext=fmt==='jpeg'?'jpg':fmt;
+ out.toBlob(function(blob){
+   if(!blob){say('Your browser could not make that format. Try PNG.','err');return;}
+   var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=origName+'-redacted.'+ext;
+   document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+   say('Downloaded '+origName+'-redacted.'+ext+' — boxes are burned into the pixels.','ok');
+ },'image/'+fmt,0.92);
+});
+})();</script>
+</body></html>

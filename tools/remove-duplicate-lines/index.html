@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remove Duplicate Lines · example.com</title>
+<meta name="description" content="Free duplicate line remover by Guru: paste a list and remove repeated lines, keep order or sort A–Z, ignore case and spaces. Copy or download. Nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/remove-duplicate-lines/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Remove Duplicate Lines — Guru's free tools">
+<meta property="og:description" content="Free duplicate line remover by Guru: paste a list and remove repeated lines, keep order or sort A–Z, ignore case and spaces. Copy or download. Nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/remove-duplicate-lines/">
+<meta property="og:image" content="https://example.com/assets/og-remove-duplicate-lines.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Remove Duplicate Lines on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Remove Duplicate Lines — Guru's free tools">
+<meta name="twitter:description" content="Free duplicate line remover by Guru: paste a list and remove repeated lines, keep order or sort A–Z, ignore case and spaces. Copy or download. Nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-remove-duplicate-lines.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}
+textarea.big{min-height:190px}textarea.out{min-height:170px;background:var(--surface)}
+.checkrow{display:flex;flex-wrap:wrap;gap:6px 22px;margin:8px 0}.checkrow label{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:650;cursor:pointer}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.btnrow .btn{flex:1 1 150px}
+.casegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:12px 0}
+.casegrid button{min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;padding:10px;overflow-wrap:anywhere}
+.casegrid button[aria-pressed="true"]{background:#6E1423;border-color:#6E1423;color:#FFF8F3}
+.kw{margin:6px 0 0;padding-left:20px}.kw li{margin:3px 0;overflow-wrap:anywhere}
+.diffbox{border:1.5px solid var(--line);border-radius:16px;overflow:auto;max-height:520px;background:var(--paper);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.55}
+.diffbox div{padding:3px 12px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.55em}
+.diffbox .add{background:rgba(38,128,66,.16)}.diffbox .del{background:rgba(178,34,52,.15)}
+.diffbox .sign{font-weight:800;display:inline-block;width:1.2em}
+@media(max-width:640px){textarea.big{min-height:160px}.btnrow .btn{flex-basis:100%}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Remove Duplicate Lines","url":"https://example.com/tools/remove-duplicate-lines/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library · Text tools</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h13M4 11h13M4 16h8"/><path d="m17 14 4 4m0-4-4 4"/></svg></span>Remove <span class="accent">Duplicate</span> Lines</h1>
+<p class="sub">Pasted a list with the same names, emails or items twice? Clean it here — first copy stays, repeats go.</p>
+<div class="panel"><div class="field"><label class="f" for="txt">Your list, one item per line</label><textarea class="big" id="txt" placeholder="apple&#10;banana&#10;apple&#10;orange"></textarea></div>
+<div class="checkrow">
+<label><input type="checkbox" id="optCase"> Case matters (Apple ≠ apple)</label>
+<label><input type="checkbox" id="optTrim" checked> Ignore extra spaces</label>
+<label><input type="checkbox" id="optEmpty" checked> Remove empty lines</label>
+<label><input type="checkbox" id="optSort"> Sort A–Z after</label>
+</div>
+<div class="stats" id="stats"></div>
+<div class="field"><label class="f" for="out">Clean list</label><textarea class="out" id="out" readonly placeholder="Your clean list appears here…"></textarea></div>
+<div class="btnrow"><button class="btn" id="copyBtn" type="button">Copy clean list</button><button class="btn ghost" id="dlBtn" type="button">Download .txt</button><button class="btn ghost" id="exampleBtn" type="button">Try example</button><button class="btn ghost" id="clearBtn" type="button">Clear</button></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+<p class="howto" style="text-align:left">Great for email lists, guest lists, keywords and shopping lists. The first time a line appears is the one that stays, so your order is kept.</p></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything you type stays on your device and is processed only in this browser tab. It is never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More text tools: <a href="/tools/word-counter/">Word Counter</a> · <a href="/tools/case-converter/">Case Converter</a> · <a href="/tools/remove-duplicate-lines/">Remove Duplicate Lines</a> · <a href="/tools/lorem-ipsum-generator/">Lorem Ipsum Generator</a> · <a href="/tools/text-diff-checker/">Text Diff Checker</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>function copyText(t,msg){function done(){msg.textContent='Copied \u2713';msg.className='msg ok';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback();});}else fallback();function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){msg.textContent='Copy failed \u2014 select the text and copy it manually.';msg.className='msg err';}ta.remove();}}
+function saveText(t,name){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+(function(){'use strict';var $=function(id){return document.getElementById(id)};
+var EX='apples\nbananas\nApples\noranges\nbananas\n  grapes  \ngrapes\n\nmangoes\noranges';
+function update(){var raw=$('txt').value;
+var lines=raw?raw.split('\n'):[];
+var seen={},out=[],removed=0,empties=0;
+lines.forEach(function(line){
+var key=$('optTrim').checked?line.trim():line;
+if(!key.trim()){empties++;if(!$('optEmpty').checked)out.push('');return;}
+var k=$('optCase').checked?key:key.toLowerCase();
+if(seen[k]){removed++;return;}
+seen[k]=1;out.push($('optTrim').checked?line.trim():line);});
+if($('optSort').checked)out.sort(function(a,b){return a.localeCompare(b);});
+$('out').value=out.join('\n');
+var st=[['Lines in',lines.length],['Lines out',out.length],['Duplicates removed',removed],['Empty lines',empties]];
+$('stats').innerHTML=st.map(function(s){return '<div class="stat"><small>'+s[0]+'</small><strong>'+s[1]+'</strong></div>';}).join('');}
+['txt','optCase','optTrim','optEmpty','optSort'].forEach(function(id){$(id).addEventListener('input',update);$(id).addEventListener('change',update);});
+$('exampleBtn').addEventListener('click',function(){$('txt').value=EX;update();$('msg').textContent='Example loaded — 10 messy lines in, clean list out.';$('msg').className='msg ok';});
+$('clearBtn').addEventListener('click',function(){$('txt').value='';update();$('txt').focus();});
+$('copyBtn').addEventListener('click',function(){copyText($('out').value,$('msg'));});
+$('dlBtn').addEventListener('click',function(){saveText($('out').value,'clean-list.txt');});
+$('txt').value=EX;update();})();</script>
+</body></html>

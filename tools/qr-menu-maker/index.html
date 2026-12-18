@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QR Menu Maker · example.com</title>
+<meta name="description" content="Free QR menu maker by Guru: type your menu, get a scannable QR code and a printable table poster. Menu-text mode works offline. Nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/qr-menu-maker/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="QR Menu Maker — Guru's free tools">
+<meta property="og:description" content="Free QR menu maker by Guru: type your menu, get a scannable QR code and a printable table poster. Menu-text mode works offline. Nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/qr-menu-maker/">
+<meta property="og:image" content="https://example.com/assets/og-qr-menu-maker.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="QR Menu Maker on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="QR Menu Maker — Guru's free tools">
+<meta name="twitter:description" content="Free QR menu maker by Guru: type your menu, get a scannable QR code and a printable table poster. Menu-text mode works offline. Nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-qr-menu-maker.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}
+.result{margin-top:16px;background:var(--tint,#EFE7DD);border:1.5px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+.result .big{font-size:clamp(2rem,8vw,3.2rem);font-weight:900;color:var(--burg);line-height:1.05;overflow-wrap:anywhere}
+.result p{margin:8px 0 0;color:var(--muted);font-weight:650}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px;margin-top:14px}
+.stat{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.25rem;color:var(--burg);overflow-wrap:anywhere}.stat span{color:var(--muted);font-size:.9rem;font-weight:650}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+.bar{display:flex;height:22px;border-radius:999px;overflow:hidden;border:1.5px solid var(--line);margin-top:14px;background:var(--surface)}
+.bar i{display:block;height:100%}.bar .p{background:var(--burg)}.bar .i{background:#C9A227}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+.tblwrap{overflow-x:auto;margin-top:12px}canvas.preview{max-width:min(100%,420px);height:auto;display:block;margin:12px auto;border-radius:16px;border:1.5px solid var(--line);background:#fff}
+.menuprev{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.menuprev h2{margin:0;text-align:center}.menuprev .tag{text-align:center;color:var(--muted);margin:4px 0 10px}
+.menuprev h3{color:var(--burg);margin:16px 0 6px;border-bottom:2px solid var(--line);padding-bottom:4px}
+.mi{display:flex;gap:10px;justify-content:space-between;padding:6px 0}.mi small{display:block;color:var(--muted)}.mi b{white-space:nowrap}
+.drop{border:2px dashed var(--line);border-radius:18px;padding:26px 16px;text-align:center;cursor:pointer;background:var(--surface)}
+.drop.over{border-color:var(--burg)}input[type=range]{width:100%;min-height:44px}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}.sw{width:48px;height:48px;border-radius:12px;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed=true]{outline:3px solid var(--burg);outline-offset:2px}
+@media(max-width:640px){.row .btn{flex:1 1 100%}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"QR Menu Maker","url":"https://example.com/tools/qr-menu-maker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3v8M8 3v8M6.5 11v10M17 3c-2 2-2 6 0 8v10"/></svg></span>QR Menu <span class="accent">Maker</span></h1>
+<p class="sub">Type your menu, download a QR table poster, and let customers scan instead of passing paper menus around.</p>
+<div class="panel"><div class="grid2">
+<div class="field"><label class="f" for="restName">Restaurant / café name</label><input type="text" id="restName" value="Guru's Café"></div>
+<div class="field"><label class="f" for="tagline">Tagline</label><input type="text" id="tagline" value="Fresh coffee, honest prices"></div>
+<div class="field"><label class="f" for="currency">Currency symbol</label><select id="currency"><option>$</option><option>₹</option><option>€</option><option>£</option><option>AED </option></select></div>
+<div class="field"><label class="f" for="mode">QR opens</label><select id="mode"><option value="text">The menu text itself (works offline)</option><option value="link">My online menu link</option></select></div>
+<div class="field" id="linkField" hidden><label class="f" for="menuLink">Online menu link</label><input type="url" id="menuLink" placeholder="https://example.com/menu"></div>
+</div>
+<div class="field" style="margin-top:12px"><label class="f" for="menuText">Menu — one item per line: Name | Price | Description. Start a line with # for a category.</label>
+<textarea id="menuText" rows="12" style="width:100%;font-size:16px"># Coffee
+Espresso | 3.50 | Double shot
+Cappuccino | 4.75 | Oat milk +0.50
+Cold Brew | 5.00 |
+# Food
+Grilled Sandwich | 8.99 | Cheese, tomato, pesto
+Butter Croissant | 4.25 | Baked this morning
+# Desserts
+Brownie | 3.99 | Warm, with walnuts</textarea></div>
+<div class="row" style="margin-top:12px"><button class="btn ghost" id="exampleBtn" type="button">Try example</button><button class="btn" id="posterBtn" type="button">Download table poster PNG</button><button class="btn ghost" id="qrBtn" type="button">Download QR only</button><button class="btn ghost" id="copyBtn" type="button">Copy menu text</button></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<canvas id="qrCanvas" class="preview" width="640" height="640" aria-label="Menu QR code preview"></canvas>
+<div class="menuprev" id="menuPrev"></div>
+<p class="howto" style="text-align:left">Menu-text QR codes work without internet, but very long menus make a dense code that is harder to scan. For a big menu, host it online and use the link mode. Print the poster, put it on tables, and test-scan it with your own phone first.</p></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything stays on your device and is processed only in this browser tab. It is never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More codes &amp; links: <a href="/tools/qr/">QR Code Generator</a> · <a href="/tools/google-review-qr-generator/">Google Review QR</a> · <a href="/tools/wifi-qr-generator/">WiFi QR</a> · <a href="/tools/whatsapp-link-generator/">WhatsApp Link</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script src="/tools/qrcode.js"></script>
+<script>(function(){'use strict';var $=function(id){return document.getElementById(id)};
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function parse(){var cats=[],cur=null;$('menuText').value.split(/\n/).forEach(function(line){line=line.trim();if(!line)return;
+if(line[0]==='#'){cur={name:line.slice(1).trim()||'Menu',items:[]};cats.push(cur);return}
+if(!cur){cur={name:'Menu',items:[]};cats.push(cur)}
+var p=line.split('|').map(function(x){return x.trim()});cur.items.push({name:p[0]||'',price:p[1]||'',desc:p[2]||''})});return cats}
+function plain(){var out=[$('restName').value||'Menu'];if($('tagline').value)out.push($('tagline').value);
+parse().forEach(function(c){out.push('','— '+c.name+' —');c.items.forEach(function(i){out.push(i.name+(i.price?'  '+$('currency').value+i.price:'')+(i.desc?'  ('+i.desc+')':''))})});return out.join('\n')}
+function payload(){if($('mode').value==='link'){var u=$('menuLink').value.trim();return /^https?:\/\//i.test(u)?u:''}return plain()}
+function drawQR(canvas,text,size){var qr=new GurkiratQR.QRCode(0,GurkiratQR.QRErrorCorrectLevel.M);qr.addData(unescape(encodeURIComponent(text)));qr.make();
+var n=qr.getModuleCount(),q=4,cell=size/(n+q*2);canvas.width=size;canvas.height=size;var c=canvas.getContext('2d');
+c.fillStyle='#ffffff';c.fillRect(0,0,size,size);c.fillStyle='#1a1714';
+for(var r=0;r<n;r++)for(var col=0;col<n;col++)if(qr.isDark(r,col))c.fillRect((col+q)*cell,(r+q)*cell,cell+0.5,cell+0.5)}
+function render(){$('linkField').hidden=$('mode').value!=='link';
+$('menuPrev').innerHTML='<h2>'+esc($('restName').value||'Menu')+'</h2><p class="tag">'+esc($('tagline').value)+'</p>'+parse().map(function(c){
+return '<h3>'+esc(c.name)+'</h3>'+c.items.map(function(i){return '<div class="mi"><span>'+esc(i.name)+(i.desc?'<small>'+esc(i.desc)+'</small>':'')+'</span><b>'+(i.price?esc($('currency').value+i.price):'')+'</b></div>'}).join('')}).join('');
+var p=payload(),msg=$('msg');
+if(!p){msg.textContent='Paste your online menu link (starting with https://) to make the QR.';msg.className='msg err';return}
+try{drawQR($('qrCanvas'),p,640);msg.textContent=p.length>900?'This menu is long, so the QR is dense — print it big, or use link mode for easier scanning.':'QR ready — scan it with your phone to test.';msg.className='msg'}
+catch(e){msg.textContent='That menu is too long for one QR code. Shorten it, or use link mode.';msg.className='msg err'}}
+function download(canvas,name){canvas.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)},'image/png')}
+$('qrBtn').addEventListener('click',function(){var c=document.createElement('canvas');try{drawQR(c,payload(),1024);download(c,'menu-qr.png')}catch(e){render()}});
+$('posterBtn').addEventListener('click',function(){var p=payload();if(!p){render();return}
+var c=document.createElement('canvas');c.width=1240;c.height=1754;var x=c.getContext('2d');
+x.fillStyle='#FAF7F2';x.fillRect(0,0,1240,1754);x.fillStyle='#6E1423';x.fillRect(0,0,1240,300);
+x.fillStyle='#FFF8F3';x.textAlign='center';x.font='900 84px system-ui,Arial';
+x.fillText(($('restName').value||'Menu').slice(0,26),620,140);x.font='600 42px system-ui,Arial';x.fillText(($('tagline').value||'').slice(0,44),620,220);
+var q=document.createElement('canvas');try{drawQR(q,p,900)}catch(e){render();return}
+x.drawImage(q,170,380,900,900);x.fillStyle='#1a1714';x.font='900 72px system-ui,Arial';x.fillText('Scan for our menu',620,1420);
+x.font='600 40px system-ui,Arial';x.fillStyle='#463F45';x.fillText('Point your phone camera at the code',620,1500);
+x.font='700 34px system-ui,Arial';x.fillStyle='#6E1423';x.fillText('Made free at example.com',620,1660);download(c,'menu-poster.png')});
+$('copyBtn').addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText(plain());$('copyBtn').textContent='Copied ✓';setTimeout(function(){$('copyBtn').textContent='Copy menu text'},1600)});
+$('exampleBtn').addEventListener('click',function(){$('restName').value='Spice Route Kitchen';$('tagline').value='North Indian, made fresh';$('currency').value='₹';$('mode').value='text';
+$('menuText').value='# Starters\nSamosa (2 pc) | 99 | Tamarind chutney\nPaneer Tikka | 249 | Mint raita\n# Mains\nButter Chicken | 349 | With naan\nDal Tadka | 219 |\nVeg Biryani | 199 | Raita included\n# Drinks\nMasala Chai | 49 |\nSweet Lassi | 99 |';render()});
+['restName','tagline','currency','mode','menuLink','menuText'].forEach(function(id){$(id).addEventListener('input',render);$(id).addEventListener('change',render)});
+render();})();</script>
+</body></html>

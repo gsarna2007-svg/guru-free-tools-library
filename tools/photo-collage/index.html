@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Photo Collage · example.com</title>
+<meta name="description" content="Make a photo collage grid in your browser from 2 to 9 photos. Free, no sign-up, nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna">
+<link rel="canonical" href="https://example.com/tools/photo-collage/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Photo Collage — Guru's free tools">
+<meta property="og:description" content="Make a photo collage grid in your browser from 2 to 9 photos. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/photo-collage/">
+<meta property="og:image" content="https://example.com/assets/og-photo-collage.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Photo Collage on example.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Photo Collage — Guru's free tools">
+<meta name="twitter:description" content="Make a photo collage grid in your browser from 2 to 9 photos. Free, no sign-up, nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-photo-collage.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico{display:inline-flex;width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-9px;margin-right:10px;box-shadow:0 8px 20px rgba(110,20,35,.25)}.app-ico svg{width:25px;height:25px}#out{max-width:100%;height:auto;border-radius:14px;border:1px solid var(--border,#E3DAD0);background:repeating-conic-gradient(#efe9e2 0% 25%,#fff 0% 50%) 0 0/22px 22px;touch-action:none}@media(max-width:560px){#out{width:100%}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Photo Collage","url":"https://example.com/tools/photo-collage/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span>
+    <span class="sp"></span>
+    <button class="pill" id="shareTool" type="button">Share</button>
+    <button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button>
+    <a class="pill" href="/tools/">All tools</a>
+  </header>
+  <p class="eyebrow">Guru's free tool library</p>
+  <h1><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span>Photo <span class="accent">Collage</span></h1>
+  <p class="sub">Turn a handful of photos into one neat grid — before/after, a trip, a product set — with clean gaps and a background colour you choose. Your data stays on your device: your photo never leaves it, and is never uploaded, used, shared or sold.</p>
+  <div class="panel">
+    <div class="drop" id="imgDrop" tabindex="0" role="button" aria-label="Tap to choose photos"><b>Tap to choose photos</b><br>or drop them here, or paste. JPG, PNG, WebP and most phone photos work. They stay on your device.</div>
+    <input type="file" id="imgFile" accept="image/*" multiple hidden>
+    <div id="work" hidden>
+      <div class="grid" style="margin-top:20px">
+        <div>
+          <div class="field"><label class="f" for="cols">Columns</label><select id="cols"><option value="2">2 columns</option><option value="3" selected>3 columns</option><option value="4">4 columns</option></select></div>
+  <div class="field"><label class="f" for="gap">Gap <small id="gapVal"></small></label><input type="range" id="gap" min="0" max="60" value="14"></div>
+  <div class="field"><label class="f" for="cell">Photo shape</label><select id="cell"><option value="1">Square</option><option value="0.8">Portrait 4:5</option><option value="1.5">Landscape 3:2</option></select></div>
+  <div class="field"><label class="f" for="collageBg">Background</label><input type="color" id="collageBg" value="#ffffff"></div>
+  <p class="howto">Choose 2–9 photos at once. They fill the grid in the order you pick them.</p>
+          <div class="field"><label class="f" for="format">Download format</label><select id="format"><option value="image/jpeg" selected>JPEG — smallest for photos</option><option value="image/png">PNG — lossless / transparency</option><option value="image/webp">WebP — small, modern browsers</option></select></div>
+          <div class="field"><label class="f" for="quality">Quality <small id="qualityVal"></small></label><input type="range" id="quality" min="40" max="100" value="90"></div>
+          <div class="stats">
+            <div class="stat"><small>Original</small><strong id="stOrig">—</strong></div>
+            <div class="stat"><small>Result</small><strong id="stDims">—</strong></div>
+          </div>
+          <div class="row">
+            <button class="btn" id="dlBtn" type="button">Download image</button>
+            <button class="btn ghost" id="resetBtn" type="button">Different photos</button>
+          </div>
+          <div class="msg" id="imgMsg" aria-live="polite"></div>
+        </div>
+        <div class="preview">
+          <canvas id="out" width="800" height="600" aria-label="Edited image preview"></canvas>
+          <p class="howto">Live preview. The download is full quality, not this smaller preview.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> editing happens only in this browser tab, on your device. Your photo is never uploaded, used, shared or sold — not now, not later — and closing the tab removes it completely.</span></div>
+  <p class="howto">More image tools: <a href="/tools/crop-image/">Crop Image</a> · <a href="/tools/resize-image/">Resize Image</a> · <a href="/tools/rotate-image/">Rotate Image</a> · <a href="/tools/flip-image/">Flip Image</a> · <a href="/tools/image-filters/">Image Filters</a> · <a href="/tools/image-compressor/">Image Compressor</a> · <a href="/tools/background-remover/">Background Remover</a> · <a href="/tools/">All tools</a></p>
+  <section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+  <footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>window.GP_MODE="photo-collage";window.GP_DROP_HTML=document.getElementById('imgDrop').innerHTML;</script>
+<script>
+(function(){
+'use strict';
+var MODE=window.GP_MODE,$=function(id){return document.getElementById(id)};
+var drop=$('imgDrop'),fileEl=$('imgFile'),msg=$('imgMsg'),canvas=$('out'),ctx=canvas.getContext('2d');
+var img=null,imgs=[],origName='image',baseAngle=0;
+drop.addEventListener('click',function(){fileEl.click();});
+drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fileEl.click();}});
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){loadFiles(e.dataTransfer.files);});
+fileEl.addEventListener('change',function(){loadFiles(fileEl.files);});
+document.addEventListener('paste',function(e){var items=e.clipboardData&&e.clipboardData.items;if(!items)return;var fs=[];for(var i=0;i<items.length;i++)if(/^image\//.test(items[i].type))fs.push(items[i].getAsFile());if(fs.length)loadFiles(fs);});
+function toBitmap(f){return new Promise(function(res,rej){
+  if(window.createImageBitmap){createImageBitmap(f,{imageOrientation:'from-image'}).then(res).catch(function(){fb();});}else fb();
+  function fb(){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){res(im);};im.onerror=function(){URL.revokeObjectURL(u);rej(new Error('read'));};im.src=u;}
+});}
+function loadFiles(list){
+  var files=[].slice.call(list||[]).filter(function(f){return f&&/^image\//.test(f.type);});
+  if(!files.length){msg.textContent='That file is not an image. HEIC photos: convert first with the HEIC to JPG tool.';msg.className='msg err';return;}
+  if(MODE==='photo-collage')files=files.slice(0,9);else files=files.slice(0,1);
+  origName=(files[0].name||'image').replace(/\.[^.]+$/,'')||'image';
+  Promise.all(files.map(toBitmap)).then(function(bmps){
+    imgs=bmps;img=bmps[0];
+    $('work').hidden=false;
+    drop.innerHTML='<b>'+files.map(function(f){return f.name.replace(/[<>&"]/g,'');}).join(', ')+'</b><br>Tap to choose '+(MODE==='photo-collage'?'different photos':'a different photo')+'.';
+    if(MODE==='resize-image'){$('outW').value=img.width;$('outH').value=img.height;}
+    render();
+    $('work').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }).catch(function(){msg.textContent='Could not read that image. Try a JPG or PNG — HEIC works best after the HEIC to JPG tool.';msg.className='msg err';});
+}
+function val(id,d){var e=$(id);return e?e.value:d;}
+function num(id,d){var e=$(id);return e?parseFloat(e.value):d;}
+function setLabel(id,txt){var e=$(id);if(e)e.textContent=txt;}
+function coverRect(iw,ih,aspect,zoom,px,py){
+  var sw,sh;if(iw/ih>aspect){sh=ih;sw=ih*aspect;}else{sw=iw;sh=iw/aspect;}
+  sw/=zoom;sh/=zoom;
+  return {sx:(iw-sw)*(px/100),sy:(ih-sh)*(py/100),sw:sw,sh:sh};
+}
+function drawCover(c,im,x,y,w,h,zoom,px,py){
+  var r=coverRect(im.width,im.height,w/h,zoom||1,px==null?50:px,py==null?50:py);
+  c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+  c.drawImage(im,r.sx,r.sy,r.sw,r.sh,x,y,w,h);
+}
+function wrapText(c,text,maxW){
+  var words=text.split(/\s+/),lines=[],line='';
+  words.forEach(function(w){var t=line?line+' '+w:w;if(c.measureText(t).width>maxW&&line){lines.push(line);line=w;}else line=t;});
+  if(line)lines.push(line);return lines;
+}
+var PRESETS={none:[100,100,100,0,0,0],vivid:[103,112,145,0,0,0],bw:[102,108,0,100,0,0],sepia:[104,104,72,0,62,0],warm:[105,103,118,0,28,-8],cool:[100,104,105,0,0,14],fade:[108,84,78,0,12,0],dramatic:[96,132,118,0,0,0]};
+function render(){
+  if(!img)return;
+  var W=img.width,H=img.height;
+  setLabel('zoomVal','— '+Math.round(num('zoom',100))+'%');
+  setLabel('angleVal','— '+(baseAngle+num('angle',0)).toFixed(1).replace(/\.0$/,'')+'°');
+  ['bright','contrast','sat','blur'].forEach(function(k){setLabel(k+'Val','— '+num(k,100)+(k==='blur'?' px':'%'));});
+  setLabel('wmSizeVal','— '+num('wmSize',4.5)+'%');setLabel('wmOpVal','— '+num('wmOp',65)+'%');
+  setLabel('memeSizeVal','— '+num('memeSize',9)+'%');setLabel('gapVal','— '+num('gap',14)+' px');
+  ctx.filter='none';
+  if(MODE==='crop-image'||MODE==='favicon-generator'||MODE==='passport-photo'){
+    var aspect=MODE==='favicon-generator'?1:(MODE==='passport-photo'?(function(){var p=val('country','50x70').split('x');return (+p[0])/(+p[1]);})():parseFloat(val('aspect','1')));
+    var r=coverRect(W,H,aspect,num('zoom',100)/100,num('posX',50),num('posY',50));
+    var ow,oh;
+    if(MODE==='favicon-generator'){ow=oh=512;}
+    else if(MODE==='passport-photo'){var p=val('country','50x70').split('x');ow=Math.round(+p[0]/25.4*300);oh=Math.round(+p[1]/25.4*300);}
+    else{ow=Math.round(r.sw);oh=Math.round(r.sh);}
+    if(MODE==='passport-photo'&&val('sheet','sheet')==='sheet'){
+      canvas.width=1800;canvas.height=1200;ctx.fillStyle='#ffffff';ctx.fillRect(0,0,1800,1200);
+      var cols=Math.max(1,Math.floor((1800-40)/(ow+24))),rows=Math.max(1,Math.floor((1200-40)/(oh+24)));
+      for(var yy=0;yy<rows;yy++)for(var xx=0;xx<cols;xx++){
+        var dx=20+xx*(ow+24),dy=20+yy*(oh+24);
+        ctx.drawImage(img,r.sx,r.sy,r.sw,r.sh,dx,dy,ow,oh);
+        ctx.strokeStyle='#cccccc';ctx.lineWidth=2;ctx.strokeRect(dx,dy,ow,oh);
+      }
+      stats(cols*rows+' copies · 4×6 in sheet');
+    }else{
+      canvas.width=ow;canvas.height=oh;
+      if(MODE==='favicon-generator'){ctx.fillStyle=val('favBg','#6E1423');ctx.fillRect(0,0,ow,oh);}
+      if(MODE==='passport-photo'){ctx.fillStyle='#ffffff';ctx.fillRect(0,0,ow,oh);}
+      ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+      ctx.drawImage(img,r.sx,r.sy,r.sw,r.sh,0,0,ow,oh);
+      stats(ow+' × '+oh+' px');
+    }
+  }
+  else if(MODE==='resize-image'){
+    var w=Math.max(1,Math.min(12000,Math.round(num('outW',W)))),h=Math.max(1,Math.min(12000,Math.round(num('outH',H))));
+    canvas.width=w;canvas.height=h;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+    ctx.drawImage(img,0,0,w,h);stats(w+' × '+h+' px');
+  }
+  else if(MODE==='rotate-image'){
+    var a=(baseAngle+num('angle',0))*Math.PI/180;
+    var cw=Math.ceil(Math.abs(W*Math.cos(a))+Math.abs(H*Math.sin(a))),ch=Math.ceil(Math.abs(W*Math.sin(a))+Math.abs(H*Math.cos(a)));
+    canvas.width=cw;canvas.height=ch;
+    var bg=val('bg','#ffffff');if(bg!=='transparent'){ctx.fillStyle=bg;ctx.fillRect(0,0,cw,ch);}
+    ctx.save();ctx.translate(cw/2,ch/2);ctx.rotate(a);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+    ctx.drawImage(img,-W/2,-H/2);ctx.restore();stats(cw+' × '+ch+' px');
+  }
+  else if(MODE==='flip-image'){
+    canvas.width=W;canvas.height=H;ctx.save();
+    ctx.translate($('flipH').checked?W:0,$('flipV').checked?H:0);
+    ctx.scale($('flipH').checked?-1:1,$('flipV').checked?-1:1);
+    ctx.drawImage(img,0,0);ctx.restore();stats(W+' × '+H+' px');
+  }
+  else if(MODE==='image-filters'){
+    var p=PRESETS[val('presetF','none')]||PRESETS.none;
+    canvas.width=W;canvas.height=H;
+    ctx.filter='brightness('+(p[0]*num('bright',100)/100)+'%) contrast('+(p[1]*num('contrast',100)/100)+'%) saturate('+(p[2]*num('sat',100)/100)+'%) grayscale('+p[3]+'%) sepia('+p[4]+'%) hue-rotate('+p[5]+'deg) blur('+num('blur',0)+'px)';
+    ctx.drawImage(img,0,0);ctx.filter='none';stats(W+' × '+H+' px');
+  }
+  else if(MODE==='watermark-image'){
+    canvas.width=W;canvas.height=H;ctx.drawImage(img,0,0);
+    var text=val('wmText','© yourname')||'©',fs=Math.max(10,W*num('wmSize',4.5)/100);
+    ctx.font='700 '+fs+'px system-ui, Arial, sans-serif';
+    ctx.globalAlpha=num('wmOp',65)/100;ctx.fillStyle=val('wmColor','#ffffff');
+    ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=Math.max(2,fs/8);ctx.shadowOffsetY=1;
+    var pos=val('wmPos','br'),pad=fs*0.7,tw=ctx.measureText(text).width;
+    if(pos==='tile'){
+      ctx.save();ctx.translate(W/2,H/2);ctx.rotate(-Math.PI/7);
+      var stepX=tw+fs*3,stepY=fs*4.2,diag=Math.sqrt(W*W+H*H);
+      ctx.textAlign='center';ctx.textBaseline='middle';
+      for(var ty=-diag/2;ty<diag/2;ty+=stepY)for(var tx=-diag/2;tx<diag/2;tx+=stepX)ctx.fillText(text,tx,ty);
+      ctx.restore();
+    }else{
+      var x=pos==='br'||pos==='tr'?W-pad-tw:(pos==='center'?(W-tw)/2:pad);
+      var y=pos==='br'||pos==='bl'?H-pad:(pos==='center'?H/2:pad+fs);
+      ctx.textAlign='left';ctx.textBaseline=pos==='center'?'middle':'alphabetic';
+      ctx.fillText(text,x,y);
+    }
+    ctx.globalAlpha=1;ctx.shadowBlur=0;stats(W+' × '+H+' px');
+  }
+  else if(MODE==='meme-generator'){
+    canvas.width=W;canvas.height=H;ctx.drawImage(img,0,0);
+    var fs2=Math.max(14,W*num('memeSize',9)/100);
+    ctx.font='900 '+fs2+'px Impact, "Arial Black", system-ui, sans-serif';
+    ctx.textAlign='center';ctx.fillStyle=val('memeColor','#ffffff');
+    ctx.strokeStyle='#000000';ctx.lineWidth=Math.max(2,fs2/9);ctx.lineJoin='round';
+    [['topText',fs2*0.35,'top'],['botText',H-fs2*0.35,'bottom']].forEach(function(pair){
+      var t=(val(pair[0],'')||'').toUpperCase().trim();if(!t)return;
+      var lines=wrapText(ctx,t,W*0.94),lh=fs2*1.08;
+      lines.forEach(function(line,i){
+        var y=pair[2]==='top'?pair[1]+i*lh:pair[1]-(lines.length-1-i)*lh;
+        ctx.textBaseline=pair[2]==='top'?'top':'bottom';
+        ctx.strokeText(line,W/2,y);ctx.fillText(line,W/2,y);
+      });
+    });
+    stats(W+' × '+H+' px');
+  }
+  else if(MODE==='photo-collage'){
+    var cols=parseInt(val('cols','3'),10),gap=num('gap',14),cellA=parseFloat(val('cell','1'));
+    var cellW=520,cellH=Math.round(cellW/cellA),rows=Math.ceil(imgs.length/cols);
+    canvas.width=cols*cellW+(cols+1)*gap;canvas.height=rows*cellH+(rows+1)*gap;
+    ctx.fillStyle=val('collageBg','#ffffff');ctx.fillRect(0,0,canvas.width,canvas.height);
+    imgs.forEach(function(im,i){
+      var cx=gap+(i%cols)*(cellW+gap),cy=gap+Math.floor(i/cols)*(cellH+gap);
+      drawCover(ctx,im,cx,cy,cellW,cellH,1,50,50);
+    });
+    stats(imgs.length+' photos · '+canvas.width+' × '+canvas.height+' px');
+  }
+  msg.textContent='';msg.className='msg';
+}
+function stats(t){var e=$('stDims');if(e)e.textContent=t;var o=$('stOrig');if(o&&img)o.textContent=img.width+' × '+img.height+' px';}
+var timer=null;
+function queue(){clearTimeout(timer);timer=setTimeout(render,60);}
+document.querySelectorAll('#work input, #work select').forEach(function(el){
+  el.addEventListener('input',function(){
+    if(MODE==='resize-image'&&img&&$('lock').checked&&(el.id==='outW'||el.id==='outH')){
+      if(el.id==='outW')$('outH').value=Math.max(1,Math.round(num('outW',img.width)*img.height/img.width));
+      else $('outW').value=Math.max(1,Math.round(num('outH',img.height)*img.width/img.height));
+    }
+    if(MODE==='resize-image'&&el.id==='preset'&&img&&el.value){
+      if(el.value.indexOf('%')>-1){var pc=parseFloat(el.value)/100;$('outW').value=Math.round(img.width*pc);$('outH').value=Math.round(img.height*pc);}
+      else{var pp=el.value.split('x');$('outW').value=pp[0];$('outH').value=pp[1];}
+    }
+    queue();
+  });
+  el.addEventListener('change',queue);
+});
+if($('rotL'))$('rotL').addEventListener('click',function(){baseAngle-=90;render();});
+if($('rotR'))$('rotR').addEventListener('click',function(){baseAngle+=90;render();});
+/* drag to position on crop-like tools */
+var dragging=null;
+canvas.addEventListener('pointerdown',function(e){if(!$('posX'))return;dragging={x:e.clientX,y:e.clientY,px:num('posX',50),py:num('posY',50)};canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',function(e){if(!dragging)return;var r=canvas.getBoundingClientRect();
+  $('posX').value=Math.max(0,Math.min(100,dragging.px-(e.clientX-dragging.x)/r.width*100));
+  $('posY').value=Math.max(0,Math.min(100,dragging.py-(e.clientY-dragging.y)/r.height*100));queue();});
+['pointerup','pointercancel'].forEach(function(ev){canvas.addEventListener(ev,function(){dragging=null;});});
+function downloadBlob(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  msg.textContent='Downloaded '+name+' ✓';msg.className='msg ok';}
+function canvasBlob(c,fmt,q){return new Promise(function(res){c.toBlob(res,fmt,q);});}
+var CRC_TABLE=null;
+function crc32(bytes){if(!CRC_TABLE){CRC_TABLE=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CRC_TABLE[n]=c>>>0;}}
+  var crc=0xFFFFFFFF;for(var i=0;i<bytes.length;i++)crc=CRC_TABLE[(crc^bytes[i])&255]^(crc>>>8);return (crc^0xFFFFFFFF)>>>0;}
+function zipStore(files){ /* files: [{name, data:Uint8Array}] */
+  var enc=new TextEncoder(),parts=[],central=[],offset=0;
+  files.forEach(function(f){
+    var name=enc.encode(f.name),crc=crc32(f.data),size=f.data.length;
+    var lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);
+    lh.setUint32(14,crc,true);lh.setUint32(18,size,true);lh.setUint32(22,size,true);lh.setUint16(26,name.length,true);
+    parts.push(new Uint8Array(lh.buffer),name,f.data);
+    var ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);
+    ch.setUint32(16,crc,true);ch.setUint32(20,size,true);ch.setUint32(24,size,true);ch.setUint16(28,name.length,true);
+    ch.setUint32(42,offset,true);
+    central.push(new Uint8Array(ch.buffer),name);
+    offset+=30+name.length+size;
+  });
+  var centralSize=central.reduce(function(s,p){return s+p.length;},0);
+  var end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
+  end.setUint32(12,centralSize,true);end.setUint32(16,offset,true);
+  return new Blob(parts.concat(central,[new Uint8Array(end.buffer)]),{type:'application/zip'});
+}
+$('dlBtn').addEventListener('click',function(){
+  if(!img)return;
+  if(MODE==='favicon-generator'){
+    var sizes=[16,32,48,180,512],jobs=sizes.map(function(s){
+      var c=document.createElement('canvas');c.width=c.height=s;
+      c.getContext('2d').drawImage(canvas,0,0,s,s);
+      return canvasBlob(c,'image/png').then(function(b){return b.arrayBuffer().then(function(ab){return {size:s,data:new Uint8Array(ab)};});});
+    });
+    Promise.all(jobs).then(function(pngs){
+      var ico256=pngs[pngs.length-1].data;
+      var ico=new Uint8Array(22+ico256.length),dv=new DataView(ico.buffer);
+      dv.setUint16(2,1,true);dv.setUint16(4,1,true);
+      ico[6]=0;ico[7]=0;dv.setUint16(10,1,true);dv.setUint16(12,32,true);
+      dv.setUint32(14,ico256.length,true);dv.setUint32(18,22,true);ico.set(ico256,22);
+      var files=[{name:'favicon.ico',data:ico}];
+      pngs.forEach(function(p){files.push({name:p.size===180?'apple-touch-icon.png':'favicon-'+p.size+'.png',data:p.data});});
+      var htmlTxt='<!-- Paste inside <head> -->\n<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">\n<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n';
+      files.push({name:'paste-this.html',data:new TextEncoder().encode(htmlTxt)});
+      downloadBlob(zipStore(files),'favicon-set.zip');
+    });
+    return;
+  }
+  var fmt=val('format','image/jpeg'),q=num('quality',90)/100;
+  var out=canvas;
+  if(fmt==='image/jpeg'){
+    out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height;
+    var oc=out.getContext('2d');oc.fillStyle='#ffffff';oc.fillRect(0,0,out.width,out.height);oc.drawImage(canvas,0,0);
+  }
+  canvasBlob(out,fmt,q).then(function(blob){
+    if(!blob){msg.textContent='Download failed in this browser. Try PNG.';msg.className='msg err';return;}
+    var ext=fmt==='image/png'?'png':(fmt==='image/webp'?'webp':'jpg');
+    var suffix={ 'crop-image':'-cropped','resize-image':'-resized','rotate-image':'-rotated','flip-image':'-flipped','image-filters':'-filtered','watermark-image':'-watermarked','meme-generator':'-meme','photo-collage':'-collage','passport-photo':'-passport'}[MODE]||'-edited';
+    downloadBlob(blob,origName+suffix+'.'+ext);
+  });
+});
+$('resetBtn').addEventListener('click',function(){
+  img=null;imgs=[];fileEl.value='';baseAngle=0;$('work').hidden=true;
+  drop.innerHTML=window.GP_DROP_HTML;drop.scrollIntoView({behavior:'smooth',block:'center'});
+});
+})();
+</script>
+</body>
+</html>

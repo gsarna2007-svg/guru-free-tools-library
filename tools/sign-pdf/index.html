@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign PDF · example.com</title>
+<meta name="description" content="Free Sign PDF tool by Guru: draw, type or upload your signature, place it on any page, add the date and download. Nothing uploaded, no sign-up.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/sign-pdf/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Sign PDF — Guru's free tools">
+<meta property="og:description" content="Draw, type or upload a signature and place it on your PDF — in your browser. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/sign-pdf/">
+<meta property="og:image" content="https://example.com/assets/og-sign-pdf.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Sign PDF on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Sign PDF — Guru's free tools">
+<meta name="twitter:description" content="Sign a PDF in your browser. Free, no sign-up, nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-sign-pdf.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sign PDF","url":"https://example.com/tools/sign-pdf/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+<style>
+.app-ico{display:inline-flex;width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-9px;margin-right:10px;box-shadow:0 8px 20px rgba(110,20,35,.28)}
+.app-ico svg{width:25px;height:25px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin:14px 0}
+.grid2>*{min-width:0}
+.sigpad{width:100%;height:170px;border:1.5px dashed var(--line);border-radius:18px;background:#fff;touch-action:none;cursor:crosshair;display:block}
+.sigprev{width:100%;height:110px;border:1.5px solid var(--line);border-radius:18px;background:repeating-conic-gradient(#efe7dd 0 25%,#fff 0 50%) 0 0/22px 22px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--muted);padding:8px;text-align:center}
+.sigprev img{max-width:100%;max-height:100%}
+.pagewrap{position:relative;margin:14px auto;max-width:720px;background:#fff;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(26,23,20,.12);touch-action:none}
+.pagewrap canvas.page{display:block;width:100%;height:auto}
+.place{position:absolute;border:2px dashed #6E1423;border-radius:8px;background:rgba(110,20,35,.06);cursor:move;touch-action:none;padding:0}
+.place img{width:100%;height:100%;display:block;pointer-events:none}
+.place.sel{border-style:solid;background:rgba(110,20,35,.12)}
+.place .tag{position:absolute;top:-24px;left:-2px;background:#6E1423;color:#FFF8F3;font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:999px;pointer-events:none;white-space:nowrap}
+.pager{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.pager button{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer;padding:8px 18px}
+.pager button:disabled{opacity:.4;cursor:default}
+.tabs{margin:16px 0 12px}
+@media(max-width:560px){.sigpad{height:150px}}
+</style></head><body>
+<div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span>
+<button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M8 17c1.5-4 2.5-4 3 0 .4 3 1.5 1 2.5-1 .8-1.6 1.8-.6 2.5 1"/><path d="M8 20h8"/></svg></span>Sign <span class="accent">PDF</span></h1>
+<p class="sub">Draw your signature with a finger or mouse, type it in a handwriting style, or upload a signature image — then tap the page where it should go, drag it into place, and download the signed PDF. It all happens in your browser: your PDF and signature never leave your device and are never uploaded, used, shared or sold.</p>
+<div class="panel">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a PDF to sign"><b>Tap to choose a PDF</b><br>or drop it here. It stays on your device.</div>
+<input type="file" id="file" accept="application/pdf,.pdf" hidden>
+<div id="work" hidden>
+<div class="stats"><div class="stat"><small>File</small><strong id="stName">—</strong></div><div class="stat"><small>Pages</small><strong id="stPages">—</strong></div><div class="stat"><small>Signatures placed</small><strong id="stPlaced">0</strong></div></div>
+<h2 style="margin:20px 0 4px">1. Your signature</h2>
+<div class="seg tabs" role="group" aria-label="Signature style">
+<button type="button" id="tabDraw" aria-pressed="true">✍️ Draw</button>
+<button type="button" id="tabType" aria-pressed="false">⌨️ Type</button>
+<button type="button" id="tabUpload" aria-pressed="false">🖼️ Upload image</button>
+</div>
+<div id="paneDraw">
+<canvas class="sigpad" id="pad" width="900" height="340" aria-label="Draw your signature here"></canvas>
+<div class="grid2">
+<div><label class="f" for="inkColor">Ink colour</label><input type="color" id="inkColor" value="#1a2a6b"></div>
+<div><label class="f" for="inkWidth">Pen thickness</label><input type="range" id="inkWidth" min="2" max="10" step="0.5" value="4"></div>
+</div>
+<div class="row"><button class="btn ghost" id="clearPad" type="button">Clear drawing</button></div>
+</div>
+<div id="paneType" hidden>
+<div class="field"><label class="f" for="typeName">Type your name</label><input type="text" id="typeName" placeholder="e.g. Gurkirat Sarna" maxlength="60" autocomplete="name"></div>
+<div class="grid2">
+<div><label class="f" for="typeFont">Handwriting style</label><select id="typeFont">
+<option value="'Segoe Script','Brush Script MT',cursive">Classic script</option>
+<option value="'Snell Roundhand','Apple Chancery',cursive">Elegant roundhand</option>
+<option value="'Comic Sans MS','Chalkboard SE',cursive">Casual hand</option>
+<option value="Georgia,'Times New Roman',serif">Formal serif italic</option>
+</select></div>
+<div><label class="f" for="typeColor">Ink colour</label><input type="color" id="typeColor" value="#1a2a6b"></div>
+</div>
+</div>
+<div id="paneUpload" hidden>
+<div class="drop" id="sigDrop" tabindex="0" role="button" aria-label="Choose a signature image"><b>Tap to choose a signature image</b><br>PNG with a transparent background works best. It stays on your device.</div>
+<input type="file" id="sigFile" accept="image/*" hidden>
+<label style="margin-top:10px"><input type="checkbox" id="whiteOut" checked> Make white background transparent</label>
+</div>
+<div class="field" style="margin-top:16px"><label class="f">Signature preview</label>
+<div class="sigprev" id="sigPrev">Draw, type or upload a signature above</div></div>
+<h2 style="margin:20px 0 4px">2. Place it on the page</h2>
+<p class="howto">Tap or click on the page to place your signature there. Drag a placed signature to move it. Use the size slider, then place again on other pages if needed.</p>
+<div class="pager"><button type="button" id="prevPg">← Previous</button><b id="pgLabel">Page 1 of 1</b><button type="button" id="nextPg">Next →</button></div>
+<div class="pagewrap" id="pageWrap"><canvas class="page" id="pageCanvas"></canvas><div id="places"></div></div>
+<div class="grid2">
+<div><label class="f" for="sigSize">Signature size</label><input type="range" id="sigSize" min="10" max="60" step="1" value="30"></div>
+<div><label class="f" for="applyTo">When I tap, place on</label><select id="applyTo">
+<option value="page">This page only</option>
+<option value="all">Every page (same spot)</option>
+<option value="last">Last page</option>
+</select></div>
+</div>
+<label><input type="checkbox" id="addDate"> Add today's date under each signature</label>
+<div class="row" style="margin-top:8px">
+<button class="btn ghost" id="undoPlace" type="button">Remove last placed</button>
+<button class="btn ghost" id="clearPlaces" type="button">Remove all placed</button>
+</div>
+<h2 style="margin:20px 0 4px">3. Download</h2>
+<div class="row"><button class="btn" id="goBtn" type="button">Download signed PDF</button><button class="btn ghost" id="resetBtn" type="button">Different PDF</button></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+</div></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> signing happens only in this browser tab, on your device. Your PDF and signature are never uploaded, used, shared or sold — not now, not later — and closing the tab removes them completely.</span></div>
+<p class="howto"><b>Good to know:</b> this stamps your signature onto the pages as an image — it is not a certificate-based digital signature, so check what the person asking for the document accepts. Password-protected PDFs cannot be opened here; remove the password first. Very large PDFs (over about 100&nbsp;MB) may be slow on a phone.</p>
+<p class="howto">More from the library: <a href="/tools/pdf-editor/">PDF Editor</a> · <a href="/tools/pdf-merger/">PDF Merger</a> · <a href="/tools/pdf-compressor/">PDF Compressor</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>
+(function(){'use strict';
+var $=function(id){return document.getElementById(id)};
+var drop=$('drop'),fileEl=$('file'),msg=$('msg');
+var origFile=null,srcBytes=null,pdfDoc=null,pageCount=0,curPage=1,placements=[],busy=false,libP=null,sigDataUrl=null,sigAspect=3,mode='draw',selIdx=-1;
+function say(t,c){msg.textContent=t;msg.className='msg '+(c||'');}
+function loadLib(){if(window.PDFLib)return Promise.resolve();if(!libP)libP=new Promise(function(res,rej){var s=document.createElement('script');s.src='/tools/pdf-lib.min.js?v=20261218a';s.onload=res;s.onerror=function(){libP=null;rej(new Error('Could not load the PDF engine. Check your connection and try again.'));};document.head.appendChild(s);});return libP;}
+function setSig(url,aspect){
+ sigDataUrl=url;sigAspect=aspect||3;
+ var p=$('sigPrev');p.innerHTML='';
+ if(url){var im=document.createElement('img');im.src=url;im.alt='Your signature';p.appendChild(im);}
+ else p.textContent='Draw, type or upload a signature above';
+ renderPlaces();
+}
+function trimCanvas(src){
+ var ctx=src.getContext('2d'),w=src.width,h=src.height;
+ var d;try{d=ctx.getImageData(0,0,w,h).data;}catch(e){return null;}
+ var minX=w,minY=h,maxX=-1,maxY=-1;
+ for(var y=0;y<h;y++)for(var x=0;x<w;x++){if(d[(y*w+x)*4+3]>12){if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;}}
+ if(maxX<0)return null;
+ var pad=14;minX=Math.max(0,minX-pad);minY=Math.max(0,minY-pad);maxX=Math.min(w-1,maxX+pad);maxY=Math.min(h-1,maxY+pad);
+ var out=document.createElement('canvas');out.width=maxX-minX+1;out.height=maxY-minY+1;
+ out.getContext('2d').drawImage(src,minX,minY,out.width,out.height,0,0,out.width,out.height);
+ return out;
+}
+function publishSig(canvas){
+ var t=canvas?trimCanvas(canvas):null;
+ if(!t){setSig(null);return;}
+ setSig(t.toDataURL('image/png'),t.width/t.height);
+}
+var pad=$('pad'),pctx=pad.getContext('2d'),drawing=false,lastPt=null,hasInk=false;
+pctx.lineCap='round';pctx.lineJoin='round';
+function padPt(e){var r=pad.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*pad.width,y:(e.clientY-r.top)/r.height*pad.height};}
+pad.addEventListener('pointerdown',function(e){e.preventDefault();try{pad.setPointerCapture(e.pointerId);}catch(err){}drawing=true;lastPt=padPt(e);
+ pctx.strokeStyle=$('inkColor').value;pctx.lineWidth=+$('inkWidth').value*2.2;
+ pctx.beginPath();pctx.moveTo(lastPt.x,lastPt.y);pctx.lineTo(lastPt.x+0.1,lastPt.y+0.1);pctx.stroke();hasInk=true;});
+pad.addEventListener('pointermove',function(e){if(!drawing)return;e.preventDefault();var pt=padPt(e);
+ pctx.strokeStyle=$('inkColor').value;pctx.lineWidth=+$('inkWidth').value*2.2;
+ pctx.beginPath();pctx.moveTo(lastPt.x,lastPt.y);pctx.lineTo(pt.x,pt.y);pctx.stroke();lastPt=pt;});
+function endDraw(){if(!drawing)return;drawing=false;if(mode==='draw')publishSig(hasInk?pad:null);}
+pad.addEventListener('pointerup',endDraw);pad.addEventListener('pointercancel',endDraw);
+$('clearPad').addEventListener('click',function(){pctx.clearRect(0,0,pad.width,pad.height);hasInk=false;if(mode==='draw')setSig(null);});
+function renderType(){
+ var name=$('typeName').value.trim();if(!name){if(mode==='type')setSig(null);return;}
+ var c=document.createElement('canvas');c.width=1200;c.height=360;var x=c.getContext('2d');
+ x.fillStyle=$('typeColor').value;x.textAlign='center';x.textBaseline='middle';
+ var size=190;x.font='italic 600 '+size+'px '+$('typeFont').value;
+ while(x.measureText(name).width>1120&&size>40){size-=10;x.font='italic 600 '+size+'px '+$('typeFont').value;}
+ x.fillText(name,600,185);
+ if(mode==='type')publishSig(c);
+}
+['typeName','typeFont','typeColor'].forEach(function(id){$(id).addEventListener('input',renderType);$(id).addEventListener('change',renderType);});
+var sigDrop=$('sigDrop'),sigFile=$('sigFile'),uploadedImg=null;
+sigDrop.addEventListener('click',function(){sigFile.click();});
+sigDrop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sigFile.click();}});
+['dragover','dragenter'].forEach(function(ev){sigDrop.addEventListener(ev,function(e){e.preventDefault();sigDrop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){sigDrop.addEventListener(ev,function(e){e.preventDefault();sigDrop.classList.remove('over');});});
+sigDrop.addEventListener('drop',function(e){var f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f)loadSigImage(f);});
+sigFile.addEventListener('change',function(){if(sigFile.files[0])loadSigImage(sigFile.files[0]);});
+$('whiteOut').addEventListener('change',function(){if(uploadedImg&&mode==='upload')publishUpload();});
+function loadSigImage(f){
+ if(!/^image\//.test(f.type)){say('That signature file is not an image.','err');return;}
+ var url=URL.createObjectURL(f),im=new Image();
+ im.onload=function(){uploadedImg=im;sigDrop.innerHTML='<b>'+f.name.replace(/[<>&"]/g,'')+'</b><br>Tap to choose a different signature image.';publishUpload();say('Signature image ready. Now tap the page to place it.','ok');};
+ im.onerror=function(){say('Could not read that image. Try a PNG or JPG.','err');};
+ im.src=url;
+}
+function publishUpload(){
+ if(!uploadedImg)return;
+ var scale=Math.min(1,1400/Math.max(uploadedImg.naturalWidth,uploadedImg.naturalHeight));
+ var c=document.createElement('canvas');c.width=Math.round(uploadedImg.naturalWidth*scale);c.height=Math.round(uploadedImg.naturalHeight*scale);
+ var x=c.getContext('2d');x.drawImage(uploadedImg,0,0,c.width,c.height);
+ if($('whiteOut').checked){
+  try{var id=x.getImageData(0,0,c.width,c.height),d=id.data;
+  for(var i=0;i<d.length;i+=4){var m=Math.min(d[i],d[i+1],d[i+2]);if(m>235)d[i+3]=0;else if(m>200)d[i+3]=Math.round(d[i+3]*(235-m)/35);}
+  x.putImageData(id,0,0);}catch(e){}
+ }
+ publishSig(c);
+}
+function setMode(m){
+ mode=m;
+ [['tabDraw','draw','paneDraw'],['tabType','type','paneType'],['tabUpload','upload','paneUpload']].forEach(function(t){
+  $(t[0]).setAttribute('aria-pressed',m===t[1]?'true':'false');$(t[2]).hidden=m!==t[1];});
+ if(m==='draw')publishSig(hasInk?pad:null);
+ else if(m==='type')renderType();
+ else if(uploadedImg)publishUpload();else setSig(null);
+}
+$('tabDraw').addEventListener('click',function(){setMode('draw');});
+$('tabType').addEventListener('click',function(){setMode('type');});
+$('tabUpload').addEventListener('click',function(){setMode('upload');});
+drop.addEventListener('click',function(){fileEl.click();});
+drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fileEl.click();}});
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){var f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f)load(f);});
+fileEl.addEventListener('change',function(){if(fileEl.files[0])load(fileEl.files[0]);});
+async function load(f){
+ if(!f||(!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf')){say('That file is not a PDF.','err');return;}
+ origFile=f;say('Opening your PDF…','');
+ try{
+  var pdfjs=await import('/tools/pdf.min.mjs');
+  pdfjs.GlobalWorkerOptions.workerSrc='/tools/pdf.worker.min.mjs';
+  srcBytes=new Uint8Array(await f.arrayBuffer());
+  try{pdfDoc=await pdfjs.getDocument({data:srcBytes.slice()}).promise;}
+  catch(e){throw new Error(/password/i.test(String(e&&e.message))?'This PDF is password-protected. Remove the password, then try again.':'Could not open that PDF. It may be damaged.');}
+  pageCount=pdfDoc.numPages;curPage=1;placements=[];selIdx=-1;
+  $('stName').textContent=f.name;$('stPages').textContent=pageCount;
+  drop.innerHTML='<b>'+f.name.replace(/[<>&"]/g,'')+'</b> ('+GPTools.fmtBytes(f.size)+')<br>Tap to choose a different PDF.';
+  $('work').hidden=false;
+  await showPage(1);
+  say(pageCount+' page'+(pageCount===1?'':'s')+' loaded. Make your signature, then tap the page to place it.','ok');
+ }catch(e){say(e.message,'err');}
+}
+async function showPage(n){
+ curPage=Math.min(Math.max(1,n),pageCount||1);
+ $('pgLabel').textContent='Page '+curPage+' of '+pageCount;
+ $('prevPg').disabled=curPage<=1;$('nextPg').disabled=curPage>=pageCount;
+ if(!pdfDoc)return;
+ var page=await pdfDoc.getPage(curPage);
+ var base=page.getViewport({scale:1});
+ var scale=Math.min(2,1100/base.width);
+ var vp=page.getViewport({scale:scale});
+ var c=$('pageCanvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);
+ await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+ renderPlaces();
+}
+$('prevPg').addEventListener('click',function(){showPage(curPage-1);});
+$('nextPg').addEventListener('click',function(){showPage(curPage+1);});
+var wrap=$('pageWrap');
+function renderPlaces(){
+ $('stPlaced').textContent=placements.length;
+ var box=$('places');box.innerHTML='';
+ var wr=wrap.getBoundingClientRect();
+ if(!wr.width)return;
+ placements.forEach(function(pl,i){
+  if(pl.page!==curPage)return;
+  var d=document.createElement('div');d.className='place'+(i===selIdx?' sel':'');
+  var wFrac=pl.w,hFrac=wFrac*(wr.width/wr.height)/sigAspect;
+  d.style.left=(pl.x*100)+'%';d.style.top=(pl.y*100)+'%';
+  d.style.width=(wFrac*100)+'%';d.style.height=(hFrac*100)+'%';
+  if(sigDataUrl){var im=document.createElement('img');im.src=sigDataUrl;im.alt='';d.appendChild(im);}
+  var tag=document.createElement('span');tag.className='tag';tag.textContent='Signature · drag me';d.appendChild(tag);
+  d.addEventListener('pointerdown',function(e){startDrag(e,i);});
+  box.appendChild(d);
+ });
+}
+function placeAt(fx,fy){
+ if(!sigDataUrl){say('Make your signature first — draw, type or upload it above.','err');return;}
+ var wFrac=+$('sigSize').value/100;
+ var wr=wrap.getBoundingClientRect();
+ var hFrac=wFrac*(wr.width/wr.height)/sigAspect;
+ var x=Math.min(Math.max(0,fx-wFrac/2),1-wFrac),y=Math.min(Math.max(0,fy-hFrac/2),Math.max(0,1-hFrac));
+ var target=$('applyTo').value,pages=[];
+ if(target==='all'){for(var i=1;i<=pageCount;i++)pages.push(i);}
+ else if(target==='last')pages=[pageCount];
+ else pages=[curPage];
+ pages.forEach(function(p){placements.push({page:p,x:x,y:y,w:wFrac});});
+ selIdx=placements.length-1;
+ renderPlaces();
+ say('Placed on '+(pages.length===1?'page '+pages[0]:pages.length+' pages')+'. Drag to adjust, or download below.','ok');
+ if(target==='last'&&curPage!==pageCount)showPage(pageCount);
+}
+wrap.addEventListener('pointerdown',function(e){
+ if(e.target.closest('.place'))return;
+ var r=wrap.getBoundingClientRect();
+ placeAt((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
+});
+var drag=null;
+function startDrag(e,i){
+ e.preventDefault();e.stopPropagation();selIdx=i;
+ var r=wrap.getBoundingClientRect(),pl=placements[i];
+ drag={i:i,dx:(e.clientX-r.left)/r.width-pl.x,dy:(e.clientY-r.top)/r.height-pl.y};
+ renderPlaces();
+ function mv(ev){
+  if(!drag)return;var rr=wrap.getBoundingClientRect(),p=placements[drag.i];
+  var hFrac=p.w*(rr.width/rr.height)/sigAspect;
+  p.x=Math.min(Math.max(0,(ev.clientX-rr.left)/rr.width-drag.dx),1-p.w);
+  p.y=Math.min(Math.max(0,(ev.clientY-rr.top)/rr.height-drag.dy),Math.max(0,1-hFrac));
+  renderPlaces();
+ }
+ function up(){drag=null;document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);}
+ document.addEventListener('pointermove',mv);
+ document.addEventListener('pointerup',up);
+ document.addEventListener('pointercancel',up);
+}
+$('sigSize').addEventListener('input',function(){
+ if(selIdx>=0&&placements[selIdx]){placements[selIdx].w=+$('sigSize').value/100;renderPlaces();}
+});
+$('undoPlace').addEventListener('click',function(){placements.pop();selIdx=placements.length-1;renderPlaces();});
+$('clearPlaces').addEventListener('click',function(){placements=[];selIdx=-1;renderPlaces();});
+window.addEventListener('resize',function(){if(!$('work').hidden)renderPlaces();});
+$('resetBtn').addEventListener('click',function(){fileEl.click();});
+function dispToPdf(u,v,w,h,rot){
+ if(rot===90)return{x:v*w,y:u*h};
+ if(rot===180)return{x:(1-u)*w,y:v*h};
+ if(rot===270)return{x:(1-v)*w,y:(1-u)*h};
+ return{x:u*w,y:(1-v)*h};
+}
+$('goBtn').addEventListener('click',async function(){
+ if(busy)return;
+ if(!sigDataUrl){say('Make your signature first — draw, type or upload it above.','err');return;}
+ if(!placements.length){say('Tap on the page to place your signature first.','err');return;}
+ busy=true;$('goBtn').disabled=true;say('Signing your PDF…','');
+ try{
+  await loadLib();
+  var doc;
+  try{doc=await PDFLib.PDFDocument.load(srcBytes,{ignoreEncryption:false});}
+  catch(e){throw new Error(/encrypt/i.test(String(e&&e.message))?'This PDF is password-protected. Remove the password, then try again.':'Could not open that PDF. It may be damaged.');}
+  var pngBytes=await (await fetch(sigDataUrl)).arrayBuffer();
+  var img=await doc.embedPng(pngBytes);
+  var font=await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+  var pages=doc.getPages();
+  var dateStr=new Date().toLocaleDateString('en-CA',{year:'numeric',month:'short',day:'numeric'});
+  placements.forEach(function(pl){
+   var page=pages[pl.page-1];if(!page)return;
+   var size=page.getSize(),w=size.width,h=size.height;
+   var rot=((page.getRotation().angle||0)%360+360)%360;
+   var dispW=(rot===90||rot===270)?h:w,dispH=(rot===90||rot===270)?w:h;
+   var sigW=pl.w*dispW,sigH=sigW/sigAspect;
+   var hFrac=sigH/dispH;
+   var origin=dispToPdf(pl.x,pl.y+hFrac,w,h,rot);
+   page.drawImage(img,{x:origin.x,y:origin.y,width:sigW,height:sigH,rotate:PDFLib.degrees(rot)});
+   if($('addDate').checked){
+    var fs=Math.max(8,Math.min(12,sigW*0.09));
+    var dOrigin=dispToPdf(pl.x,pl.y+hFrac+(fs*1.5)/dispH,w,h,rot);
+    page.drawText(dateStr,{x:dOrigin.x,y:dOrigin.y,size:fs,font:font,color:PDFLib.rgb(0.15,0.15,0.2),rotate:PDFLib.degrees(rot)});
+   }
+  });
+  var out=await doc.save();
+  var name=origFile.name.replace(/\.pdf$/i,'')+'-signed.pdf';
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([out],{type:'application/pdf'}));a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  say('Done — '+name+' downloaded with '+placements.length+' signature'+(placements.length===1?'':'s')+'.','ok');
+ }catch(e){say(e.message,'err');}
+ busy=false;$('goBtn').disabled=false;
+});
+})();
+</script>
+</body></html>

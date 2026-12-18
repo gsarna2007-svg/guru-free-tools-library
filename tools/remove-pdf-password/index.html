@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remove PDF Password · example.com</title>
+<meta name="description" content="Free tool by Guru: remove a PDF password you already know, right in your browser. No cracking, no sign-up, your PDF and password are never uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/remove-pdf-password/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Remove PDF Password — Guru's free tools">
+<meta property="og:description" content="Know the password? Save an unlocked copy of your PDF in your browser. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/remove-pdf-password/">
+<meta property="og:image" content="https://example.com/assets/og-remove-pdf-password.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Remove PDF Password on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Remove PDF Password — Guru's free tools">
+<meta name="twitter:description" content="Remove a PDF password you know, in your browser. Free, no sign-up, nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-remove-pdf-password.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Remove PDF Password","url":"https://example.com/tools/remove-pdf-password/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+<style>
+.app-ico{display:inline-flex;width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-9px;margin-right:10px;box-shadow:0 8px 20px rgba(110,20,35,.28)}
+.app-ico svg{width:25px;height:25px}
+.pw-row{display:flex;gap:10px;align-items:stretch}.pw-row input{flex:1;min-width:0}
+.pw-row button{min-height:52px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.check{display:flex;gap:10px;align-items:flex-start;min-height:44px;margin:12px 0;line-height:1.45}
+.check input{margin-top:2px;flex:none}
+input[type=password],input[type=text]{width:100%}
+</style></head><body>
+<div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span>
+<button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.8-1.3"/><circle cx="12" cy="16" r="1.4" fill="currentColor" stroke="none"/></svg></span>Remove PDF <span class="accent">Password</span></h1>
+<p class="sub">Bank statements, payslips and forms often arrive locked, and typing the password every single time gets old. If you <b>already know the password</b>, this saves an unlocked copy for your own files. It all happens in your browser — your PDF and its password never leave your device and are never uploaded, used, shared or sold.</p>
+<div class="panel">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a password-protected PDF"><b>Tap to choose a locked PDF</b><br>or drop it here. It stays on your device.</div>
+<input type="file" id="file" accept="application/pdf,.pdf" hidden>
+<div id="work" hidden>
+<div class="stats"><div class="stat"><small>File</small><strong id="stName">—</strong></div><div class="stat"><small>Size</small><strong id="stSize">—</strong></div><div class="stat"><small>Locked?</small><strong id="stLock">Checking…</strong></div></div>
+<div class="field"><label class="f" for="pw">The PDF's password (the one you already know)</label>
+<div class="pw-row"><input type="password" id="pw" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Type the password"><button type="button" id="showPw" aria-pressed="false">Show</button></div></div>
+<label class="check"><input type="checkbox" id="own"><span>This is my PDF, or I have permission from the owner to unlock it. I understand this tool only works with the correct password — it cannot crack or recover a forgotten one.</span></label>
+<div class="row"><button class="btn" id="goBtn" type="button">Remove password &amp; download</button><button class="btn ghost" id="resetBtn" type="button">Different PDF</button></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+</div></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> unlocking happens only in this browser tab, on your device. Your PDF and password are never uploaded, used, shared or sold — not now, not later — and closing the tab removes them completely. The password box is cleared as soon as you download.</span></div>
+<p class="howto"><b>Honest limits:</b> this is not a password cracker. Without the correct password it cannot open the file, and guessing is not built in. Only unlock PDFs you own or are allowed to unlock. The unlocked copy keeps the pages, text and images; a digital signature on the original will no longer validate on the copy, and some form fields or bookmarks may change. Keep the original somewhere safe. Want to lock a PDF instead? Use <a href="/tools/protect-pdf/">Protect PDF</a>.</p>
+<p class="howto">More from the library: <a href="/tools/protect-pdf/">Protect PDF</a> · <a href="/tools/pdf-editor/">PDF Editor</a> · <a href="/tools/pdf-compressor/">PDF Compressor</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>
+(function(){'use strict';
+var $=function(id){return document.getElementById(id)};
+var drop=$('drop'),fileEl=$('file'),msg=$('msg');
+var origFile=null,srcBytes=null,busy=false,libP=null,locked=null;
+function say(t,c){msg.textContent=t;msg.className='msg '+(c||'');}
+function loadLib(){if(window.PDFLib)return Promise.resolve();if(!libP)libP=new Promise(function(res,rej){var s=document.createElement('script');s.src='/tools/pdf-lib-crypto.min.js?v=20261219a';s.onload=res;s.onerror=function(){libP=null;rej(new Error('Could not load the PDF engine. Check your connection and try again.'));};document.head.appendChild(s);});return libP;}
+drop.addEventListener('click',function(){fileEl.click();});
+drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fileEl.click();}});
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){var f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f)load(f);});
+fileEl.addEventListener('change',function(){if(fileEl.files[0])load(fileEl.files[0]);});
+$('showPw').addEventListener('click',function(){var p=$('pw');var show=p.type==='password';p.type=show?'text':'password';this.textContent=show?'Hide':'Show';this.setAttribute('aria-pressed',show?'true':'false');p.focus();});
+async function load(f){
+ if(!f||(!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf')){say('That file is not a PDF.','err');return;}
+ origFile=f;locked=null;say('Checking your PDF…','');
+ try{await loadLib();srcBytes=new Uint8Array(await f.arrayBuffer());
+  var doc=await PDFLib.PDFDocument.load(srcBytes,{ignoreEncryption:true,updateMetadata:false});
+  locked=!!doc.isEncrypted;
+  $('stName').textContent=f.name;$('stSize').textContent=GPTools.fmtBytes(f.size);
+  $('stLock').textContent=locked?'Yes — password needed':'No password on it';
+  drop.innerHTML='<b>'+f.name.replace(/[<>&"]/g,'')+'</b> ('+GPTools.fmtBytes(f.size)+')<br>Tap to choose a different PDF.';
+  $('work').hidden=false;
+  if(locked){say('This PDF is locked. Type its password below — it never leaves your device.','');$('pw').focus();}
+  else say('Good news: this PDF has no password on it, so there is nothing to remove.','ok');
+  $('work').scrollIntoView({behavior:'smooth',block:'nearest'});
+ }catch(e){say('Could not open that PDF. It may be damaged.','err');}
+}
+function stripEncryption(doc){
+ var ctx=doc.context;
+ ctx.enumerateIndirectObjects().forEach(function(pair){
+  var ref=pair[0],obj=pair[1],dict=null;
+  if(obj instanceof PDFLib.PDFDict)dict=obj;
+  else if(obj&&obj.dict instanceof PDFLib.PDFDict)dict=obj.dict;
+  if(dict){
+   if(dict.get(PDFLib.PDFName.of('Encrypt')))dict.delete(PDFLib.PDFName.of('Encrypt'));
+   var fl=dict.get(PDFLib.PDFName.of('Filter'));
+   if(fl&&fl.toString()==='/Standard'&&dict.get(PDFLib.PDFName.of('V')))ctx.delete(ref);
+  }else if(obj&&obj.data&&String(obj).indexOf('PDFInvalidObject')===0){
+   var head='';try{head=new TextDecoder('latin1').decode(obj.data.slice(0,512));}catch(e){}
+   if(head.indexOf('/Type /XRef')>=0||head.indexOf('/Type/XRef')>=0)ctx.delete(ref);
+  }
+ });
+ delete ctx.trailerInfo.Encrypt;
+}
+function download(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);}
+$('goBtn').addEventListener('click',async function(){
+ if(!origFile||busy)return;
+ if(locked===false){say('This PDF has no password on it, so there is nothing to remove.','ok');return;}
+ var pw=$('pw').value;
+ if(!pw){say('Type the PDF password first. This tool only works if you know it.','err');$('pw').focus();return;}
+ if(!$('own').checked){say('Please confirm this is your PDF, or that you have permission to unlock it.','err');return;}
+ busy=true;$('goBtn').disabled=true;say('Unlocking on your device…','');
+ try{
+  var doc;
+  try{doc=await PDFLib.PDFDocument.load(srcBytes,{password:pw,updateMetadata:false});}
+  catch(e){
+   if(/password incorrect/i.test(String(e&&e.message)))throw new Error('That password is not correct for this PDF. Check capitals and try again — this tool cannot guess or crack it.');
+   throw new Error('Could not unlock that PDF. It may use a protection type this tool cannot read, or the file may be damaged.');
+  }
+  var pages=doc.getPageCount();
+  stripEncryption(doc);
+  var out=await doc.save({useObjectStreams:true});
+  var check=await PDFLib.PDFDocument.load(out,{updateMetadata:false});
+  if(check.isEncrypted||check.getPageCount()!==pages)throw new Error('The unlocked copy did not verify, so nothing was downloaded. Your original is untouched.');
+  var base=(origFile.name.replace(/\.pdf$/i,'')||'document');
+  download(new Blob([out],{type:'application/pdf'}),base+'-unlocked.pdf');
+  $('pw').value='';$('pw').type='password';$('showPw').textContent='Show';
+  say('Downloaded '+base+'-unlocked.pdf ('+pages+' page'+(pages===1?'':'s')+', '+GPTools.fmtBytes(out.length)+') ✓ It opens without a password now — keep it somewhere safe.','ok');
+ }catch(e){say(e&&e.message?e.message:'Something went wrong unlocking that PDF.','err');}
+ busy=false;$('goBtn').disabled=false;
+});
+$('resetBtn').addEventListener('click',function(){origFile=null;srcBytes=null;locked=null;fileEl.value='';$('pw').value='';$('own').checked=false;$('work').hidden=true;
+ drop.innerHTML='<b>Tap to choose a locked PDF</b><br>or drop it here. It stays on your device.';drop.scrollIntoView({behavior:'smooth',block:'center'});});
+})();
+</script></body></html>

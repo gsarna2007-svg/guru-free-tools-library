@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Resume Builder · example.com</title>
+<meta name="description" content="Free resume builder by Guru: 24 templates for the US, Canada, Europe and India, your choice of colour, smart suggestions on your device, optional LinkedIn/Instagram QR code, optional Gemini AI polish, live preview, PDF download.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/resume-builder/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Resume Builder — Guru's free tools">
+<meta property="og:description" content="24 resume templates for the US, Canada, Europe and India, pick your colour, add an optional LinkedIn/Instagram QR code, smart suggestions, optional Gemini AI polish. Free PDF download.">
+<meta property="og:url" content="https://example.com/tools/resume-builder/">
+<meta property="og:image" content="https://example.com/assets/og-resume-builder.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Resume Builder on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Resume Builder — Guru's free tools">
+<meta name="twitter:description" content="24 regional templates, colour picker, optional LinkedIn/Instagram QR code, smart suggestions, optional Gemini AI polish, PDF download. Free.">
+<meta name="twitter:image" content="https://example.com/assets/og-resume-builder.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>
+.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}
+.app-ico-sm svg{width:22px;height:22px}
+.wrap{max-width:1240px}
+.rb-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.rb-grid{grid-template-columns:1fr}}
+.rb-sec{margin-bottom:22px}
+.rb-sec>h2{font-size:1.05rem;margin:0 0 12px;letter-spacing:-.01em}
+.rb-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.rb-2{grid-template-columns:1fr}}
+.entry{border:1.5px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;background:var(--paper)}
+.mini{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:.92rem;cursor:pointer;font-family:inherit}
+.mini:hover{border-color:var(--burg)}
+.mini.spark{background:var(--burg);color:var(--cream);border-color:var(--burg)}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sugg button{min-height:44px;text-align:left;padding:9px 14px;border-radius:16px;border:1.5px dashed var(--burg);background:var(--surface);color:var(--ink);font-size:.92rem;line-height:1.4;cursor:pointer;font-family:inherit;flex:1 1 100%}
+.sugg button:hover{background:var(--tint)}
+.sugg .sugg-h{flex:1 1 100%;font-weight:800;font-size:.85rem;color:var(--burg)}
+:root[data-theme="dark"] .sugg .sugg-h{color:#F0C9CE}
+.region-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.region-btn{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;font-size:.92rem;cursor:pointer;font-family:inherit}
+.region-btn[aria-pressed="true"]{background:var(--burg);color:var(--cream);border-color:var(--burg)}
+.tpl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:560px){.tpl-grid{grid-template-columns:repeat(2,1fr)}}
+.tpl{min-height:44px;border-radius:18px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-weight:800;cursor:pointer;font-family:inherit;padding:10px;font-size:.92rem;text-align:left}
+.tpl small{display:block;font-weight:600;color:var(--muted);font-size:.78rem;margin-top:3px;line-height:1.35}
+.tpl[aria-pressed="true"]{border-color:var(--burg);box-shadow:0 0 0 2px rgba(110,20,35,.25)}
+.tpl .mini-prev{display:block;height:54px;border-radius:8px;background:#fff;border:1px solid #E3D9CF;margin-bottom:8px;position:relative;overflow:hidden}
+.tpl .mini-prev i{position:absolute;left:10px;right:34px;height:5px;border-radius:3px;background:#D8CCC4}
+.tpl .mini-prev i:nth-child(1){top:10px;right:52px;background:var(--acc-prev,#6E1423);height:7px}
+.tpl .mini-prev i:nth-child(2){top:24px}
+.tpl .mini-prev i:nth-child(3){top:34px;right:44px}
+.tpl .mini-prev i:nth-child(4){top:44px;right:58px}
+.tpl[data-layout="banner"] .mini-prev{border-top:16px solid var(--acc-prev,#6E1423)}
+.tpl[data-layout="banner"] .mini-prev i:nth-child(1){top:22px}
+.tpl[data-layout="banner"] .mini-prev i:nth-child(2){top:36px}
+.tpl[data-layout="banner"] .mini-prev i:nth-child(3){top:46px}
+.tpl[data-layout="banner"] .mini-prev i:nth-child(4){display:none}
+.tpl[data-layout="sidebar"] .mini-prev{border-left:30px solid var(--acc-prev,#6E1423)}
+.tpl[data-layout="sidebar"] .mini-prev i{left:40px}
+.tpl[data-layout="centered"] .mini-prev i{left:26px;right:26px}
+.tpl[data-layout="centered"] .mini-prev i:nth-child(1){left:38px;right:38px}
+.tpl[data-layout="europass"] .mini-prev i{left:44px}
+.tpl[data-layout="europass"] .mini-prev::before{content:"";position:absolute;left:10px;top:10px;width:26px;height:34px;border-radius:4px;background:var(--acc-prev,#6E1423);opacity:.85}
+.swatch-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.swatch{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.swatch[aria-pressed="true"]{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--burg)}
+.color-custom{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem}
+.color-custom input[type="color"]{width:52px;height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer;padding:4px}
+.ai-box{border:1.5px dashed var(--burg);border-radius:20px;padding:16px;background:var(--tint)}
+.ai-box p{margin:0 0 10px;line-height:1.55;font-size:.95rem}
+.ai-consent{display:flex;gap:10px;align-items:flex-start;font-size:.93rem;line-height:1.5;cursor:pointer;margin:10px 0}
+.ai-consent input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--burg)}
+.ai-result{border:1.5px solid var(--line);border-radius:16px;padding:14px;background:var(--surface);margin-top:12px;font-size:.94rem;line-height:1.55}
+.ai-result h4{margin:0 0 8px;font-size:.95rem}
+.ai-result ul{margin:6px 0;padding-left:18px}
+.prev-wrap{position:sticky;top:14px}
+@media(max-width:900px){.prev-wrap{position:static}}
+#sheet{--acc:#6E1423;--acc-ink:#FFF8F3;background:#fff;color:#1A1714;border:1.5px solid var(--line);border-radius:10px;box-shadow:0 18px 44px rgba(26,23,20,.14);padding:42px 44px;font-size:13.5px;line-height:1.5;min-height:640px;overflow-wrap:break-word;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#sheet.font-serif{font-family:Georgia,"Times New Roman",serif}
+#sheet.dense{font-size:12.5px;line-height:1.42;padding:34px 38px}
+#sheet.airy{font-size:14px;line-height:1.62;padding:48px 50px}
+#sheet h2{margin:0;font-size:27px;letter-spacing:-.02em;line-height:1.1;color:var(--acc)}
+#sheet .r-title{font-weight:700;margin-top:3px;color:var(--acc)}
+#sheet .r-contact{color:#463F45;font-size:12.5px;margin-top:6px}
+#sheet h3{font-size:12px;letter-spacing:.13em;text-transform:uppercase;margin:20px 0 8px;padding-bottom:5px;color:var(--acc);border-bottom:2px solid var(--acc)}
+#sheet .r-job{margin-bottom:13px}
+#sheet .r-job b{font-size:14px}
+#sheet .r-meta{color:#463F45;font-size:12.5px}
+#sheet ul{margin:5px 0 0;padding-left:18px}
+#sheet li{margin:2px 0}
+#sheet p{margin:0}
+#sheet .chips{display:flex;flex-wrap:wrap;gap:6px}
+#sheet .chips span{border:1.5px solid var(--acc);color:var(--acc);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+#sheet .lang-box{border:1.5px solid var(--acc);border-radius:12px;padding:10px 14px}
+#sheet .decl{margin-top:22px;font-size:12px;color:#463F45;border-top:1px solid #E3D9CF;padding-top:10px}
+#sheet.layout-banner{padding:0;overflow:hidden}
+#sheet.layout-banner .r-head{background:var(--acc);color:var(--acc-ink);padding:34px 44px 24px}
+#sheet.layout-banner .r-head h2,#sheet.layout-banner .r-head .r-title{color:var(--acc-ink)}
+#sheet.layout-banner .r-head .r-contact{color:var(--acc-ink);opacity:.88}
+#sheet.layout-banner .r-body{padding:8px 44px 38px}
+#sheet.layout-centered{text-align:center}
+#sheet.layout-centered ul{text-align:left}
+#sheet.layout-centered h3{border-bottom:1px solid #CFC4B8}
+#sheet.layout-centered .chips{justify-content:center}
+#sheet.layout-sidebar{padding:0;overflow:hidden}
+#sheet .r-cols{display:grid;grid-template-columns:210px 1fr;min-height:640px}
+#sheet .r-side{background:var(--acc);color:var(--acc-ink);padding:34px 24px}
+#sheet .r-side h2{font-size:22px;color:var(--acc-ink)}
+#sheet .r-side .r-title,#sheet .r-side .r-contact{color:var(--acc-ink);opacity:.92}
+#sheet .r-side h3{color:var(--acc-ink);border-bottom:1.5px solid var(--acc-ink)}
+#sheet .r-side .chips span{border-color:var(--acc-ink);color:var(--acc-ink)}
+#sheet .r-main{padding:34px 36px 38px}
+@media(max-width:560px){#sheet .r-cols{grid-template-columns:150px 1fr}#sheet .r-main{padding:26px 20px}#sheet .r-side{padding:26px 16px}}
+#sheet .eu-row{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:9px 0;border-bottom:1px solid #EFE7DD}
+#sheet .eu-row .eu-label{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--acc);font-weight:800;padding-top:2px}
+#sheet .eu-row h3{border:0;margin:0;padding:0}
+@media(max-width:560px){#sheet .eu-row{grid-template-columns:104px 1fr}}
+.fit{font-weight:700;margin-top:10px}
+.fit.ok{color:var(--good)}.fit.long{color:#B3261E}
+@media print{
+  body{background:#fff}
+  .wrap>*{display:none!important}
+  .wrap>.rb-grid{display:block!important}
+  .rb-grid>*{display:none!important}
+  .rb-grid>.prev-wrap{display:block!important;position:static}
+  .prev-wrap>*{display:none!important}
+  .prev-wrap>#sheet{display:block!important;border:0;border-radius:0;box-shadow:none;min-height:0;padding:0}
+  #sheet.layout-banner .r-head{padding:0 0 18px;background:#fff;color:#1A1714;border-bottom:3px solid var(--acc)}
+  #sheet.layout-banner .r-head h2,#sheet.layout-banner .r-head .r-title{color:var(--acc)}
+  #sheet.layout-banner .r-head .r-contact{color:#463F45;opacity:1}
+  #sheet.layout-banner .r-body{padding:0}
+  #sheet .r-cols{min-height:0}
+  #sheet .r-side{background:#fff;color:#1A1714;border-right:2px solid var(--acc);padding:0 20px 0 0}
+  #sheet .r-side h2{color:var(--acc)}
+  #sheet .r-side .r-title{color:var(--acc);opacity:1}
+  #sheet .r-side .r-contact{color:#463F45;opacity:1}
+  #sheet .r-side h3{color:var(--acc);border-bottom:2px solid var(--acc)}
+  #sheet .r-side .chips span{border-color:var(--acc);color:var(--acc)}
+  #sheet .r-main{padding:0 0 0 24px}
+  @page{size:Letter;margin:16mm}
+}
+/* Exact-paper, largest-preview layout (2026-12-19) */
+.wrap{max-width:1240px}
+.rb-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.tpl .mini-prev{width:100%;height:auto;aspect-ratio:var(--mini-ratio,8.5/11);padding:9px 10px;color:#1A1714;font-size:7.5px;line-height:1.35;text-align:left}
+.tpl .mini-prev b{display:block;font-size:10.5px;line-height:1.1;color:var(--acc-prev,#6E1423);white-space:nowrap;overflow:hidden}
+.tpl .mini-prev em{display:block;font-style:normal;font-weight:800;font-size:7px;margin:2px 0 5px;color:#463F45;white-space:nowrap;overflow:hidden}
+.tpl .mini-prev small{display:block;font-size:6.8px;line-height:1.35;color:#463F45;margin:0}
+.tpl .mini-prev i{left:10px;right:18px;height:4px}
+.tpl .mini-prev i:nth-child(4){top:62%}.tpl .mini-prev i:nth-child(5){top:72%;right:34px}.tpl .mini-prev i:nth-child(6){top:82%;right:48px}
+.tpl[data-layout="banner"] .mini-prev{border-top:22px solid var(--acc-prev,#6E1423)}
+.tpl[data-layout="banner"] .mini-prev i:nth-child(4){top:68%}.tpl[data-layout="banner"] .mini-prev i:nth-child(5){top:78%}.tpl[data-layout="banner"] .mini-prev i:nth-child(6){display:none}
+.tpl[data-layout="sidebar"] .mini-prev{border-left:34px solid var(--acc-prev,#6E1423);padding-left:9px}
+.tpl[data-layout="sidebar"] .mini-prev i{left:10px}
+.tpl[data-layout="centered"] .mini-prev{text-align:center}
+.tpl[data-layout="centered"] .mini-prev i{left:24px;right:24px}
+.tpl[data-layout="europass"] .mini-prev{padding-left:38px}
+.tpl[data-layout="europass"] .mini-prev::before{left:8px;top:9px;width:22px;height:82%}
+.tpl[data-layout="europass"] .mini-prev i{left:38px}
+.paper-bar{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 2px 10px;font-weight:800;color:var(--muted);font-size:.92rem}
+.paper-bar .example-badge{background:var(--burg);color:var(--cream);border-radius:999px;padding:5px 11px;font-size:.8rem;white-space:nowrap}
+.prev-wrap{container-type:inline-size;min-width:0}
+#sheet{width:100%;aspect-ratio:var(--paper-ratio,8.5/11);height:auto;min-height:0;overflow:hidden;border:2px solid #B9AA9D;border-radius:6px;padding:7cqw;font-size:2.22cqw;line-height:1.45}
+#sheet.dense{font-size:2.02cqw;line-height:1.38;padding:5.8cqw}
+#sheet.airy{font-size:2.34cqw;line-height:1.55;padding:8cqw}
+#sheet h2{font-size:4.65cqw}
+#sheet .r-title{margin-top:.5cqw}
+#sheet .r-contact{font-size:2.05cqw;margin-top:1cqw}
+#sheet h3{font-size:1.95cqw;margin:3.3cqw 0 1.25cqw;padding-bottom:.8cqw}
+#sheet .r-job{margin-bottom:2.1cqw}#sheet .r-job b{font-size:2.32cqw}
+#sheet .r-meta{font-size:2.02cqw}
+#sheet ul{margin-top:.8cqw;padding-left:3cqw}#sheet li{margin:.3cqw 0}
+#sheet .chips{gap:1cqw}#sheet .chips span{padding:.3cqw 1.6cqw;font-size:1.95cqw}
+#sheet .lang-box{padding:1.6cqw 2.2cqw;border-radius:2cqw}
+#sheet .decl{margin-top:3.5cqw;font-size:1.9cqw;padding-top:1.6cqw}
+#sheet.layout-banner .r-head{padding:6cqw 7cqw 4cqw}
+#sheet.layout-banner .r-body{padding:1.4cqw 7cqw 6cqw}
+#sheet .r-cols{grid-template-columns:34% 66%;height:100%;min-height:100%}
+#sheet .r-side{padding:6cqw 4cqw}#sheet .r-side h2{font-size:3.7cqw}
+#sheet .r-main{padding:6cqw 5.5cqw}
+#sheet .eu-row{grid-template-columns:24% 76%;gap:2.4cqw;padding:1.45cqw 0}
+#sheet .eu-row .eu-label{font-size:1.75cqw}
+@media(max-width:900px){.rb-grid{grid-template-columns:1fr}.prev-wrap{position:static}}
+@media(max-width:560px){.wrap{padding-left:10px;padding-right:10px}.panel{padding:18px 14px}.prev-wrap{margin-inline:-6px}.paper-bar{font-size:.86rem}#sheet{border-radius:4px}.tpl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tpl{padding:8px}.tpl .mini-prev{height:auto}}
+@media print{#sheet{aspect-ratio:auto;height:auto;overflow:visible;font-size:13.5px;padding:0}.paper-bar{display:none!important}}
+/* Desktop/tablet overflow audit (2026-12-19): Europe widgets stayed inside the box, all regions checked */
+.wrap{width:100%}
+.rb-grid>*,.panel,.rb-sec,.entry,.field,.ai-box,.ai-result,.prev-wrap{min-width:0;max-width:100%}
+.rb-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tpl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tpl{min-width:0;max-width:100%;overflow:hidden;overflow-wrap:break-word}
+.tpl .mini-prev{max-width:100%}
+.tpl .mini-prev small{overflow:hidden}
+.region-btn,.mini,.btn{max-width:100%;white-space:normal;overflow-wrap:break-word}
+.row>*{min-width:0}
+.sugg button{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.swatch-row>*{min-width:0}
+.color-custom{flex-wrap:wrap;max-width:100%}
+.ai-box,.ai-result{overflow-wrap:break-word}
+#sheet,#sheet *{min-width:0;max-width:100%}
+#sheet{overflow:hidden;overflow-wrap:break-word}
+#sheet .eu-row{grid-template-columns:minmax(0,24fr) minmax(0,76fr)}
+#sheet .eu-row>*{min-width:0;overflow-wrap:anywhere}
+#sheet .eu-label{overflow-wrap:break-word}
+#sheet .r-cols{grid-template-columns:minmax(0,34fr) minmax(0,66fr)}
+#sheet .r-side,#sheet .r-main{min-width:0;overflow:hidden;overflow-wrap:anywhere}
+#sheet .r-head,#sheet .r-body{min-width:0;overflow-wrap:anywhere}
+#sheet .chips span{max-width:100%;overflow-wrap:anywhere}
+#sheet ul,#sheet li,#sheet p,#sheet h2,#sheet h3{overflow-wrap:anywhere}
+@media(max-width:1180px) and (min-width:901px){.tpl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rb-grid{gap:18px}}
+@media(max-width:900px){.tpl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.tpl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rb-2{grid-template-columns:minmax(0,1fr)}}
+@media print{#sheet{overflow:visible}}
+
+/* Optional LinkedIn/Instagram QR on resume (2026-12-19) */
+.qr-box{margin-top:14px;border:1.5px dashed var(--line);border-radius:18px;padding:14px;background:var(--paper)}
+.qr-toggle{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-weight:800;line-height:1.4}
+.qr-toggle input{width:24px;height:24px;flex:none;accent-color:var(--burg);margin-top:1px}
+.qr-toggle small{display:block;font-weight:600;color:var(--muted);margin-top:2px}
+.qr-fields{margin-top:12px}
+.qr-fields[hidden]{display:none!important}
+.qr-msg{font-size:.9rem;font-weight:700;margin-top:8px;line-height:1.45}
+.qr-msg.ok{color:var(--good)}.qr-msg.err{color:#B3261E}
+#sheet{position:relative}
+#sheet .r-head-row{display:flex;align-items:flex-start;gap:4cqw;min-width:0}
+#sheet .r-head-main{flex:1 1 auto;min-width:0}
+#sheet .r-qr{flex:0 0 auto;width:14.5cqw;text-align:center;background:#fff;color:#1A1714;border:1.5px solid var(--acc);border-radius:1.8cqw;padding:1.1cqw;box-shadow:0 .6cqw 1.8cqw rgba(26,23,20,.10)}
+#sheet .r-qr svg{display:block;width:100%;height:auto;background:#fff}
+#sheet .r-qr figcaption{font-size:1.62cqw;line-height:1.25;font-weight:800;margin-top:.7cqw;color:#1A1714;overflow-wrap:break-word}
+#sheet.layout-centered .r-head-row{flex-direction:column;align-items:center;gap:2.2cqw}
+#sheet.layout-centered .r-qr{width:12.5cqw}
+#sheet.layout-sidebar .r-qr{width:100%;max-width:18cqw;margin-top:3cqw;border-color:#fff}
+#sheet .r-qr-bottom{position:absolute;right:7cqw;bottom:6cqw;z-index:2}
+#sheet.layout-banner .r-qr-bottom{right:7cqw;bottom:6cqw}
+#sheet.layout-sidebar .r-qr-bottom{right:5.5cqw;bottom:5cqw;width:13cqw}
+.tpl .mini-qr{position:absolute;right:8px;bottom:8px;width:17px;height:17px;border:1.5px solid #1A1714;border-radius:3px;background:linear-gradient(90deg,#1A1714 38%,transparent 38% 62%,#1A1714 62%),linear-gradient(#1A1714 38%,transparent 38% 62%,#1A1714 62%),#fff;background-size:7px 7px;opacity:.92}
+.tpl[data-layout="sidebar"] .mini-qr{right:7px}
+@media(max-width:560px){.qr-box{padding:12px}.qr-toggle{min-height:44px}}
+@media print{
+ #sheet .r-head-row{gap:18px}
+ #sheet .r-qr{width:23mm;padding:1.6mm;border-radius:2mm;box-shadow:none;break-inside:avoid}
+ #sheet .r-qr figcaption{font-size:7.5pt;margin-top:1mm}
+ #sheet.layout-centered .r-qr{width:21mm}
+ #sheet.layout-sidebar .r-qr{width:100%;max-width:27mm;margin-top:5mm;border-color:var(--acc)}
+ #sheet .r-qr-bottom{right:0;bottom:0;width:23mm}
+ #sheet.layout-sidebar .r-qr-bottom{right:0;bottom:0;width:23mm}
+}
+.ai-badge{display:inline-flex;vertical-align:middle;margin-left:8px;padding:3px 9px;border-radius:999px;background:#FFDD00;color:#111;border:1.5px solid #111;font-size:.72rem;font-weight:900;letter-spacing:.04em;line-height:1.2;white-space:nowrap}
+</style><style id="paperPageStyle">@page{size:Letter;margin:16mm}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Resume Builder","url":"https://example.com/tools/resume-builder/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><circle cx="12" cy="11" r="2.2"/><path d="M8.5 17c.7-1.6 2-2.4 3.5-2.4s2.8.8 3.5 2.4"/></svg></span>Resume <span class="accent">Builder</span> <span class="ai-badge" aria-label="AI powered">✨ AI</span></h1>
+<p class="sub">Pick from <b>24 templates</b> made for the <b>US, Canada, Europe and India</b>, choose your colour, optionally add a QR code for your LinkedIn or Instagram, see it filled with an example, tap Full name to start blank, fill in your details, and download a clean PDF. The ✨ Suggest buttons are smart rules running on your device. There is also an optional <b>Gemini AI polish</b> below — it only runs if you tick the consent box, and it never receives your name or contact details. No sign-up.</p>
+<div class="rb-grid">
+<div class="panel" id="formPanel">
+  <div class="rb-sec"><h2>1 · Template &amp; colour</h2>
+    <div class="region-row" role="group" aria-label="Resume style by region">
+      <button type="button" class="region-btn" data-region="ca" aria-pressed="true">Canada</button>
+      <button type="button" class="region-btn" data-region="us" aria-pressed="false">US</button>
+      <button type="button" class="region-btn" data-region="eu" aria-pressed="false">Europe</button>
+      <button type="button" class="region-btn" data-region="in" aria-pressed="false">India</button>
+    </div>
+    <div class="tpl-grid" id="tplGrid" role="group" aria-label="Template"></div>
+    <p class="howto" id="regionNote" style="margin-top:10px"></p>
+    <div class="field" style="margin-top:14px"><label class="f">Accent colour</label>
+      <div class="swatch-row" id="swatches" role="group" aria-label="Accent colour"></div>
+    </div>
+  </div>
+  <div class="rb-sec"><h2>2 · About you</h2>
+    <div class="rb-2">
+      <div class="field"><label class="f" for="f-name">Full name</label><input type="text" id="f-name" autocomplete="name" placeholder="Alex Example"></div>
+      <div class="field"><label class="f" for="f-title">Job title you want</label><input type="text" id="f-title" placeholder="Customer Service Representative"></div>
+      <div class="field"><label class="f" for="f-email">Email</label><input type="text" id="f-email" autocomplete="email" placeholder="you@example.com"></div>
+      <div class="field"><label class="f" for="f-phone">Phone</label><input type="text" id="f-phone" autocomplete="tel" placeholder="+1 (506) 555-0100"></div>
+      <div class="field"><label class="f" for="f-loc">City, Province</label><input type="text" id="f-loc" placeholder="Dieppe, New Brunswick"></div>
+      <div class="field"><label class="f" for="f-web">Website / LinkedIn <small>(optional)</small></label><input type="text" id="f-web" placeholder="linkedin.com/in/you"></div>
+    </div>
+    <div class="qr-box">
+      <label class="qr-toggle" for="f-qr-on"><input type="checkbox" id="f-qr-on"><span>Add a QR code to my resume <small>Optional — paste your LinkedIn or Instagram link and employers can scan it from the printed page or PDF.</small></span></label>
+      <div class="qr-fields" id="qrFields" hidden>
+        <div class="rb-2">
+          <div class="field"><label class="f" for="f-qr-type">QR opens</label><select id="f-qr-type"><option value="linkedin">LinkedIn</option><option value="instagram">Instagram</option><option value="website">Website / other link</option></select></div>
+          <div class="field"><label class="f" for="f-qr-pos">QR position</label><select id="f-qr-pos"><option value="top">Top corner</option><option value="bottom">Bottom corner</option></select></div>
+        </div>
+        <div class="field"><label class="f" for="f-qr-link">Paste your LinkedIn or Instagram link</label><input type="text" id="f-qr-link" inputmode="url" autocomplete="url" placeholder="https://www.linkedin.com/in/you or @yourhandle"></div>
+        <p class="qr-msg" id="qrMsg" aria-live="polite">The QR code is made on your device. Always test-scan the preview before sending your resume.</p>
+      </div>
+    </div>
+    <div class="field"><label class="f" for="f-summary">Summary <small>2–3 short lines</small></label>
+      <textarea id="f-summary" placeholder="Friendly customer service worker with two years of retail experience…"></textarea>
+      <div class="row" style="margin-top:10px"><button type="button" class="mini spark" id="suggSummary">✨ Suggest a summary</button></div>
+      <div class="sugg" id="summarySugg" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="rb-sec"><h2>3 · Experience</h2>
+    <div id="jobs"></div>
+    <button type="button" class="mini" id="addJob">＋ Add a job</button>
+  </div>
+  <div class="rb-sec"><h2>4 · Education</h2>
+    <div id="edus"></div>
+    <button type="button" class="mini" id="addEdu">＋ Add education</button>
+  </div>
+  <div class="rb-sec"><h2>5 · Skills &amp; languages</h2>
+    <div class="field"><label class="f" for="f-skills">Skills <small>separated by commas</small></label>
+      <textarea id="f-skills" style="min-height:64px" placeholder="Customer service, cash handling, POS systems, Microsoft 365"></textarea>
+      <div class="row" style="margin-top:10px"><button type="button" class="mini spark" id="suggSkills">✨ Suggest skills for my title</button></div>
+      <div class="sugg" id="skillSugg" aria-live="polite"></div>
+    </div>
+    <div class="field"><label class="f" for="f-langs">Languages <small>(optional)</small></label><input type="text" id="f-langs" placeholder="English (fluent), French (basic)"></div>
+    <div class="field"><label class="f" for="f-extras">Projects, certificates &amp; awards <small>(optional, one per line)</small></label>
+      <textarea id="f-extras" style="min-height:64px" placeholder="Food Handler Certificate, 2026&#10;Built a personal website with free tools"></textarea></div>
+  </div>
+  <div class="rb-sec"><h2>6 · ✨ Gemini AI polish <small style="font-weight:600;color:var(--muted)">(optional)</small></h2>
+    <div class="ai-box">
+      <p><b>This tool uses Google Gemini when AI is switched on</b> — only if you ask it to. One tap sends <b>only your resume words</b> (target title, regional style, summary, job titles, company names and bullets, education programs and school names, skills, languages, and projects/certificates/awards) to Google Gemini to rewrite them more strongly. Your <b>name, email, phone, city, website, QR link, template and colour are never sent</b> — the design is applied on your device, which also keeps AI credit use low: one request for the whole resume.</p>
+      <p><b>Free AI limit:</b> 3 Gemini tries per person in this tool every 24 hours. Cover Letter and SOP each have their own separate 3 tries. The on-device Suggest buttons are unlimited.</p>
+      <p>Honest note: use AI only if you are <b>18 or older</b>, and not from the <b>EEA, Switzerland or UK</b> on this free-tier setup. On Google's free tier, Google may use submitted content and responses to provide, improve and develop its products, and human reviewers may read them — do not send sensitive or confidential information. I do not store your resume content or the AI response on my server; only a hashed anti-abuse counter is kept. See <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">Gemini API terms</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>. If that is not for you, skip this — the ✨ Suggest buttons above work fully on your device.</p>
+      <label class="ai-consent"><input type="checkbox" id="aiConsent"><span>I am 18 or older, I am not using AI from the EEA/Switzerland/UK, and I agree to send my resume content (not my name or contact details) to <b>Google Gemini</b> for rewriting under Google's free-tier terms.</span></label>
+      <input type="text" id="aiHoney" name="website2" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <div class="row"><button type="button" class="mini spark" id="aiRun" disabled>✨ Polish with Gemini AI</button></div>
+      <p class="msg" id="aiStatus" aria-live="polite">Checking whether AI is switched on…</p>
+      <div id="aiResult"></div>
+    </div>
+  </div>
+  <div class="row">
+    <button type="button" class="mini" id="sample">Fill with an example</button>
+    <button type="button" class="mini" id="clearAll">Clear everything</button>
+  </div>
+  <p class="msg" id="msg" aria-live="polite"></p>
+</div>
+<div class="prev-wrap">
+  <div class="paper-bar"><span id="paperLabel">Letter · 8.5 × 11 in</span><span class="example-badge" id="exampleBadge">Example preview</span></div>
+  <div id="sheet" aria-label="Resume preview"></div>
+  <p class="fit ok" id="fit"></p>
+  <div class="row" style="margin-top:14px">
+    <button type="button" class="btn" id="dlPdf">⬇ Download PDF</button>
+    <button type="button" class="btn ghost" id="dlTxt">Download .txt</button>
+  </div>
+  <p class="howto">Canada/US templates use <b>Letter</b>; Europe/India use <b>A4</b>. The preview border is the exact paper ratio. Tip: keep it to <b>one page</b> — the line under the preview tells you if it is getting long. In the PDF window, choose <b>Save as PDF</b>. Your draft auto-saves on this device only.</p>
+</div>
+</div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe — private by design.</b> Everything you type stays in your browser on your device, and I will never use, share or sell it. Not now, not later. The one exception is only if you tick the Gemini consent box and tap the AI button: then your resume words (never your name, contact details or QR link) go to Google Gemini for rewriting, as explained above. The draft is saved in your browser so you can come back to it; “Clear everything” removes it.</span></div>
+<p class="howto">More in <a href="/tools/">Guru's free tool library</a>: <a href="/tools/qr/">QR codes</a>, <a href="/tools/file-converter/">file converter</a>, <a href="/tools/pdf-compressor/">PDF compressor</a> and <a href="/ls/">short links</a>.</p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">These tools are free, with no sign-up. If one saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script src="/tools/qrcode.js?v=20261218a"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+/* ---------- templates: 6 per region (US / Canada / Europe / India) ---------- */
+var LBL={
+ us:{summary:'Professional Summary',exp:'Work Experience',edu:'Education',skills:'Skills',langs:'Languages',extras:'Certifications & Projects'},
+ ca:{summary:'Summary',exp:'Experience',edu:'Education',skills:'Skills',langs:'Languages',extras:'Projects & Certificates'},
+ eu:{summary:'Profile',exp:'Work Experience',edu:'Education and Training',skills:'Skills',langs:'Language Skills',extras:'Additional Information'},
+ in:{summary:'Career Objective',exp:'Work Experience',edu:'Education',skills:'Key Skills',langs:'Languages Known',extras:'Projects & Achievements'}};
+var TEMPLATES=[
+ /* Canada */
+ {id:'ca-classic',region:'ca',name:'Canadian Classic',desc:'Clean one page, burgundy headings',layout:'classic'},
+ {id:'ca-skills',region:'ca',name:'Skills First',desc:'Skills up top — great for part-time roles',layout:'classic',order:'skills',chips:true},
+ {id:'ca-minimal',region:'ca',name:'Minimal',desc:'Serif, quiet, lots of white space',layout:'classic',font:'serif',density:'airy'},
+ {id:'ca-bold',region:'ca',name:'Bold Header',desc:'Colour banner, prints light to save ink',layout:'banner'},
+ {id:'ca-student',region:'ca',name:'Student / Entry-Level',desc:'Education first, skill chips',layout:'classic',order:'edu',chips:true},
+ {id:'ca-bilingual',region:'ca',name:'Bilingual',desc:'Languages boxed and prominent',layout:'classic',langBox:true},
+ /* US */
+ {id:'us-ats',region:'us',name:'ATS Classic',desc:'Single column, scanner-friendly',layout:'classic'},
+ {id:'us-modern',region:'us',name:'Modern',desc:'Colour banner, confident headings',layout:'banner'},
+ {id:'us-executive',region:'us',name:'Executive',desc:'Centered serif, formal',layout:'centered',font:'serif'},
+ {id:'us-compact',region:'us',name:'Compact Pro',desc:'Dense — fits more experience',layout:'classic',density:'dense'},
+ {id:'us-sidebar',region:'us',name:'Sidebar',desc:'Colour sidebar for contact & skills',layout:'sidebar'},
+ {id:'us-impact',region:'us',name:'Impact',desc:'Skill chips, summary-led',layout:'classic',chips:true},
+ /* Europe */
+ {id:'eu-europass',region:'eu',name:'Europass Style',desc:'Structured label columns, CV format',layout:'europass'},
+ {id:'eu-structured',region:'eu',name:'Structured CV',desc:'Sidebar with skills & languages',layout:'sidebar'},
+ {id:'eu-minimal',region:'eu',name:'European Minimal',desc:'Serif, airy, understated',layout:'classic',font:'serif',density:'airy'},
+ {id:'eu-modern',region:'eu',name:'Modern CV',desc:'Colour banner, clean sections',layout:'banner'},
+ {id:'eu-academic',region:'eu',name:'Academic',desc:'Education first, serif',layout:'classic',font:'serif',order:'edu'},
+ {id:'eu-compact',region:'eu',name:'Compact CV',desc:'Dense structured one-pager',layout:'europass',density:'dense'},
+ /* India */
+ {id:'in-objective',region:'in',name:'Career Objective',desc:'Objective-led, with declaration',layout:'classic',decl:true},
+ {id:'in-formal',region:'in',name:'Formal',desc:'Centered serif, with declaration',layout:'centered',font:'serif',decl:true},
+ {id:'in-fresher',region:'in',name:'Fresher',desc:'Education first, skill chips',layout:'classic',order:'edu',chips:true,decl:true},
+ {id:'in-modern',region:'in',name:'Modern Indian',desc:'Colour banner, key skills',layout:'banner',chips:true},
+ {id:'in-detailed',region:'in',name:'Detailed',desc:'Dense, projects & achievements',layout:'classic',density:'dense',decl:true},
+ {id:'in-sidebar',region:'in',name:'Sidebar Pro',desc:'Colour sidebar, modern look',layout:'sidebar'}
+];
+var REGION_NOTES={
+ ca:'Canadian style: one page, no photo, no age or date of birth. Skills and results first — employers here scan fast.',
+ us:'US style: one page, ATS-friendly headings and action verbs. No photo, no personal details beyond contact info.',
+ eu:'European CV style: structured sections and language skills matter. Europass-style layout, still no photo needed here.',
+ in:'Indian style: career objective, key skills and a declaration line are common. Education is given real weight, especially for freshers.'};
+var COLORS=[['Burgundy','#6E1423'],['Navy','#1F3A5F'],['Teal','#0F5E5C'],['Forest','#1E5B3A'],['Charcoal','#2B2B2B'],['Plum','#5B2A6E'],['Rust','#9A3B1E'],['Slate Blue','#3E5C76']];
+var tpl='ca-classic',accent='#6E1423',region='ca',exampleMode=false;
+function tplDef(){for(var i=0;i<TEMPLATES.length;i++)if(TEMPLATES[i].id===tpl)return TEMPLATES[i];return TEMPLATES[0]}
+function accInk(hex){var n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;
+ return (0.299*r+0.587*g+0.114*b)>165?'#1A1714':'#FFF8F3'}
+
+/* ---------- smart suggestion banks (local rules, no AI service) ---------- */
+var BANKS=[
+ {k:/cashier|gas|convenience|circle k|till/i,skills:['Cash handling','POS systems','Customer service','Stocking shelves','Age-restricted sales checks','Keeping the store clean and tidy'],
+  bullets:['Ran the till during busy shifts, handling cash and card payments accurately','Served customers quickly and politely, including during rush periods','Stocked and faced shelves so products were easy to find','Kept the store clean, tidy and safe throughout the shift','Helped customers find items and answered questions about products and prices','Followed opening and closing procedures carefully']},
+ {k:/barista|coffee|cafe|café/i,skills:['Espresso machine operation','Drink preparation','Customer service','Cash handling','Food safety and cleanliness','Remembering regulars\u2019 orders'],
+  bullets:['Prepared coffee and tea drinks to order during busy morning rushes','Remembered regular customers and their usual orders','Operated the espresso machine and kept the bar area clean','Handled cash and card payments at the counter','Restocked cups, milk and supplies so service never slowed down','Followed food safety and cleaning routines every shift']},
+ {k:/retail|sales associate|store|shop/i,skills:['Customer service','POS systems','Merchandising','Inventory counts','Product knowledge','Handling returns'],
+  bullets:['Helped customers choose products and answered questions on the floor','Operated the POS system for sales, returns and exchanges','Kept displays neat, priced and fully stocked','Counted inventory and reported low or damaged stock','Met daily sales and service targets as part of a team','Resolved customer concerns calmly and politely']},
+ {k:/customer service|support|call|help desk/i,skills:['Customer service','Problem solving','Phone and email etiquette','CRM software','Multitasking','Patience under pressure'],
+  bullets:['Answered customer questions by phone, email and in person','Solved problems calmly, even with unhappy customers','Logged every case clearly in the CRM system','Explained policies and next steps in plain language','Followed up until each issue was fully resolved','Kept service moving during the busiest hours']},
+ {k:/marketing|social media|content|instagram/i,skills:['Social media marketing','Content creation','Canva','Video editing','Copywriting','Analytics and reporting'],
+  bullets:['Planned and posted content that grew audience and engagement','Designed graphics and short videos for social media','Wrote captions and copy in a clear, friendly voice','Tracked results and adjusted content based on what worked','Replied to comments and messages to build community','Helped run promotions that brought in new inquiries']},
+ {k:/warehouse|stock|shipping|order picker|logistics/i,skills:['Order picking and packing','Inventory counts','Safe lifting','Shipping labels','Teamwork','Attention to detail'],
+  bullets:['Picked and packed orders accurately against packing lists','Checked stock levels and reported shortages early','Labelled and prepared shipments for pickup on time','Kept aisles and work areas clean and safe','Lifted and moved boxes safely following procedures','Worked with the team to clear busy-day backlogs']},
+ {k:/admin|office|reception|clerk|assistant/i,skills:['Microsoft 365','Data entry','Scheduling','Email and phone etiquette','Filing and records','Attention to detail'],
+  bullets:['Handled email, phone calls and visitor inquiries professionally','Entered and checked data accurately in spreadsheets and systems','Scheduled appointments and kept calendars up to date','Organised files and records so information was easy to find','Prepared documents, letters and simple reports','Supported the team with day-to-day office tasks']},
+ {k:/account|bookkeep|finance|payroll/i,skills:['Excel','Bookkeeping basics','Invoicing','Reconciliations','Accuracy with numbers','Confidentiality'],
+  bullets:['Recorded invoices and payments accurately and on time','Reconciled accounts and flagged differences for review','Prepared spreadsheets and simple financial reports in Excel','Handled sensitive financial information confidentially','Checked figures carefully before submission','Helped customers and suppliers with billing questions']},
+ {k:/tech|it |computer|software|developer|support technician/i,skills:['Troubleshooting','Windows and Microsoft 365','Hardware setup','Basic networking','Customer support','Documentation'],
+  bullets:['Diagnosed and fixed computer and software problems','Set up PCs, accounts and peripherals for new users','Explained technical steps in plain, friendly language','Kept records of issues and solutions for the team','Installed updates and checked systems were secure','Learned new tools quickly and helped others use them']},
+ {k:/server|restaurant|food|kitchen|hospitality/i,skills:['Customer service','Food safety','Cash handling','Teamwork','Working under pressure','Cleanliness'],
+  bullets:['Served guests promptly and checked they had everything they needed','Took orders accurately and communicated clearly with the kitchen','Handled payments and split bills without errors','Kept tables and service areas clean and ready','Stayed calm and friendly during busy rushes','Followed food safety and hygiene routines']},
+ {k:/student|intern|volunteer|part.?time/i,skills:['Teamwork','Time management','Customer service','Microsoft 365','Quick learner','Reliability'],
+  bullets:['Balanced shifts with classes and always showed up on time','Helped customers and teammates wherever needed','Learned new tasks quickly with little supervision','Kept work areas organised and tidy','Communicated clearly with supervisors and coworkers','Took responsibility for finishing tasks properly']}
+];
+var GENERIC={skills:['Customer service','Teamwork','Time management','Microsoft 365','Attention to detail','Quick learner'],
+ bullets:['Helped customers and coworkers in a friendly, professional way','Completed tasks accurately and on time, even when busy','Learned new procedures quickly and followed them carefully','Kept the work area clean, organised and safe','Communicated clearly with the team and supervisors','Showed up reliably for every scheduled shift']};
+function bankFor(text){text=String(text||'');for(var i=0;i<BANKS.length;i++){if(BANKS[i].k.test(text))return BANKS[i]}return GENERIC}
+var VERBS=[[/^responsible for /i,'Handled '],[/^was responsible for /i,'Handled '],[/^duties included /i,''],[/^helped with /i,'Helped with '],[/^worked on /i,'Delivered '],[/^did /i,'Completed '],[/^made /i,'Prepared '],[/^used /i,'Used ']];
+function polish(line){var s=line.trim().replace(/^[-•*]\s*/,'');VERBS.forEach(function(v){s=s.replace(v[0],v[1])});if(s)s=s.charAt(0).toUpperCase()+s.slice(1);return s.replace(/\.$/,'')}
+/* ---------- entries ---------- */
+function jobEl(d){d=d||{};var div=document.createElement('div');div.className='entry job';
+ div.innerHTML='<div class="rb-2"><div class="field"><label class="f">Job title</label><input type="text" class="j-role" placeholder="Cashier"></div>'+
+ '<div class="field"><label class="f">Company</label><input type="text" class="j-co" placeholder="Corner Store"></div>'+
+ '<div class="field"><label class="f">City</label><input type="text" class="j-city" placeholder="Moncton, NB"></div>'+
+ '<div class="field"><label class="f">Dates</label><input type="text" class="j-dates" placeholder="Jun 2025 – Present"></div></div>'+
+ '<div class="field"><label class="f">What you did <small>one point per line</small></label><textarea class="j-bullets" placeholder="Ran the till during busy shifts&#10;Stocked shelves and kept the store tidy"></textarea>'+
+ '<div class="row" style="margin-top:10px"><button type="button" class="mini spark j-sugg">✨ Suggest bullet points</button><button type="button" class="mini j-polish">Polish my lines</button><button type="button" class="mini j-del">Remove job</button></div>'+
+ '<div class="sugg j-suggbox" aria-live="polite"></div></div>';
+ div.querySelector('.j-role').value=d.role||'';div.querySelector('.j-co').value=d.co||'';
+ div.querySelector('.j-city').value=d.city||'';div.querySelector('.j-dates').value=d.dates||'';
+ div.querySelector('.j-bullets').value=d.bullets||'';
+ div.querySelector('.j-del').addEventListener('click',function(){div.remove();render()});
+ div.querySelector('.j-polish').addEventListener('click',function(){
+   var ta=div.querySelector('.j-bullets');
+   ta.value=ta.value.split('\n').map(function(l){return l.trim()?polish(l):''}).filter(Boolean).join('\n');render();
+   msg('Polished — strong verbs, tidy lines. Edit anything that does not sound like you.','ok')});
+ div.querySelector('.j-sugg').addEventListener('click',function(){
+   var role=div.querySelector('.j-role').value||$('f-title').value;
+   var bank=bankFor(role),box=div.querySelector('.j-suggbox'),ta=div.querySelector('.j-bullets');
+   box.innerHTML='<span class="sugg-h">Tap to add — only keep what is true for you:</span>';
+   bank.bullets.forEach(function(b){
+     if(ta.value.indexOf(b)>-1)return;
+     var btn=document.createElement('button');btn.type='button';btn.textContent='＋ '+b;
+     btn.addEventListener('click',function(){ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+b;btn.remove();render()});
+     box.appendChild(btn)});
+   if(box.children.length===1)box.innerHTML='<span class="sugg-h">All suggestions added. Nice.</span>'});
+ return div}
+function eduEl(d){d=d||{};var div=document.createElement('div');div.className='entry edu';
+ div.innerHTML='<div class="rb-2"><div class="field"><label class="f">School / university</label><input type="text" class="e-school" placeholder="Mount Allison University"></div>'+
+ '<div class="field"><label class="f">Program / degree</label><input type="text" class="e-prog" placeholder="Bachelor of Commerce"></div>'+
+ '<div class="field"><label class="f">City</label><input type="text" class="e-city" placeholder="Sackville, NB"></div>'+
+ '<div class="field"><label class="f">Dates</label><input type="text" class="e-dates" placeholder="2027 – Present"></div></div>'+
+ '<button type="button" class="mini e-del">Remove education</button>';
+ div.querySelector('.e-school').value=d.school||'';div.querySelector('.e-prog').value=d.prog||'';
+ div.querySelector('.e-city').value=d.city||'';div.querySelector('.e-dates').value=d.dates||'';
+ div.querySelector('.e-del').addEventListener('click',function(){div.remove();render()});
+ return div}
+/* ---------- collect / render ---------- */
+function collect(){
+ var jobs=[].map.call(document.querySelectorAll('.job'),function(j){return{role:j.querySelector('.j-role').value,co:j.querySelector('.j-co').value,city:j.querySelector('.j-city').value,dates:j.querySelector('.j-dates').value,bullets:j.querySelector('.j-bullets').value}});
+ var edus=[].map.call(document.querySelectorAll('.edu'),function(e){return{school:e.querySelector('.e-school').value,prog:e.querySelector('.e-prog').value,city:e.querySelector('.e-city').value,dates:e.querySelector('.e-dates').value}});
+ return{tpl:tpl,accent:accent,region:region,name:$('f-name').value,title:$('f-title').value,email:$('f-email').value,phone:$('f-phone').value,loc:$('f-loc').value,web:$('f-web').value,qrOn:$('f-qr-on').checked,qrType:$('f-qr-type').value,qrLink:$('f-qr-link').value,qrPos:$('f-qr-pos').value,summary:$('f-summary').value,skills:$('f-skills').value,langs:$('f-langs').value,extras:$('f-extras').value,jobs:jobs,edus:edus}}
+function lines(s){return String(s||'').split('\n').map(function(x){return x.trim()}).filter(Boolean)}
+
+function qrUrl(d){
+ var raw=String(d.qrLink||'').trim();if(!d.qrOn||!raw)return'';
+ if(/^@[A-Za-z0-9._-]{1,60}$/.test(raw)){
+  var handle=raw.slice(1);
+  if(d.qrType==='instagram')return'https://www.instagram.com/'+handle+'/';
+  if(d.qrType==='linkedin')return'https://www.linkedin.com/in/'+handle+'/';
+  return''}
+ if(/^[A-Za-z0-9._-]{1,60}$/.test(raw)&&(d.qrType==='instagram'||d.qrType==='linkedin')){
+  return d.qrType==='instagram'?'https://www.instagram.com/'+raw+'/':'https://www.linkedin.com/in/'+raw+'/'}
+ var candidate=/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)?raw:'https://'+raw.replace(/^\/\//,'');
+ try{var u=new URL(candidate);
+  if(u.protocol!=='https:'&&u.protocol!=='http:')return'';
+  if(!u.hostname||u.hostname.indexOf('.')<0)return'';
+  u.username='';u.password='';return u.href}catch(e){return''}
+}
+function qrLabel(d){return d.qrType==='instagram'?'Scan for Instagram':d.qrType==='linkedin'?'Scan for LinkedIn':'Scan to open link'}
+function qrSvg(url){
+ if(!url||typeof GurkiratQR==='undefined')return'';
+ try{var qr=new GurkiratQR.QRCode(0,GurkiratQR.QRErrorCorrectLevel.M);
+  qr.addData(unescape(encodeURIComponent(url)));qr.make();
+  var n=qr.getModuleCount(),quiet=4,total=n+quiet*2,path='';
+  for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(qr.isDark(r,c))path+='M'+(c+quiet)+' '+(r+quiet)+'h1v1h-1z';
+  return '<svg viewBox="0 0 '+total+' '+total+'" role="img" aria-label="QR code" shape-rendering="crispEdges"><rect width="'+total+'" height="'+total+'" fill="#fff"/><path d="'+path+'" fill="#111"/></svg>';
+ }catch(e){return''}
+}
+function qrBlock(d,pos){
+ var url=qrUrl(d),svg=qrSvg(url);if(!svg)return'';
+ return '<figure class="r-qr'+(pos==='bottom'?' r-qr-bottom':'')+'">'+svg+'<figcaption>'+qrLabel(d)+'</figcaption></figure>';
+}
+function qrStatus(d){
+ var box=$('qrFields'),msgEl=$('qrMsg');box.hidden=!d.qrOn;
+ if(!d.qrOn)return;
+ var raw=String(d.qrLink||'').trim(),url=qrUrl(d);
+ if(!raw){msgEl.textContent='Paste your LinkedIn or Instagram link — or just your @handle — and the QR code will appear in every template preview.';msgEl.className='qr-msg';return}
+ if(!url||!qrSvg(url)){msgEl.textContent='That link does not look complete. Paste the full LinkedIn/Instagram link, or type @yourhandle.';msgEl.className='qr-msg err';return}
+ msgEl.textContent='QR ready: '+url+' — test-scan the preview with your phone camera before sending.';msgEl.className='qr-msg ok';
+}
+function render(){
+ var d=collect(),t=tplDef(),L=LBL[t.region],sheet=$('sheet');
+ sheet.className='layout-'+t.layout+(t.font==='serif'?' font-serif':'')+(t.density?' '+t.density:'');
+ sheet.style.setProperty('--acc',d.accent);
+ sheet.style.setProperty('--acc-ink',accInk(d.accent));
+ var isA4=(t.region==='eu'||t.region==='in');
+ sheet.style.setProperty('--paper-ratio',isA4?'210/297':'8.5/11');
+ $('paperLabel').textContent=isA4?'A4 · 210 × 297 mm':'Letter · 8.5 × 11 in';
+ $('exampleBadge').style.display=exampleMode?'':'none';
+ $('paperPageStyle').textContent='@page{size:'+(isA4?'A4':'Letter')+';margin:'+(isA4?'14mm':'16mm')+'}';
+ var contact=[d.loc,d.phone,d.email,d.web].filter(Boolean).map(esc).join(' · ');
+ var headInner='<h2>'+esc(d.name||'Your Name')+'</h2>'+(d.title?'<div class="r-title">'+esc(d.title)+'</div>':'')+(contact?'<div class="r-contact">'+contact+'</div>':'');
+ qrStatus(d);
+ var qrTop=d.qrPos==='bottom'?'':qrBlock(d,'top'),qrBottom=d.qrPos==='bottom'?qrBlock(d,'bottom'):'';
+ var head='<div class="r-head-row"><div class="r-head-main">'+headInner+'</div>'+(t.layout==='sidebar'?'':qrTop)+'</div>';
+ var jobs=d.jobs.filter(function(j){return j.role||j.co||j.bullets.trim()});
+ var edus=d.edus.filter(function(e){return e.school||e.prog});
+ var skillList=d.skills.split(',').map(function(x){return x.trim()}).filter(Boolean);
+ function secSummary(){return d.summary.trim()?'<h3>'+L.summary+'</h3><p>'+esc(d.summary.trim())+'</p>':''}
+ function secExp(){if(!jobs.length)return'';var h='<h3>'+L.exp+'</h3>';jobs.forEach(function(j){
+   h+='<div class="r-job"><b>'+esc(j.role||'Job title')+'</b>'+(j.co?' — '+esc(j.co):'')+
+   '<div class="r-meta">'+esc([j.city,j.dates].filter(Boolean).join(' · '))+'</div>'+
+   (lines(j.bullets).length?'<ul>'+lines(j.bullets).map(function(b){return '<li>'+esc(b)+'</li>'}).join('')+'</ul>':'')+'</div>'});return h}
+ function secEdu(){if(!edus.length)return'';var h='<h3>'+L.edu+'</h3>';edus.forEach(function(e){
+   h+='<div class="r-job"><b>'+esc(e.prog||'Program')+'</b>'+(e.school?' — '+esc(e.school):'')+
+   '<div class="r-meta">'+esc([e.city,e.dates].filter(Boolean).join(' · '))+'</div></div>'});return h}
+ function secSkills(){if(!skillList.length)return'';
+   return '<h3>'+L.skills+'</h3>'+(t.chips?'<div class="chips">'+skillList.map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>':'<p>'+esc(skillList.join(' · '))+'</p>')}
+ function secLangs(){if(!d.langs.trim())return'';
+   var inner='<p>'+esc(d.langs.trim())+'</p>';
+   return '<h3>'+L.langs+'</h3>'+(t.langBox?'<div class="lang-box">'+inner+'</div>':inner)}
+ function secExtras(){var xs=lines(d.extras);if(!xs.length)return'';
+   return '<h3>'+L.extras+'</h3><ul>'+xs.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'}
+ function decl(){return t.decl?'<p class="decl">I hereby declare that the information given above is true and correct to the best of my knowledge.</p>':''}
+ var order=t.order==='skills'?[secSummary,secSkills,secExp,secEdu,secExtras,secLangs]
+   :t.order==='edu'?[secSummary,secEdu,secSkills,secExp,secExtras,secLangs]
+   :[secSummary,secExp,secEdu,secSkills,secExtras,secLangs];
+ var body=order.map(function(f){return f()}).join('')+decl();
+ if(t.layout==='banner'){
+   sheet.innerHTML='<div class="r-head">'+head+'</div><div class="r-body">'+body+'</div>'+qrBottom;
+ }else if(t.layout==='sidebar'){
+   var side=head+qrTop+secSkills()+secLangs()+secExtras();
+   var main=secSummary()+secExp()+secEdu()+decl();
+   sheet.innerHTML='<div class="r-cols"><div class="r-side">'+side+'</div><div class="r-main">'+main+'</div></div>'+qrBottom;
+ }else if(t.layout==='europass'){
+   function euRow(label,html){return html?'<div class="eu-row"><div class="eu-label">'+label+'</div><div>'+html+'</div></div>':''}
+   function stripH3(html){return html.replace(/<h3>[\s\S]*?<\/h3>/,'')}
+   sheet.innerHTML=head+
+     euRow(L.summary,stripH3(secSummary()))+
+     euRow(L.exp,stripH3(secExp()))+
+     euRow(L.edu,stripH3(secEdu()))+
+     euRow(L.skills,stripH3(secSkills()))+
+     euRow(L.langs,stripH3(secLangs()))+
+     euRow(L.extras,stripH3(secExtras()))+decl()+qrBottom;
+ }else{
+   sheet.innerHTML=head+body+qrBottom;
+ }
+ var words=sheet.textContent.trim().split(/\s+/).filter(Boolean).length;
+ var fit=$('fit'),overflows=sheet.scrollHeight>sheet.clientHeight+2;
+ if(exampleMode){fit.textContent='Example filled so you can judge the template. Tap Full name to erase it and start blank.';fit.className='fit ok'}
+ else if(words<40){fit.textContent='Start filling the form — the preview updates as you type.';fit.className='fit ok'}
+ else if(overflows||words>520){fit.textContent='⚠ Too long for this exact one page ('+words+' words) — trim bullets or summary.';fit.className='fit long'}
+ else{fit.textContent='✓ Fits this exact one page ('+words+' words).';fit.className='fit ok'}
+ if(!exampleMode){try{localStorage.setItem('gp-resume-draft',JSON.stringify(d))}catch(e){}}}
+function msg(t,cls){var m=$('msg');m.textContent=t;m.className='msg '+(cls||'')}
+/* ---------- suggestions: summary + skills ---------- */
+$('suggSummary').addEventListener('click',function(){
+ var d=collect(),title=(d.title||'').trim()||'hard-working team member';
+ var skills=d.skills.split(',').map(function(s){return s.trim()}).filter(Boolean).slice(0,3);
+ var bank=bankFor(title);
+ var top=skills.length?skills:bank.skills.slice(0,3);
+ var loc=d.loc.trim()?' based in '+d.loc.trim():'';
+ var opts=[
+  'Friendly and reliable '+title.toLowerCase()+(loc)+', known for '+top.join(', ').toLowerCase()+'. A quick learner who stays calm when it gets busy and takes pride in doing the job properly.',
+  title+' with strengths in '+top.join(', ').toLowerCase()+'. Dependable, organised and easy to work with — looking for a role where good service and teamwork matter.',
+  'Motivated '+title.toLowerCase()+(loc)+' bringing '+top.join(', ').toLowerCase()+' to every shift. Honest about what I know, fast to learn the rest.'];
+ var box=$('summarySugg');box.innerHTML='<span class="sugg-h">Tap one to use it, then make it yours:</span>';
+ opts.forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o;
+  b.addEventListener('click',function(){$('f-summary').value=o;box.innerHTML='';render()});box.appendChild(b)})});
+$('suggSkills').addEventListener('click',function(){
+ var bank=bankFor($('f-title').value),box=$('skillSugg'),ta=$('f-skills');
+ box.innerHTML='<span class="sugg-h">Tap to add:</span>';
+ bank.skills.forEach(function(s){
+  if(ta.value.toLowerCase().indexOf(s.toLowerCase())>-1)return;
+  var b=document.createElement('button');b.type='button';b.textContent='＋ '+s;
+  b.addEventListener('click',function(){ta.value=(ta.value.trim()?ta.value.trim().replace(/,$/,'')+', ':'')+s;b.remove();render()});
+  box.appendChild(b)});
+ if(box.children.length===1)box.innerHTML='<span class="sugg-h">All suggested skills added.</span>'});
+/* ---------- wiring ---------- */
+/* ---------- template picker + colours ---------- */
+function formIsBlank(){return !collect().name.trim()&&!$('f-title').value.trim()&&!$('f-summary').value.trim()&&!$('f-skills').value.trim()}
+function showExampleIfNeeded(){if(exampleMode||formIsBlank())fillExample();else render()}
+function buildTplGrid(){
+ var grid=$('tplGrid');grid.innerHTML='';
+ TEMPLATES.filter(function(t){return t.region===region}).forEach(function(t){
+  var b=document.createElement('button');b.type='button';b.className='tpl';
+  b.dataset.tpl=t.id;b.dataset.layout=t.layout;
+  b.setAttribute('aria-pressed',t.id===tpl?'true':'false');
+  b.innerHTML='<span class="mini-prev" aria-hidden="true"><b>Alex Example</b><em>Customer Service Representative</em><small>Friendly, reliable and calm during busy shifts.</small><i></i><i></i><i></i><span class="mini-qr"></span></span>'+esc(t.name)+'<small>'+esc(t.desc)+'</small>';
+  b.addEventListener('click',function(){tpl=t.id;region=t.region;buildTplGrid();showExampleIfNeeded()});
+  grid.appendChild(b)});
+ $('regionNote').textContent=REGION_NOTES[region];
+ document.querySelectorAll('.region-btn').forEach(function(x){
+  x.setAttribute('aria-pressed',x.dataset.region===region?'true':'false')});
+ grid.style.setProperty('--acc-prev',accent);
+ grid.style.setProperty('--mini-ratio',(region==='eu'||region==='in')?'210/297':'8.5/11');
+}
+document.querySelectorAll('.region-btn').forEach(function(b){
+ b.addEventListener('click',function(){
+  region=b.dataset.region;
+  if(tplDef().region!==region){
+   var first=TEMPLATES.filter(function(t){return t.region===region})[0];
+   if(first)tpl=first.id;}
+  buildTplGrid();showExampleIfNeeded()})});
+function buildSwatches(){
+ var row=$('swatches');row.innerHTML='';
+ COLORS.forEach(function(c){
+  var b=document.createElement('button');b.type='button';b.className='swatch';
+  b.style.background=c[1];b.title=c[0];b.setAttribute('aria-label',c[0]+' accent colour');
+  b.setAttribute('aria-pressed',accent.toLowerCase()===c[1].toLowerCase()?'true':'false');
+  b.addEventListener('click',function(){accent=c[1];buildSwatches();buildTplGrid();render()});
+  row.appendChild(b)});
+ var lab=document.createElement('label');lab.className='color-custom';
+ lab.innerHTML='Custom <input type="color" id="accentCustom" value="'+accent+'" aria-label="Custom accent colour">';
+ row.appendChild(lab);
+ lab.querySelector('input').addEventListener('input',function(e){
+  accent=e.target.value;buildTplGrid();render();
+  row.querySelectorAll('.swatch').forEach(function(x){x.setAttribute('aria-pressed','false')})});
+}
+/* ---------- optional Gemini AI polish (content only, one request) ---------- */
+var aiToken='',aiEnabled=false,aiBusy=false;
+function aiStatus(t,cls){var m=$('aiStatus');m.textContent=t;m.className='msg '+(cls||'')}
+function aiRefreshBtn(){
+ var btn=$('aiRun');
+ btn.disabled=!(aiEnabled&&$('aiConsent').checked&&!aiBusy);
+ btn.textContent=aiBusy?'✨ Polishing…':(aiEnabled?'✨ Polish with Gemini AI':'✨ Gemini AI not switched on yet');
+}
+function aiFetchStatus(){
+ fetch('ai.php?action=status',{credentials:'same-origin'})
+ .then(function(r){return r.json()})
+ .then(function(d){
+  aiToken=d.token||'';aiEnabled=!!d.enabled;
+  aiStatus(aiEnabled?'Gemini AI is on ('+(d.model||'Gemini')+'). Tick consent, then tap polish — one request for the whole resume.'
+                    :'Gemini AI is not switched on yet — the ✨ Suggest buttons above work fully on your device in the meantime.','ok');
+  aiRefreshBtn()})
+ .catch(function(){aiEnabled=false;aiStatus('Could not check AI status. The ✨ Suggest buttons above still work on your device.','err');aiRefreshBtn()});
+}
+$('aiConsent').addEventListener('change',aiRefreshBtn);
+$('aiRun').addEventListener('click',function(){
+ if(aiBusy||!aiEnabled)return;
+ var d=collect();
+ /* Content only — name/contact/template/colour never leave the device. */
+ var content={target_title:d.title,region_style:tplDef().region,summary:d.summary,
+  skills:d.skills,languages:d.langs,extras:d.extras,
+  jobs:d.jobs.map(function(j){return{role:j.role,company:j.co,bullets:j.bullets}}),
+  education:d.edus.map(function(e){return{program:e.prog,school:e.school}})};
+ aiBusy=true;aiRefreshBtn();aiStatus('Asking Gemini to polish your words…','ok');
+ $('aiResult').innerHTML='';
+ fetch('ai.php',{method:'POST',credentials:'same-origin',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({token:aiToken,consent:true,website2:$('aiHoney').value,content:content})})
+ .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+ .then(function(res){
+  aiBusy=false;
+  if(res.j.token)aiToken=res.j.token;
+  if(!res.ok||!res.j.result){aiStatus(res.j.error||'AI polish failed. Try again.','err');aiRefreshBtn();return}
+  var out=res.j.result;
+  aiStatus('Gemini replied — review it below. Nothing changes until you tap Apply.','ok');
+  var box=$('aiResult'),div=document.createElement('div');div.className='ai-result';
+  var html='<h4>✨ Gemini suggestion</h4>';
+  if(out.summary)html+='<p><b>Summary:</b> '+esc(out.summary)+'</p>';
+  (out.jobs||[]).forEach(function(j,i){
+   if(j.bullets&&j.bullets.length)html+='<p><b>Job '+(i+1)+' bullets:</b></p><ul>'+j.bullets.map(function(b){return '<li>'+esc(b)+'</li>'}).join('')+'</ul>'});
+  if(out.skills)html+='<p><b>Skills:</b> '+esc(out.skills)+'</p>';
+  html+='<p>Only keep what is true for you — AI can sound confident about things that never happened.</p>';
+  div.innerHTML=html;
+  var row=document.createElement('div');row.className='row';row.style.marginTop='10px';
+  var apply=document.createElement('button');apply.type='button';apply.className='mini spark';apply.textContent='Apply AI wording';
+  var discard=document.createElement('button');discard.type='button';discard.className='mini';discard.textContent='Discard';
+  apply.addEventListener('click',function(){
+   if(out.summary)$('f-summary').value=out.summary;
+   if(out.skills)$('f-skills').value=out.skills;
+   var jobEls=document.querySelectorAll('.job');
+   (out.jobs||[]).forEach(function(j,i){
+    if(jobEls[i]&&j.bullets&&j.bullets.length)
+     jobEls[i].querySelector('.j-bullets').value=j.bullets.join('\n')});
+   box.innerHTML='';render();
+   aiStatus('Applied. Read every line once — only keep what is true for you.','ok')});
+  discard.addEventListener('click',function(){box.innerHTML='';aiStatus('Discarded. Your original wording is untouched.','ok')});
+  row.appendChild(apply);row.appendChild(discard);div.appendChild(row);box.appendChild(div);
+  aiRefreshBtn()})
+ .catch(function(){aiBusy=false;aiStatus('Network hiccup — AI polish did not run. Try again.','err');aiFetchStatus()});
+});
+
+$('addJob').addEventListener('click',function(){$('jobs').appendChild(jobEl());render()});
+$('addEdu').addEventListener('click',function(){$('edus').appendChild(eduEl());render()});
+$('formPanel').addEventListener('input',render);
+$('dlPdf').addEventListener('click',function(){
+ var d=collect();if(exampleMode){msg('This is the example — tap Full name to start your own blank resume first.','err');return}if(!d.name.trim()){msg('Add your name first, then download.','err');$('f-name').focus();return}
+ msg('In the print window, choose “Save as PDF”.','ok');window.print()});
+$('dlTxt').addEventListener('click',function(){
+ var d=collect(),out=[];
+ out.push((d.name||'Your Name').toUpperCase());if(d.title)out.push(d.title);
+ out.push([d.loc,d.phone,d.email,d.web].filter(Boolean).join(' | '),'');
+ var qUrl=qrUrl(d);if(qUrl)out.push(qrLabel(d)+': '+qUrl,'');
+ if(d.summary.trim())out.push('SUMMARY',d.summary.trim(),'');
+ var jobs=d.jobs.filter(function(j){return j.role||j.co});
+ if(jobs.length){out.push('EXPERIENCE');jobs.forEach(function(j){
+   out.push((j.role||'')+(j.co?' — '+j.co:''));out.push([j.city,j.dates].filter(Boolean).join(' | '));
+   lines(j.bullets).forEach(function(b){out.push('- '+b)});out.push('')})}
+ var edus=d.edus.filter(function(e){return e.school||e.prog});
+ if(edus.length){out.push('EDUCATION');edus.forEach(function(e){
+   out.push((e.prog||'')+(e.school?' — '+e.school:''));out.push([e.city,e.dates].filter(Boolean).join(' | '),'')})}
+ if(d.skills.trim())out.push('SKILLS',d.skills.trim(),'');
+ if(d.extras&&d.extras.trim()){out.push('PROJECTS & CERTIFICATES');lines(d.extras).forEach(function(x){out.push('- '+x)});out.push('')}
+ if(d.langs.trim())out.push('LANGUAGES',d.langs.trim(),'');
+ var blob=new Blob([out.join('\n')],{type:'text/plain'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download=((d.name||'resume').trim().replace(/\s+/g,'-')||'resume')+'.txt';a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},2000)});
+function fillExample(){
+ fill({tpl:tpl,accent:accent,region:region,name:'Alex Example',title:'Customer Service Representative',email:'alex@example.com',phone:'+1 (506) 555-0100',loc:(region==='in'?'Ahmedabad, Gujarat':region==='eu'?'Berlin, Germany':'Moncton, New Brunswick'),web:'',qrOn:true,qrType:'linkedin',qrLink:'https://www.linkedin.com/in/alex-example-resume',qrPos:'top',
+ summary:'Friendly and reliable customer service representative, known for patience, cash handling and staying calm during busy rushes.',
+ skills:'Customer service, Cash handling, POS systems, Stocking shelves, Microsoft 365',
+ langs:'English (fluent), French (basic)',extras:'Food Handler Certificate, 2026',
+ jobs:[{role:'Cashier',co:'Corner Store',city:(region==='in'?'Ahmedabad':region==='eu'?'Berlin':'Moncton, NB'),dates:'Jun 2025 – Present',bullets:'Ran the till during busy shifts, handling cash and card payments accurately\nServed customers quickly and politely, including during rush periods\nStocked and faced shelves so products were easy to find'}],
+ edus:[{school:'Example High School',prog:'High School Diploma',city:(region==='in'?'Ahmedabad':region==='eu'?'Berlin':'Moncton, NB'),dates:'2021 – 2025'}]},{example:true});
+ msg('Example preview — tap Full name to erase it and start blank.','ok')}
+$('sample').addEventListener('click',fillExample);
+function clearExampleFromName(){
+ if(!exampleMode)return;
+ fill({tpl:tpl,accent:accent,region:region,name:'',title:'',email:'',phone:'',loc:'',web:'',qrOn:false,qrType:'linkedin',qrLink:'',qrPos:'top',summary:'',skills:'',langs:'',extras:'',jobs:[{}],edus:[{}]});
+ msg('Example erased. Start with your full name.','ok')}
+$('f-name').addEventListener('pointerdown',clearExampleFromName);
+$('f-name').addEventListener('focus',clearExampleFromName);
+$('clearAll').addEventListener('click',function(){
+ try{localStorage.removeItem('gp-resume-draft')}catch(e){}
+ fill({tpl:tpl,accent:accent,region:region,name:'',title:'',email:'',phone:'',loc:'',web:'',qrOn:false,qrType:'linkedin',qrLink:'',qrPos:'top',summary:'',skills:'',langs:'',extras:'',jobs:[{}],edus:[{}]});
+ msg('Cleared. Your draft was removed from this device.','ok')});
+function fill(d,opts){exampleMode=!!(opts&&opts.example);
+ var legacy={classic:'ca-classic',minimal:'ca-minimal',bold:'ca-bold'};
+ tpl=legacy[d.tpl]||d.tpl||'ca-classic';
+ if(!TEMPLATES.some(function(t){return t.id===tpl}))tpl='ca-classic';
+ accent=/^#[0-9a-f]{6}$/i.test(d.accent||'')?d.accent:'#6E1423';
+ region=d.region||tplDef().region;
+ if(tplDef().region!==region)region=tplDef().region;
+ buildTplGrid();buildSwatches();
+ $('f-name').value=d.name||'';$('f-title').value=d.title||'';$('f-email').value=d.email||'';
+ $('f-phone').value=d.phone||'';$('f-loc').value=d.loc||'';$('f-web').value=d.web||'';$('f-qr-on').checked=!!d.qrOn;$('f-qr-type').value=['linkedin','instagram','website'].indexOf(d.qrType)>-1?d.qrType:'linkedin';$('f-qr-link').value=d.qrLink||'';$('f-qr-pos').value=d.qrPos==='bottom'?'bottom':'top';
+ $('f-summary').value=d.summary||'';$('f-skills').value=d.skills||'';$('f-langs').value=d.langs||'';$('f-extras').value=d.extras||'';
+ $('jobs').innerHTML='';(d.jobs&&d.jobs.length?d.jobs:[{}]).forEach(function(j){$('jobs').appendChild(jobEl(j))});
+ $('edus').innerHTML='';(d.edus&&d.edus.length?d.edus:[{}]).forEach(function(e){$('edus').appendChild(eduEl(e))});
+ render()}
+var saved=null;try{saved=JSON.parse(localStorage.getItem('gp-resume-draft')||'null')}catch(e){}
+if(saved&&saved.name){fill(saved)}else{fillExample()}
+aiFetchStatus();
+if(saved&&saved.name)msg('Welcome back — your saved draft on this device was restored.','ok');
+})();
+</script>
+</body></html>

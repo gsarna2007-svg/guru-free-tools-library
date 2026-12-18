@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Percentage Calculator · example.com</title>
+<meta name="description" content="Free percentage calculator by Guru: percent of a number, what percent one number is of another, percentage change, and increase or decrease by a percent. Nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/percentage-calculator/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Percentage Calculator — Guru's free tools">
+<meta property="og:description" content="Free percentage calculator by Guru: percent of a number, what percent one number is of another, percentage change, and increase or decrease by a percent. Nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/percentage-calculator/">
+<meta property="og:image" content="https://example.com/assets/og-percentage-calculator.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Percentage Calculator on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Percentage Calculator — Guru's free tools">
+<meta name="twitter:description" content="Free percentage calculator by Guru: percent of a number, what percent one number is of another, percentage change, and increase or decrease by a percent. Nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-percentage-calculator.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}
+.result{margin-top:16px;background:var(--tint,#EFE7DD);border:1.5px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+.result .big{font-size:clamp(2rem,8vw,3.2rem);font-weight:900;color:var(--burg);line-height:1.05;overflow-wrap:anywhere}
+.result p{margin:8px 0 0;color:var(--muted);font-weight:650}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px;margin-top:14px}
+.stat{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.35rem;color:var(--burg)} .stat span{color:var(--muted);font-size:.9rem;font-weight:650}
+.course{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr) minmax(0,.9fr) auto;gap:8px;margin-bottom:10px;align-items:end}
+.course .btn{min-height:52px;padding:0 14px}
+@media(max-width:640px){.course{grid-template-columns:minmax(0,1fr) minmax(0,.6fr)}.course .gradef{grid-column:1}.course .rm{grid-column:2}}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.seg button{min-height:48px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--burg);border-color:var(--burg);color:#FFF8F3}
+.timerface{font-size:clamp(3.4rem,16vw,6rem);font-weight:900;text-align:center;color:var(--burg);line-height:1;font-variant-numeric:tabular-nums;margin:10px 0}
+.progress{height:14px;border-radius:999px;background:var(--tint,#EFE7DD);overflow:hidden;border:1.5px solid var(--line)}
+.progress i{display:block;height:100%;width:0;background:var(--burg);border-radius:999px;transition:width .3s linear}
+.passage{font-size:1.15rem;line-height:1.75;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:16px;overflow-wrap:anywhere}
+.passage .ok{color:#1E7B34}.passage .bad{color:#B3261E;background:rgba(179,38,30,.12);border-radius:3px}
+.passage .cur{border-bottom:3px solid var(--burg)}
+textarea.typebox{width:100%;min-height:110px;font-size:16px}
+@media(max-width:640px){.row .btn{flex:1 1 100%}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Percentage Calculator","url":"https://example.com/tools/percentage-calculator/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5 6 19"/><circle cx="7.5" cy="7.5" r="2.8"/><circle cx="16.5" cy="16.5" r="2.8"/></svg></span>Percentage <span class="accent">Calculator</span></h1>
+<p class="sub">Four everyday percentage questions in one place: percent of a number, one number as a percent of another, percentage change, and increase or decrease.</p>
+<div class="panel"><div class="seg" id="modes" role="group" aria-label="Percentage mode">
+<button type="button" data-mode="of" aria-pressed="true">% of a number</button>
+<button type="button" data-mode="what" aria-pressed="false">What % is it?</button>
+<button type="button" data-mode="change" aria-pressed="false">% change</button>
+<button type="button" data-mode="adj" aria-pressed="false">Increase / decrease</button></div>
+<div class="row"><div class="field"><label class="f" id="labA" for="inA">Percent (%)</label><input type="number" id="inA" step="any" inputmode="decimal" placeholder="15"></div>
+<div class="field"><label class="f" id="labB" for="inB">Of number</label><input type="number" id="inB" step="any" inputmode="decimal" placeholder="240"></div></div>
+<div class="seg" id="adjSeg" hidden><button type="button" data-adj="inc" aria-pressed="true">Increase by %</button><button type="button" data-adj="dec" aria-pressed="false">Decrease by %</button></div>
+<div class="row"><button class="btn ghost" id="exampleBtn" type="button">Try example</button><button class="btn ghost" id="swapBtn" type="button">Swap numbers</button></div>
+<div class="result" aria-live="polite"><div class="big" id="pctBig">—</div><p id="pctNote">Type two numbers to see the answer.</p></div></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything you type stays on your device and is processed only in this browser tab. It is never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More calculators &amp; student tools: <a href="/tools/gpa-calculator/">GPA Calculator</a> · <a href="/tools/age-calculator/">Age Calculator</a> · <a href="/tools/bmi-calculator/">BMI Calculator</a> · <a href="/tools/study-timer/">Study Timer</a> · <a href="/tools/typing-speed-test/">Typing Speed Test</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>(function(){'use strict';var $=function(id){return document.getElementById(id)};
+var mode='of',adj='inc';
+var LABELS={of:['Percent (%)','Of number'],what:['Number','Out of (total)'],change:['From (old value)','To (new value)'],adj:['Percent (%)','Number']};
+function fmt(n){if(!isFinite(n))return'—';var r=Math.round(n*100)/100;return r.toLocaleString('en-CA',{maximumFractionDigits:2})}
+function calc(){var a=parseFloat($('inA').value),b=parseFloat($('inB').value),big='—',note='Type two numbers to see the answer.';
+if(isFinite(a)&&isFinite(b)){
+if(mode==='of'){big=fmt(a/100*b);note=a+'% of '+fmt(b)+' = '+big+'.'}
+else if(mode==='what'){if(b!==0){big=fmt(a/b*100)+'%';note=fmt(a)+' out of '+fmt(b)+' is '+big+'.'}else note='The total cannot be zero.'}
+else if(mode==='change'){if(a!==0){var ch=(b-a)/Math.abs(a)*100;big=(ch>0?'+':'')+fmt(ch)+'%';note='From '+fmt(a)+' to '+fmt(b)+' is a '+fmt(Math.abs(ch))+'% '+(ch>=0?'increase':'decrease')+'.'}else note='The starting value cannot be zero.'}
+else{var r=adj==='inc'?b*(1+a/100):b*(1-a/100);big=fmt(r);note=fmt(b)+' '+(adj==='inc'?'increased':'decreased')+' by '+a+'% = '+big+' (difference '+fmt(Math.abs(r-b))+').'}}
+$('pctBig').textContent=big;$('pctNote').textContent=note;}
+function setMode(m){mode=m;document.querySelectorAll('#modes button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.mode===m?'true':'false')});
+$('labA').textContent=LABELS[m][0];$('labB').textContent=LABELS[m][1];$('adjSeg').hidden=m!=='adj';calc();}
+document.querySelectorAll('#modes button').forEach(function(x){x.addEventListener('click',function(){setMode(x.dataset.mode)})});
+document.querySelectorAll('#adjSeg button').forEach(function(x){x.addEventListener('click',function(){adj=x.dataset.adj;
+document.querySelectorAll('#adjSeg button').forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});calc();})});
+['inA','inB'].forEach(function(id){$(id).addEventListener('input',calc)});
+$('swapBtn').addEventListener('click',function(){var t=$('inA').value;$('inA').value=$('inB').value;$('inB').value=t;calc();});
+$('exampleBtn').addEventListener('click',function(){setMode('of');$('inA').value=15;$('inB').value=240;calc();});
+$('inA').value=15;$('inB').value=240;calc();})();</script>
+</body></html>

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QR Code Generator · example.com</title>
+<meta name="description" content="Free QR code generator by Guru: square, rounded or dots, your colours, logo in the middle, download PNG, JPEG or PDF. Runs in your browser, nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna">
+<link rel="canonical" href="https://example.com/tools/qr/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="QR Code Generator — Guru's free tools">
+<meta property="og:description" content="Make a QR code with your colours and logo. Download PNG, JPEG or PDF. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/qr/">
+<meta property="og:image" content="https://example.com/assets/og-qr.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="QR Code Generator on example.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QR Code Generator — Guru's free tools">
+<meta name="twitter:description" content="Make a QR code with your colours and logo. Download PNG, JPEG or PDF.">
+<meta name="twitter:image" content="https://example.com/assets/og-qr.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"QR Code Generator","url":"https://example.com/tools/qr/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span>
+    <span class="sp"></span>
+    <button class="pill" id="shareTool" type="button">Share</button>
+    <button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button>
+    <a class="pill" href="/tools/">All tools</a>
+  </header>
+  <p class="eyebrow">Guru's free tool library</p>
+  <h1>QR Code <span class="accent">Generator</span></h1>
+  <p class="sub">Paste a link or type any text. Pick a style and colours, add your logo in the middle if you like, then download. Your data stays on your device: it all happens in your browser, and your text and logo are never uploaded, used, shared or sold.</p>
+
+  <div class="panel">
+    <div class="grid">
+      <div>
+        <div class="field">
+          <label class="f" for="qrText">Link or text</label>
+          <textarea id="qrText" rows="3" placeholder="https://example.com" autocomplete="off" spellcheck="false">https://example.com</textarea>
+          <div class="msg" id="qrCount" aria-live="polite"></div>
+        </div>
+        <div class="field">
+          <label class="f">Style</label>
+          <div class="seg" id="qrStyle" role="group" aria-label="QR style">
+            <button type="button" data-style="square" aria-pressed="true">■ Square</button>
+            <button type="button" data-style="rounded" aria-pressed="false">▢ Rounded</button>
+            <button type="button" data-style="dots" aria-pressed="false">● Dots</button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field"><label class="f" for="qrFg">QR colour</label><input type="color" id="qrFg" value="#1a1714"></div>
+          <div class="field"><label class="f" for="qrBg">Background</label><input type="color" id="qrBg" value="#ffffff"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label class="f" for="qrSize">Download size</label>
+            <select id="qrSize"><option value="512">512 × 512 px</option><option value="1024" selected>1024 × 1024 px</option><option value="2048">2048 × 2048 px</option></select></div>
+          <div class="field"><label class="f" for="qrEc">Error correction</label>
+            <select id="qrEc"><option value="M">Medium (15%)</option><option value="Q">Quartile (25%)</option><option value="H" selected>High (30%) — best with logo</option></select></div>
+        </div>
+        <div class="field">
+          <label class="f" for="qrLogo">Centre logo <small>(optional, PNG/JPG)</small></label>
+          <div class="drop" id="logoDrop" tabindex="0" role="button" aria-label="Upload a centre logo"><b>Tap to add a logo</b><br>or drop an image here. It stays on your device and is never uploaded.</div>
+          <input type="file" id="qrLogo" accept="image/*" hidden>
+          <div class="row" id="logoRow" hidden style="margin-top:10px">
+            <button class="btn ghost" id="logoRemove" type="button">Remove logo</button>
+          </div>
+        </div>
+      </div>
+      <div class="preview">
+        <canvas id="qrCanvas" width="1024" height="1024" style="width:min(100%,420px)" role="img" aria-label="Your QR code preview"></canvas>
+        <div class="msg" id="qrMsg" aria-live="polite"></div>
+        <div class="row" style="margin-top:14px">
+          <button class="btn" id="dlPng" type="button">Download PNG</button>
+          <button class="btn ghost" id="dlJpg" type="button">JPEG</button>
+          <button class="btn ghost" id="dlPdf" type="button">PDF</button>
+        </div>
+        <p class="howto" style="text-align:left">Tip: always test-scan your QR code with your phone camera before printing, especially with a logo or light colours. High error correction keeps it scannable even with the logo covering the middle.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> your text and logo stay on your device and are processed only in this browser tab. They are never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark, no expiry — the QR code is yours forever.</span></div>
+  <p class="howto">More from the library: <a href="/tools/image-compressor/">Image Compressor</a> · <a href="/ls/">Short Link with Gurkirat</a> · <a href="/tools/">All tools</a></p>
+  <section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+  <footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script src="/tools/qrcode.js?v=20261218a"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var textEl=$('qrText'),canvas=$('qrCanvas'),msg=$('qrMsg'),countEl=$('qrCount');
+var style='square',logoImg=null,valid=false,timer=null;
+function utf8(s){return unescape(encodeURIComponent(s));}
+function lum(hex){var n=parseInt(hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;function f(c){c/=255;return c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4);}return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b);}
+function rr(ctx,x,y,w,h,r){r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function isFinder(r,c,n){return (r<7&&c<7)||(r<7&&c>=n-7)||(r>=n-7&&c<7);}
+function drawFinder(ctx,x,y,cell,fg,bg){
+  ctx.fillStyle=fg;rr(ctx,x,y,cell*7,cell*7,cell*1.6);ctx.fill();
+  ctx.fillStyle=bg;rr(ctx,x+cell,y+cell,cell*5,cell*5,cell*1.1);ctx.fill();
+  ctx.fillStyle=fg;rr(ctx,x+cell*2,y+cell*2,cell*3,cell*3,cell*0.8);ctx.fill();
+}
+function render(){
+  var text=textEl.value.trim();
+  countEl.textContent=text?text.length+' characters':'';
+  countEl.className='msg';
+  var fg=$('qrFg').value,bg=$('qrBg').value,size=parseInt($('qrSize').value,10),ec=$('qrEc').value;
+  if(!text){valid=false;msg.textContent='Type a link or some text to make your QR code.';msg.className='msg';setBtns();return;}
+  var qr;
+  try{
+    qr=new GurkiratQR.QRCode(0,GurkiratQR.QRErrorCorrectLevel[ec]);
+    qr.addData(utf8(text));qr.make();
+  }catch(e){
+    valid=false;msg.textContent='That is too long for one QR code. Shorten it — a short link from example.com/ls works great.';msg.className='msg err';setBtns();return;
+  }
+  var n=qr.getModuleCount(),quiet=4,total=n+quiet*2,cell=size/total;
+  canvas.width=size;canvas.height=size;
+  var ctx=canvas.getContext('2d');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,size,size);
+  ctx.fillStyle=fg;
+  for(var r=0;r<n;r++)for(var c=0;c<n;c++){
+    if(!qr.isDark(r,c)||isFinder(r,c,n))continue;
+    var x=(c+quiet)*cell,y=(r+quiet)*cell;
+    if(style==='dots'){ctx.beginPath();ctx.arc(x+cell/2,y+cell/2,cell*0.44,0,Math.PI*2);ctx.fill();}
+    else if(style==='rounded'){rr(ctx,x+cell*0.04,y+cell*0.04,cell*0.92,cell*0.92,cell*0.34);ctx.fill();}
+    else ctx.fillRect(x,y,cell+0.5,cell+0.5);
+  }
+  drawFinder(ctx,quiet*cell,quiet*cell,cell,fg,bg);
+  drawFinder(ctx,(quiet+n-7)*cell,quiet*cell,cell,fg,bg);
+  drawFinder(ctx,quiet*cell,(quiet+n-7)*cell,cell,fg,bg);
+  if(logoImg){
+    var box=size*0.22,pad=size*0.018,bx=(size-box)/2,by=(size-box)/2;
+    ctx.fillStyle=bg;rr(ctx,bx-pad,by-pad,box+pad*2,box+pad*2,size*0.035);ctx.fill();
+    ctx.save();rr(ctx,bx,by,box,box,size*0.028);ctx.clip();
+    var iw=logoImg.naturalWidth,ih=logoImg.naturalHeight,sc=Math.max(box/iw,box/ih),dw=iw*sc,dh=ih*sc;
+    ctx.drawImage(logoImg,(size-dw)/2,(size-dh)/2,dw,dh);
+    ctx.restore();
+  }
+  valid=true;
+  var ratio=(Math.max(lum(fg),lum(bg))+0.05)/(Math.min(lum(fg),lum(bg))+0.05);
+  if(ratio<3){msg.textContent='⚠ Low contrast between colours — some scanners may struggle. Dark QR on light background works best.';msg.className='msg err';}
+  else{msg.textContent='Ready — test-scan it, then download.';msg.className='msg ok';}
+  setBtns();
+}
+function setBtns(){['dlPng','dlJpg','dlPdf'].forEach(function(id){$(id).disabled=!valid;});}
+function queue(){clearTimeout(timer);timer=setTimeout(render,120);}
+textEl.addEventListener('input',queue);
+['qrFg','qrBg','qrSize','qrEc'].forEach(function(id){$(id).addEventListener('input',queue);$(id).addEventListener('change',queue);});
+$('qrStyle').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-style]');if(!b)return;
+  style=b.dataset.style;
+  this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+  render();
+});
+var drop=$('logoDrop'),fileEl=$('qrLogo');
+drop.addEventListener('click',function(){fileEl.click();});
+drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fileEl.click();}});
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){var f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f)loadLogo(f);});
+fileEl.addEventListener('change',function(){if(fileEl.files[0])loadLogo(fileEl.files[0]);});
+function loadLogo(f){
+  if(!/^image\//.test(f.type)){msg.textContent='That file is not an image.';msg.className='msg err';return;}
+  var url=URL.createObjectURL(f),img=new Image();
+  img.onload=function(){logoImg=img;$('logoRow').hidden=false;drop.innerHTML='<b>Logo added ✓</b><br>Tap to change it.';
+    if($('qrEc').value!=='H')$('qrEc').value='H';
+    render();};
+  img.onerror=function(){URL.revokeObjectURL(url);msg.textContent='Could not read that image.';msg.className='msg err';};
+  img.src=url;
+}
+$('logoRemove').addEventListener('click',function(){logoImg=null;fileEl.value='';$('logoRow').hidden=true;drop.innerHTML='<b>Tap to add a logo</b><br>or drop an image here. It stays on your device and is never uploaded.';render();});
+function saveBlob(blob,name){
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  msg.textContent='Downloaded '+name+' ✓';msg.className='msg ok';
+}
+$('dlPng').addEventListener('click',function(){if(valid)canvas.toBlob(function(b){saveBlob(b,'qr-code-gurkirat-pro.png');},'image/png');});
+$('dlJpg').addEventListener('click',function(){if(valid)canvas.toBlob(function(b){saveBlob(b,'qr-code-gurkirat-pro.jpg');},'image/jpeg',0.95);});
+$('dlPdf').addEventListener('click',function(){
+  if(!valid)return;
+  canvas.toBlob(function(b){
+    b.arrayBuffer().then(function(buf){
+      var jpg=new Uint8Array(buf),page=612,imgSize=468,off=(page-imgSize)/2;
+      var enc=new TextEncoder(),parts=[],offsets=[],len=0;
+      function push(x){var u=typeof x==='string'?enc.encode(x):x;parts.push(u);len+=u.length;}
+      function obj(num,body){offsets[num]=len;push(num+' 0 obj\n');push(body);push('\nendobj\n');}
+      push('%PDF-1.4\n');
+      obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+      obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+      obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+page+' '+page+'] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>');
+      offsets[4]=len;
+      push('4 0 obj\n<< /Type /XObject /Subtype /Image /Width '+canvas.width+' /Height '+canvas.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n');
+      push(jpg);push('\nendstream\nendobj\n');
+      var content='q '+imgSize+' 0 0 '+imgSize+' '+off+' '+off+' cm /Im1 Do Q';
+      obj(5,'<< /Length '+content.length+' >>\nstream\n'+content+'\nendstream');
+      var xref=len;
+      push('xref\n0 6\n0000000000 65535 f \n');
+      for(var i=1;i<=5;i++)push(String(offsets[i]).padStart(10,'0')+' 00000 n \n');
+      push('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF');
+      saveBlob(new Blob(parts,{type:'application/pdf'}),'qr-code-gurkirat-pro.pdf');
+    });
+  },'image/jpeg',0.95);
+});
+render();
+})();
+</script>
+</body>
+</html>
