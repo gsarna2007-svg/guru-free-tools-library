@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PDF to Text · example.com</title>
+<meta name="description" content="Free PDF to text extractor by Guru: pull clean, copyable text out of a PDF, page by page, then copy it or download a .txt file. Nothing uploaded, no sign-up.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/pdf-to-text/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="PDF to Text — Guru's free tools">
+<meta property="og:description" content="Free PDF to text extractor by Guru: pull clean, copyable text out of a PDF, page by page, then copy it or download a .txt file. Nothing uploaded, no sign-up.">
+<meta property="og:url" content="https://example.com/tools/pdf-to-text/">
+<meta property="og:image" content="https://example.com/assets/og-pdf-to-text.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="PDF to Text on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="PDF to Text — Guru's free tools">
+<meta name="twitter:description" content="Free PDF to text extractor by Guru: pull clean, copyable text out of a PDF, page by page, then copy it or download a .txt file. Nothing uploaded, no sign-up.">
+<meta name="twitter:image" content="https://example.com/assets/og-pdf-to-text.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PDF to Text","url":"https://example.com/tools/pdf-to-text/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+<style>
+.app-ico{display:inline-flex;width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-9px;margin-right:10px;box-shadow:0 8px 20px rgba(110,20,35,.28)}
+.app-ico svg{width:25px;height:25px}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.modes button{min-height:48px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:inherit;font:inherit;font-weight:750;cursor:pointer}
+.modes button[aria-pressed="true"]{background:#6E1423;border-color:#6E1423;color:#FFF8F3}
+.stage{position:relative;margin:14px auto;max-width:100%;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;touch-action:none;cursor:crosshair}
+.stage canvas{display:block;width:100%;height:auto}
+.stage .hint{position:absolute;left:10px;bottom:10px;background:rgba(26,23,20,.82);color:#FFF8F3;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;pointer-events:none}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;margin:14px 0}
+select{width:100%}
+.metatable{width:100%;border-collapse:collapse;margin:12px 0;font-size:.96rem}
+.metatable th,.metatable td{text-align:left;padding:9px 10px;border-bottom:1.5px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.metatable th{width:38%;color:var(--muted);font-weight:750}
+.warnbox{background:rgba(255,221,0,.18);border:1.5px solid #C9A400;border-radius:14px;padding:13px 15px;margin:12px 0;font-weight:650}
+.okbox{background:rgba(30,122,70,.12);border:1.5px solid #1E7A46;border-radius:14px;padding:13px 15px;margin:12px 0;font-weight:650}
+.filelist{display:grid;gap:10px;margin:14px 0}
+.filerow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:11px 13px}
+.filerow b{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
+.badge{display:inline-flex;padding:3px 10px;border-radius:999px;background:#6E1423;color:#FFF8F3;font-size:.8rem;font-weight:800}
+.badge.soft{background:var(--tint);color:var(--burg)}
+textarea.out{width:100%;min-height:300px;font:inherit;font-size:16px;line-height:1.55;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+@media(max-width:560px){.metatable th{width:44%}.filerow .btn{flex:1}}
+</style></head><body>
+<div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M8.5 13h7M8.5 17h5"/></svg></span>PDF to <span class="accent">Text</span></h1>
+<p class="sub">Get the words out of a PDF — clean text you can copy or save as a .txt file, with page markers if you want them. Your PDF never leaves your device.</p>
+<div class="panel">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a PDF"><b>Tap to choose a PDF</b><br>or drop it here. It stays on your device.</div>
+<input type="file" id="file" accept="application/pdf,.pdf" hidden>
+<div id="work" hidden>
+<div class="stats"><div class="stat"><small>Pages</small><strong id="stPages">—</strong></div><div class="stat"><small>Words</small><strong id="stWords">0</strong></div><div class="stat"><small>Characters</small><strong id="stChars">0</strong></div></div>
+<div class="grid2"><div class="field"><label class="f" for="pages">Pages (blank = all, e.g. 1-3, 5)</label><input type="text" id="pages" inputmode="text" placeholder="All pages"></div>
+<div class="field"><label class="f" style="display:flex;align-items:center;gap:9px;min-height:52px"><input type="checkbox" id="seps" checked style="width:24px;height:24px"> Mark each page (— Page 1 —)</label></div></div>
+<textarea class="out" id="out" readonly aria-label="Extracted text" placeholder="Your PDF text will appear here…"></textarea>
+<div class="row"><button class="btn" id="copyBtn" type="button">Copy text</button><button class="btn ghost" id="txtBtn" type="button">Download .txt</button><button class="btn ghost" id="resetBtn" type="button">Different PDF</button></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+</div></div>
+<p class="howto"><b>Good to know:</b> this reads the text layer inside the PDF, so it is fast and exact for normal documents. If your PDF is a scan or photo of paper, there is no text layer — use the <a href="/tools/ocr-pdf/">OCR PDF &amp; Image</a> tool instead. Password-protected PDFs need the <a href="/tools/remove-pdf-password/">Remove PDF Password</a> tool first.</p>
+<p class="howto">More from the library: <a href="/tools/ocr-pdf/">OCR PDF &amp; Image</a> · <a href="/tools/pdf-to-word/">PDF to Word</a> · <a href="/tools/pdf-to-excel/">PDF to Excel</a> · <a href="/tools/">All tools</a></p>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything happens only in this browser tab, on your device. Your file is never uploaded, used, shared or sold — not now, not later — and closing the tab removes it completely.</span></div>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script src="/tools/pdf-common.js?v=20261219a"></script>
+<script>
+
+(function(){'use strict';
+var $=function(id){return document.getElementById(id)};
+var drop=$('drop'),fileEl=$('file'),msg=$('msg'),pagesData=[],baseName='document';
+function say(t,c){msg.textContent=t;msg.className='msg '+(c||'');}
+drop.addEventListener('click',function(){fileEl.click();});
+drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fileEl.click();}});
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){var f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f)load(f);});
+fileEl.addEventListener('change',function(){if(fileEl.files[0])load(fileEl.files[0]);});
+async function load(f){
+ if(!GPPdf.isPdf(f)){say('That is not a PDF. Choose a .pdf file.','err');return;}
+ say('Reading your PDF on your device…','');
+ try{
+  pagesData=await GPPdf.extractText(f,function(p,total){say('Reading page '+p+' of '+total+'…','');});
+  baseName=GPPdf.baseName(f.name);
+  $('stPages').textContent=pagesData.length;
+  drop.innerHTML='<b>'+f.name.replace(/[<>&"]/g,'')+'</b><br>Tap to choose a different PDF.';
+  $('work').hidden=false;render();
+  var total=pagesData.reduce(function(a,p){return a+p.text.length;},0);
+  if(total<20)say('Almost no text found — this PDF is probably a scan or photo. Try the OCR PDF & Image tool below.','err');
+  else say('Done — '+pagesData.length+' page'+(pagesData.length===1?'':'s')+' read, entirely on your device.','ok');
+  $('work').scrollIntoView({behavior:'smooth',block:'nearest'});
+ }catch(e){say(e.message||'Could not read that PDF.','err');}
+}
+function render(){
+ if(!pagesData.length)return;
+ var chosen=pagesData;
+ var spec=$('pages').value.trim();
+ if(spec){
+   try{var idx=GPPdf.parsePageList(spec,pagesData.length);chosen=idx.map(function(i){return pagesData[i];});}
+   catch(e){say(e.message,'err');return;}
+ }
+ var text=chosen.map(function(p){
+   return ($('seps').checked?'— Page '+p.page+' —\n':'')+(p.text||'(no text on this page)');
+ }).join('\n\n');
+ $('out').value=text;
+ var words=(text.match(/\S+/g)||[]).length;
+ $('stWords').textContent=words.toLocaleString();
+ $('stChars').textContent=text.length.toLocaleString();
+}
+$('pages').addEventListener('input',render);
+$('seps').addEventListener('change',render);
+$('copyBtn').addEventListener('click',function(){
+ var t=$('out').value;if(!t)return;
+ function done(){say('Text copied ✓','ok');}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done).catch(fallback);else fallback();
+ function fallback(){$('out').select();try{document.execCommand('copy');done();}catch(e){say('Copy failed — select the text and copy it manually.','err');}}
+});
+$('txtBtn').addEventListener('click',function(){
+ if(!$('out').value)return;
+ GPPdf.downloadBlob(new Blob([$('out').value],{type:'text/plain;charset=utf-8'}),baseName+'.txt');
+ say('Downloaded '+baseName+'.txt','ok');
+});
+$('resetBtn').addEventListener('click',function(){fileEl.click();});
+})();
+
+</script>
+</body></html>

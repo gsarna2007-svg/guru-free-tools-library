@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PDF Merger · example.com</title>
+<meta name="description" content="Free PDF merger by Guru: combine PDFs into one file in your browser, in any order. Nothing uploaded, no sign-up, no watermark.">
+<meta name="author" content="Gurkiratsingh Sarna">
+<link rel="canonical" href="https://example.com/tools/pdf-merger/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="PDF Merger — Guru's free tools">
+<meta property="og:description" content="Combine PDFs into one file, in any order. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/pdf-merger/">
+<meta property="og:image" content="https://example.com/assets/og-pdf-merger.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="PDF Merger on example.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PDF Merger — Guru's free tools">
+<meta name="twitter:description" content="Combine PDFs into one file, in any order. Free, no sign-up, nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-pdf-merger.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PDF Merger","url":"https://example.com/tools/pdf-merger/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+<style>
+.app-ico{display:inline-flex;width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-9px;margin-right:10px;box-shadow:0 8px 20px rgba(110,20,35,.28)}
+.app-ico svg{width:25px;height:25px}
+.bar{height:12px;border-radius:999px;background:var(--tint);border:1.5px solid var(--line);overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6E1423,#8E1B30);border-radius:999px;transition:width .25s ease}
+.flist{list-style:none;margin:16px 0 4px;padding:0;display:grid;gap:10px}
+.flist li{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--card,#fff);min-width:0}
+.flist .fn{flex:1;min-width:0}
+.flist .fn b{display:block;overflow-wrap:anywhere}
+.flist .fn span{opacity:.75;font-size:.9em}
+.flist .ord{display:flex;gap:6px;flex:none}
+.flist .ord button{min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:inherit;font-size:17px;cursor:pointer}
+.flist .ord button:disabled{opacity:.35;cursor:default}
+@media(max-width:560px){.flist li{flex-wrap:wrap}.flist .fn{flex-basis:100%}.flist .ord{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span>
+    <span class="sp"></span>
+    <button class="pill" id="shareTool" type="button">Share</button>
+    <button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button>
+    <a class="pill" href="/tools/">All tools</a>
+  </header>
+  <p class="eyebrow">Guru's free tool library</p>
+  <h1><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/><path d="M16 3h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M12 3v13M8.5 12.5 12 16l3.5-3.5"/><path d="M7 21h10"/></svg></span>PDF <span class="accent">Merger</span></h1>
+  <p class="sub">Put several PDFs together into one tidy file — application forms, scanned pages, reports. Add them, reorder with the arrows, merge. Your data stays on your device: your PDFs are never uploaded, used, shared or sold.</p>
+  <div class="panel">
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Tap to choose PDFs">
+      <b>Tap to choose PDFs</b><br>or drop them here. Add as many as you like — they merge in the order shown. They stay on your device.
+    </div>
+    <input type="file" id="fileInput" accept="application/pdf,.pdf" multiple hidden>
+    <div id="work" hidden>
+      <ul class="flist" id="flist"></ul>
+      <div class="field" style="margin-top:16px"><label class="f" for="outNameInput">Name for the finished file</label><input id="outNameInput" type="text" value="merged" autocomplete="off"></div>
+      <div class="stats"><div class="stat"><small>PDFs</small><strong id="stFiles">—</strong></div><div class="stat"><small>Total size</small><strong id="stTotal">—</strong></div><div class="stat"><small>Merged pages</small><strong id="stPages">—</strong></div><div class="stat"><small>Merged size</small><strong id="stNew">—</strong></div></div>
+      <div class="bar" id="barWrap" hidden><i id="barFill"></i></div>
+      <div class="row">
+        <button class="btn" id="goBtn" type="button">Merge PDFs</button>
+        <button class="btn ghost" id="dlBtn" type="button" disabled>Download merged PDF</button>
+        <button class="btn ghost" id="clearBtn" type="button">Clear all</button>
+      </div>
+      <div class="msg" id="msg" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything happens only in this browser tab, on your device. Your files are never uploaded, used, shared or sold — not now, not later — and closing the tab removes them completely.</span></div>
+  <p class="howto"><b>Good to know:</b> pages keep their original size and quality — nothing is re-printed or shrunk. Password-protected PDFs cannot be opened here; remove the password first. Very large PDFs may be slow on a phone.</p>
+  <p class="howto">More from the library: <a href="/tools/document-merger/">Document Merger</a> · <a href="/tools/pdf-compressor/">PDF Compressor</a> · <a href="/tools/zip-compressor/">Elephant Zip Compressor</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+  <footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>(function(){'use strict';
+function $(id){return document.getElementById(id)}
+var items=[],nextId=1,outBlob=null,outName='',busy=false;
+function say(t,cls){var m=$('msg');m.textContent=t;m.className='msg '+(cls||'');}
+function progress(p){$('barWrap').hidden=false;$('barFill').style.width=Math.round(p*100)+'%';}
+function render(){
+  var ul=$('flist');ul.innerHTML='';
+  items.forEach(function(it,i){
+    var li=document.createElement('li');
+    var fn=document.createElement('div');fn.className='fn';
+    var b=document.createElement('b');b.textContent=(i+1)+'. '+it.file.name;
+    var s=document.createElement('span');s.textContent=GPTools.fmtBytes(it.file.size)+(it.note?' · '+it.note:'');
+    fn.appendChild(b);fn.appendChild(s);li.appendChild(fn);
+    var ord=document.createElement('div');ord.className='ord';
+    [['↑','Move up',i===0,function(){swap(i,i-1)}],['↓','Move down',i===items.length-1,function(){swap(i,i+1)}],['✕','Remove',false,function(){items.splice(i,1);changed();}]].forEach(function(cfg){
+      var btn=document.createElement('button');btn.type='button';btn.textContent=cfg[0];btn.setAttribute('aria-label',cfg[1]+' '+it.file.name);btn.disabled=cfg[2];
+      btn.addEventListener('click',cfg[3]);ord.appendChild(btn);
+    });
+    li.appendChild(ord);ul.appendChild(li);
+  });
+  $('work').hidden=items.length===0;
+  var total=items.reduce(function(a,it){return a+it.file.size},0);
+  if($('stFiles'))$('stFiles').textContent=items.length;
+  if($('stTotal'))$('stTotal').textContent=items.length?GPTools.fmtBytes(total):'—';
+}
+function swap(a,b){var t=items[a];items[a]=items[b];items[b]=t;changed();}
+function changed(){outBlob=null;$('dlBtn').disabled=true;$('barWrap').hidden=true;render();}
+function wireDrop(dropId,inputId,acceptFn){
+  var drop=$(dropId),input=$(inputId);
+  drop.addEventListener('click',function(){input.click();});
+  drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click();}});
+  ['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+  ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+  drop.addEventListener('drop',function(e){addFiles(e.dataTransfer.files,acceptFn);});
+  input.addEventListener('change',function(){addFiles(input.files,acceptFn);input.value='';});
+}
+function addFiles(list,acceptFn){
+  var added=0,rejected=[];
+  Array.prototype.forEach.call(list||[],function(f){
+    if(acceptFn&&!acceptFn(f)){rejected.push(f.name);return;}
+    items.push({id:nextId++,file:f});added++;
+  });
+  changed();
+  if(rejected.length)say('Skipped (not supported here): '+rejected.join(', '),'err');
+  else if(added)say(added+' file'+(added===1?'':'s')+' added. Reorder with ↑ ↓ if you need, then tap the button below.','');
+}
+function download(){
+  if(!outBlob)return;
+  var a=document.createElement('a');a.href=URL.createObjectURL(outBlob);a.download=outName;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  say('Downloaded '+outName+' ✓','ok');
+}
+function cleanName(v,fallback,ext){
+  v=String(v||'').trim().replace(/[\\/:*?"<>|]+/g,'-').replace(/\.[a-z0-9]+$/i,'');
+  return (v||fallback)+ext;
+}
+var libPromise=null;
+function loadPdfLib(){
+  if(window.PDFLib)return Promise.resolve();
+  if(!libPromise)libPromise=new Promise(function(res,rej){
+    var s=document.createElement('script');s.src='/tools/pdf-lib.min.js?v=20261218a';
+    s.onload=res;s.onerror=function(){libPromise=null;rej(new Error('Could not load the PDF engine. Check your connection and try again.'));};
+    document.head.appendChild(s);
+  });
+  return libPromise;
+}
+
+wireDrop('drop','fileInput',function(f){return /\.pdf$/i.test(f.name)||f.type==='application/pdf';});
+$('clearBtn').addEventListener('click',function(){items=[];changed();say('Cleared.','');});
+$('dlBtn').addEventListener('click',download);
+$('goBtn').addEventListener('click',async function(){
+  if(busy||items.length<2){if(items.length<2)say('Add at least two PDFs to merge.','err');return;}
+  busy=true;$('goBtn').disabled=true;$('dlBtn').disabled=true;progress(0.03);say('Loading the PDF engine…','');
+  try{
+    await loadPdfLib();
+    var out=await PDFLib.PDFDocument.create(),pages=0;
+    for(var i=0;i<items.length;i++){
+      var f=items[i].file;
+      say('Merging '+(i+1)+' of '+items.length+': '+f.name,'');
+      var src;
+      try{src=await PDFLib.PDFDocument.load(new Uint8Array(await f.arrayBuffer()));}
+      catch(e){
+        if(/encrypt/i.test(String(e&&e.message)))throw new Error('"'+f.name+'" is password-protected. Remove its password, then try again.');
+        throw new Error('Could not open "'+f.name+'". It may be damaged.');
+      }
+      var copied=await out.copyPages(src,src.getPageIndices());
+      copied.forEach(function(p){out.addPage(p);});
+      pages+=src.getPageCount();
+      items[i].note=src.getPageCount()+' page'+(src.getPageCount()===1?'':'s');
+      progress(0.05+0.9*(i+1)/items.length);render();
+      await new Promise(function(r){setTimeout(r,0);});
+    }
+    var bytes=await out.save({useObjectStreams:true});
+    outBlob=new Blob([bytes],{type:'application/pdf'});
+    outName=cleanName($('outNameInput').value,'merged','.pdf');
+    $('stPages').textContent=pages;$('stNew').textContent=GPTools.fmtBytes(outBlob.size);
+    progress(1);$('dlBtn').disabled=false;
+    say('Done — '+items.length+' PDFs merged into '+pages+' pages. Download it below.','ok');
+  }catch(e){say(e&&e.message?e.message:'Something went wrong merging those PDFs.','err');$('barWrap').hidden=true;}
+  busy=false;$('goBtn').disabled=false;
+});
+})();
+</script>
+</body>
+</html>

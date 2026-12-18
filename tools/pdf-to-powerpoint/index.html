@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PDF to PowerPoint · example.com</title>
+<meta name="description" content="Free PDF to PowerPoint converter by Guru: every PDF page becomes a slide in a .pptx file, made in your browser. Nothing uploaded, no sign-up.">
+<meta name="author" content="Gurkiratsingh Sarna">
+<link rel="canonical" href="https://example.com/tools/pdf-to-powerpoint/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="PDF to PowerPoint — Guru's free tools">
+<meta property="og:description" content="Every PDF page as a PowerPoint slide. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/pdf-to-powerpoint/">
+<meta property="og:image" content="https://example.com/assets/og-pdf-to-powerpoint.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="PDF to PowerPoint on example.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PDF to PowerPoint — Guru's free tools">
+<meta name="twitter:description" content="Every PDF page as a PowerPoint slide. Free, no sign-up, nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-pdf-to-powerpoint.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PDF to PowerPoint","url":"https://example.com/tools/pdf-to-powerpoint/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+<style>.app-ico{display:inline-flex;width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-9px;margin-right:10px;box-shadow:0 8px 20px rgba(110,20,35,.28)}
+.app-ico svg{width:25px;height:25px}
+.ai-badge{display:inline-flex;vertical-align:middle;margin-left:8px;padding:3px 9px;border-radius:999px;background:#FFDD00;color:#111;border:1.5px solid #111;font-size:.72rem;font-weight:900;letter-spacing:.04em;line-height:1.2;white-space:nowrap}
+.bar{height:12px;border-radius:999px;background:var(--tint);border:1.5px solid var(--line);overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6E1423,#8E1B30);border-radius:999px;transition:width .25s ease}
+.outbox{width:100%;min-height:180px;white-space:pre-wrap;overflow-wrap:anywhere}
+.diff{border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;background:var(--paper);max-height:420px;overflow:auto;line-height:1.55;font-size:.95rem}
+.diff .add{background:rgba(30,122,70,.16);border-radius:6px;padding:1px 4px}
+.diff .del{background:rgba(179,38,30,.14);border-radius:6px;padding:1px 4px;text-decoration:line-through}
+.diff p{margin:0 0 8px}
+.cropwrap{position:relative;max-width:520px;margin:0 auto}
+.cropwrap canvas{width:100%;height:auto;display:block;border-radius:14px;border:1.5px solid var(--line);background:#fff}
+.cropbox{position:absolute;border:2.5px dashed #6E1423;background:rgba(110,20,35,.08);pointer-events:none;border-radius:4px}
+.checkrow{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 14px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span>
+    <span class="sp"></span>
+    <button class="pill" id="shareTool" type="button">Share</button>
+    <button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button>
+    <a class="pill" href="/tools/">All tools</a>
+  </header>
+  <p class="eyebrow">Guru's free tool library</p>
+  <h1><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3M8 21h8M7 13l3-3 2.5 2L16 8"/></svg></span>PDF to <span class="accent">PowerPoint</span></h1>
+  <p class="sub">Turn a PDF deck or report into PowerPoint slides — one page per slide, looking exactly like the original. Your PDF stays on your device.</p>
+  <div class="panel">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Tap to choose a PDF"><b>Tap to choose a PDF</b><br>or drop it here. It stays on your device.</div>
+    <input type="file" id="dropInput" accept="application/pdf,.pdf" hidden>
+    <div id="work" hidden>
+      <div class="field" style="margin-top:16px"><label class="f" for="quality">Slide sharpness</label>
+      <select id="quality"><option value="1.6">Standard — smaller file</option><option value="2.4" selected>Sharp — for big screens</option></select></div>
+<div class="stats"><div class="stat"><small>File</small><strong id="stFile">—</strong></div><div class="stat"><small>Size</small><strong id="stSize">—</strong></div><div class="stat"><small>Slides</small><strong id="stPages">—</strong></div><div class="stat"><small>PPTX size</small><strong id="stNew">—</strong></div></div><div class="bar" id="barWrap" hidden><i id="barFill"></i></div>
+      <div class="row"><button class="btn" id="goBtn" type="button">Make PowerPoint</button><button class="btn ghost" id="dlBtn" type="button" disabled>Download .pptx</button><button class="btn ghost" id="clearBtn" type="button">Clear</button></div>
+      <div class="msg" id="msg" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything happens only in this browser tab, on your device. Your files are never uploaded, used, shared or sold — not now, not later — and closing the tab removes them completely.</span></div>
+  <p class="howto"><b>Good to know:</b> Honest note: each slide is a sharp picture of the page, so text is not editable inside PowerPoint. That keeps fonts and layout perfect. For editable words, use PDF to Word instead.</p>
+  <p class="howto">More from the library: <a href="/tools/pdf-to-image/">PDF to Image</a> · <a href="/tools/pdf-to-word/">PDF to Word</a> · <a href="/tools/html-to-pdf/">HTML to PDF</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+  <footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script src="/tools/pdf-common.js?v=20261219a"></script>
+<script>(function(){'use strict';
+function $(id){return document.getElementById(id)}
+var file=null,outBlob=null,outName='',busy=false;
+function say(t,cls){var m=$('msg');m.textContent=t;m.className='msg '+(cls||'');}
+function progress(p){$('barWrap').hidden=false;$('barFill').style.width=Math.round(p*100)+'%';}
+function setOut(blob,name){outBlob=blob;outName=name;$('dlBtn').disabled=!blob;}
+function download(){if(!outBlob)return;GPPdf.downloadBlob(outBlob,outName);say('Downloaded '+outName+' ✓','ok');}
+function busySet(b){busy=b;$('goBtn').disabled=b;}
+function fail(e){say(e&&e.message?e.message:'Something went wrong. Try again.','err');$('barWrap').hidden=true;}
+function pick(onPick){
+  GPPdf.wireDrop($('drop'),$('dropInput'),function(list){
+    var f=list&&list[0];if(!f)return;
+    if(!GPPdf.isPdf(f)){say('That is not a PDF. Choose a .pdf file.','err');return;}
+    file=f;setOut(null,'');$('work').hidden=false;
+    if($('stFile'))$('stFile').textContent=f.name;
+    if($('stSize'))$('stSize').textContent=GPTools.fmtBytes(f.size);
+    say('Ready: '+f.name,'');
+    if(onPick)onPick(f);
+  });
+  $('dlBtn').addEventListener('click',download);
+  $('clearBtn').addEventListener('click',function(){file=null;setOut(null,'');$('work').hidden=true;$('barWrap').hidden=true;say('Cleared.','');});
+}
+
+pick();
+function slideXml(i){
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+
+  '<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">'+
+  '<p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>'+
+  '<p:pic><p:nvPicPr><p:cNvPr id="2" name="Page '+(i+1)+'"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr>'+
+  '<p:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>'+
+  '<p:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="12192000" cy="6858000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>'+
+  '</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>';
+}
+var LAYOUT='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="blank"><p:cSld name="Blank"><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr></p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>';
+var MASTER='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<p:sldMaster xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr></p:spTree></p:cSld><p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/><p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst><p:txStyles><p:titleStyle/><p:bodyStyle/><p:otherStyle/></p:txStyles></p:sldMaster>';
+var THEME='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Guru"><a:themeElements><a:clrScheme name="Guru"><a:dk1><a:sysClr val="windowText" lastClr="000000"/></a:dk1><a:lt1><a:sysClr val="window" lastClr="FFFFFF"/></a:lt1><a:dk2><a:srgbClr val="1A1714"/></a:dk2><a:lt2><a:srgbClr val="FAF7F2"/></a:lt2><a:accent1><a:srgbClr val="6E1423"/></a:accent1><a:accent2><a:srgbClr val="8E1B30"/></a:accent2><a:accent3><a:srgbClr val="463F45"/></a:accent3><a:accent4><a:srgbClr val="C89B6D"/></a:accent4><a:accent5><a:srgbClr val="4A0E18"/></a:accent5><a:accent6><a:srgbClr val="D8CCC4"/></a:accent6><a:hlink><a:srgbClr val="6E1423"/></a:hlink><a:folHlink><a:srgbClr val="4A0E18"/></a:folHlink></a:clrScheme><a:fontScheme name="Guru"><a:majorFont><a:latin typeface="Calibri"/></a:majorFont><a:minorFont><a:latin typeface="Calibri"/></a:minorFont></a:fontScheme><a:fmtScheme name="Guru"><a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:fillStyleLst><a:lnStyleLst><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln></a:lnStyleLst><a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle></a:effectStyleLst><a:bgFillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>';
+function makePptx(images){
+  var enc=new TextEncoder(),files=[],n=images.length;
+  var ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/><Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/><Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/><Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>';
+  for(var i=0;i<n;i++)ct+='<Override PartName="/ppt/slides/slide'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>';
+  files.push({name:'[Content_Types].xml',data:enc.encode(ct+'</Types>')});
+  files.push({name:'_rels/.rels',data:enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/></Relationships>')});
+  var ids='',rels='<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="slideMasters/slideMaster1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="theme/theme1.xml"/>';
+  for(var j=0;j<n;j++){ids+='<p:sldId id="'+(256+j)+'" r:id="rId'+(j+3)+'"/>';rels+='<Relationship Id="rId'+(j+3)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide'+(j+1)+'.xml"/>';}
+  files.push({name:'ppt/presentation.xml',data:enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst><p:sldIdLst>'+ids+'</p:sldIdLst><p:sldSz cx="12192000" cy="6858000" type="screen16x9"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>')});
+  files.push({name:'ppt/_rels/presentation.xml.rels',data:enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+rels+'</Relationships>')});
+  files.push({name:'ppt/slideMasters/slideMaster1.xml',data:enc.encode(MASTER)});
+  files.push({name:'ppt/slideMasters/_rels/slideMaster1.xml.rels',data:enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="../theme/theme1.xml"/></Relationships>')});
+  files.push({name:'ppt/slideLayouts/slideLayout1.xml',data:enc.encode(LAYOUT)});
+  files.push({name:'ppt/slideLayouts/_rels/slideLayout1.xml.rels',data:enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="../slideMasters/slideMaster1.xml"/></Relationships>')});
+  files.push({name:'ppt/theme/theme1.xml',data:enc.encode(THEME)});
+  images.forEach(function(img,i){
+    files.push({name:'ppt/slides/slide'+(i+1)+'.xml',data:enc.encode(slideXml(i))});
+    files.push({name:'ppt/slides/_rels/slide'+(i+1)+'.xml.rels',data:enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image'+(i+1)+'.jpg"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/></Relationships>')});
+    files.push({name:'ppt/media/image'+(i+1)+'.jpg',data:img});
+  });
+  return GPPdf.zipStore(files);
+}
+$('goBtn').addEventListener('click',async function(){
+  if(busy||!file)return;busySet(true);progress(0.05);say('Reading the PDF…','');
+  try{
+    var doc=await GPPdf.openPdfJs(file),scale=parseFloat($('quality').value),images=[];
+    for(var i=1;i<=doc.numPages;i++){
+      say('Making slide '+i+' of '+doc.numPages+'…','');
+      var canvas=await GPPdf.renderPage(doc,i,scale);
+      var blob=await new Promise(function(r){canvas.toBlob(r,'image/jpeg',0.88);});
+      images.push(new Uint8Array(await blob.arrayBuffer()));
+      progress(0.05+0.9*i/doc.numPages);
+    }
+    var pptx=makePptx(images);
+    setOut(pptx,GPPdf.baseName(file.name)+'.pptx');
+    $('stPages').textContent=doc.numPages;$('stNew').textContent=GPTools.fmtBytes(pptx.size);
+    progress(1);say('Done — '+doc.numPages+' slides. Download and open in PowerPoint, Keynote or Google Slides.','ok');
+  }catch(e){fail(e);}
+  busySet(false);
+});
+
+})();
+</script>
+</body>
+</html>
