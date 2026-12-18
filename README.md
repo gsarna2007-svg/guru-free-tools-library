@@ -1,4 +1,4 @@
-# Guru's Free Tools Library
+# Guru's 118 Free Tools Library
 
 **118 free tools that run in your browser — no sign-up, no uploads, no tracking of your files.**
 
