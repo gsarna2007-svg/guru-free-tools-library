@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Email Signature Generator · example.com</title>
+<meta name="description" content="Free email signature generator by Guru: three styles, your colour, phone, website and social links. Copy and paste into Gmail, Outlook or Apple Mail. Nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/email-signature-generator/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Email Signature Generator — Guru's free tools">
+<meta property="og:description" content="Three styles, your colour — copy into Gmail or Outlook.">
+<meta property="og:url" content="https://example.com/tools/email-signature-generator/">
+<meta property="og:image" content="https://example.com/assets/og-email-signature-generator.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Email Signature Generator on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Email Signature Generator — Guru's free tools">
+<meta name="twitter:description" content="Three styles, your colour — copy into Gmail or Outlook.">
+<meta name="twitter:image" content="https://example.com/assets/og-email-signature-generator.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}
+.entry{border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;background:var(--paper)}
+.entry .row>*{flex:1 1 120px}.entry label.f{font-size:.85rem;margin-bottom:5px}.entry .field{margin-bottom:10px}
+.del{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}
+.paper{background:#fff;color:#1A1714;border-radius:16px;border:1.5px solid #E3DAD0;padding:26px 24px;text-align:left;box-shadow:0 14px 34px rgba(26,23,20,.10);overflow-wrap:anywhere;line-height:1.65;font-size:.98rem;white-space:pre-wrap}
+.paper h2{margin:0 0 6px;font-size:1.3rem;color:#6E1423;white-space:normal}.paper h3{margin:18px 0 6px;color:#6E1423;white-space:normal}
+.bar-row{display:grid;grid-template-columns:minmax(90px,1fr) 2fr auto;gap:10px;align-items:center;margin:8px 0;text-align:left;font-size:.92rem}
+.bar{height:14px;background:var(--tint);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#6E1423,#8E1B30);border-radius:999px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--surface);box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0}.sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--burg)}
+.sig-prev{background:#fff;color:#1A1714;border:1.5px solid #E3DAD0;border-radius:16px;padding:22px;text-align:left;overflow-wrap:anywhere}
+canvas.cardcv{width:100%;height:auto;border-radius:14px;box-shadow:0 14px 34px rgba(26,23,20,.16)}
+@media(max-width:560px){.paper,.sig-prev{padding:20px 16px}.bar-row{grid-template-columns:1fr auto}.bar-row .bar{grid-column:1/-1;order:3}}
+@media print{body>*{display:none!important}.paper{position:absolute;inset:0;border:none;box-shadow:none;border-radius:0}@page{size:letter;margin:16mm}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Email Signature Generator","url":"https://example.com/tools/email-signature-generator/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>Email Signature <span class="accent">Generator</span></h1>
+<p class="sub">A tidy signature for Gmail, Outlook or Apple Mail — <b>copy, paste, done</b>. It opens with a made-up example.</p>
+<div class="panel"><div class="grid">
+<div>
+<div class="field"><label class="f" for="name">Your name</label><input id="name" type="text" placeholder="e.g. Alex Example"></div>
+<div class="row"><div class="field"><label class="f" for="role">Job title</label><input id="role" type="text" placeholder="e.g. Marketing Assistant"></div>
+<div class="field"><label class="f" for="company">Company</label><input id="company" type="text" placeholder="e.g. Example Studio"></div></div>
+<div class="row"><div class="field"><label class="f" for="phone">Phone</label><input id="phone" type="tel" placeholder="+1 506 555 0123"></div>
+<div class="field"><label class="f" for="email">Email</label><input id="email" type="email" placeholder="you@example.com"></div></div>
+<div class="field"><label class="f" for="website">Website</label><input id="website" type="text" placeholder="example.com"></div>
+<div class="row"><div class="field"><label class="f" for="linkedin">LinkedIn (optional)</label><input id="linkedin" type="text" placeholder="linkedin.com/in/you"></div>
+<div class="field"><label class="f" for="instagram">Instagram (optional)</label><input id="instagram" type="text" placeholder="@you"></div></div>
+<div class="row"><div class="field"><label class="f" for="template">Style</label><select id="template"><option value="classic">Classic — accent bar</option><option value="minimal">Minimal — plain text look</option><option value="bold">Bold — colour name block</option></select></div>
+<div class="field"><label class="f" for="signoff">Sign-off (optional)</label><input id="signoff" type="text" placeholder="e.g. Best regards,"></div></div>
+<div class="field"><label class="f">Accent colour</label><div class="swatches" id="swatches"></div></div>
+<div class="field"><label class="f" for="customColor">Or pick any colour</label><input id="customColor" type="color" value="#6E1423"></div>
+<div class="row"><button class="btn ghost" id="exampleBtn" type="button">Load example</button><button class="btn ghost" id="blankBtn" type="button">Start blank</button></div>
+</div>
+<div class="preview">
+<div class="sig-prev" id="prev" aria-label="Email signature preview"></div>
+<div class="row" style="margin-top:14px"><button class="btn" id="copyRichBtn" type="button">Copy signature</button><button class="btn ghost" id="copyHtmlBtn" type="button">Copy HTML code</button><button class="btn ghost" id="dlBtn" type="button">Download .html</button></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+<p class="howto" style="text-align:left"><b>Gmail:</b> Settings → See all settings → General → Signature → Create new → paste. <b>Outlook:</b> Settings → Mail → Compose and reply → paste. <b>Apple Mail:</b> Settings → Signatures → paste, and untick “Always match my default message font”.</p>
+</div></div></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything you type stays on your device and is processed only in this browser tab. It is never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More office tools: <a href="/tools/timesheet-calculator/">Timesheet Calculator</a> · <a href="/tools/expense-tracker/">Expense Tracker</a> · <a href="/tools/meeting-notes-generator/">Meeting Notes</a> · <a href="/tools/business-card-maker/">Business Card Maker</a> · <a href="/tools/email-signature-generator/">Email Signature</a> · <a href="/tools/invoice-generator/">Invoice Generator</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>(function(){'use strict';
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function v(id){var e=$(id);return e?(e.value||'').trim():'';}
+function dl(name,blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},3000);}
+function dlText(name,text,type){dl(name,new Blob([text],{type:type||'text/plain;charset=utf-8'}));}
+function copyTxt(t){var m=$('msg');function done(){if(m){m.textContent='Copied ✓';m.className='msg ok';}}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback();});}else fallback();
+ function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){if(m){m.textContent='Copy did not work — select the text and copy it manually.';m.className='msg err';}}ta.remove();}}
+function money(n,cur){try{return new Intl.NumberFormat(undefined,{style:'currency',currency:cur||'CAD'}).format(n);}catch(e){return (cur||'')+' '+n.toFixed(2);}}
+function csvCell(s){s=String(s==null?'':s);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+
+var accent='#6E1423',SW=['#6E1423','#1A1714','#14532D','#1E3A5F','#7C4A12','#5B21B6','#0F766E','#B3261E'];
+var swEl=$('swatches');
+SW.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='sw';b.style.background=c;
+ b.setAttribute('aria-label','Accent colour '+c);b.setAttribute('aria-pressed',c===accent?'true':'false');
+ b.addEventListener('click',function(){accent=c;$('customColor').value=c;syncSw();render();});swEl.appendChild(b);});
+function syncSw(){swEl.querySelectorAll('.sw').forEach(function(b,i){b.setAttribute('aria-pressed',SW[i]===accent?'true':'false');});}
+$('customColor').addEventListener('input',function(){accent=$('customColor').value;syncSw();render();});
+function url(u){u=(u||'').trim();if(!u)return '';if(u[0]==='@')return 'https://instagram.com/'+u.slice(1);
+ return /^https?:\/\//i.test(u)?u:'https://'+u;}
+function sigHTML(){var name=v('name')||'Your Name',role=v('role'),company=v('company'),tpl=v('template');
+ var sub=[role,company].filter(Boolean).join(' · ');
+ var lines=[];
+ if(v('phone'))lines.push('<a href="tel:'+esc(v('phone').replace(/[^+\d]/g,''))+'" style="color:#463F45;text-decoration:none">'+esc(v('phone'))+'</a>');
+ if(v('email'))lines.push('<a href="mailto:'+esc(v('email'))+'" style="color:#463F45;text-decoration:none">'+esc(v('email'))+'</a>');
+ if(v('website'))lines.push('<a href="'+esc(url(v('website')))+'" style="color:'+accent+';text-decoration:none;font-weight:bold">'+esc(v('website').replace(/^https?:\/\//,''))+'</a>');
+ var social=[];
+ if(v('linkedin'))social.push('<a href="'+esc(url(v('linkedin')))+'" style="color:'+accent+';text-decoration:none">LinkedIn</a>');
+ if(v('instagram'))social.push('<a href="'+esc(url(v('instagram')))+'" style="color:'+accent+';text-decoration:none">Instagram</a>');
+ var signoff=v('signoff')?'<div style="font-family:Arial,sans-serif;font-size:14px;color:#1A1714;margin-bottom:10px">'+esc(v('signoff'))+'</div>':'';
+ var nameBlock='<div style="font-family:Arial,sans-serif;font-size:17px;font-weight:bold;color:'+(tpl==='bold'?'#FFFFFF':accent)+'">'+esc(name)+'</div>'
+  +(sub?'<div style="font-family:Arial,sans-serif;font-size:13px;color:'+(tpl==='bold'?'rgba(255,255,255,.9)':'#463F45')+'">'+esc(sub)+'</div>':'');
+ var contact='<div style="font-family:Arial,sans-serif;font-size:13px;line-height:1.6;color:#463F45">'
+  +lines.join(' &nbsp;·&nbsp; ')+(social.length?(lines.length?'<br>':'')+social.join(' &nbsp;·&nbsp; '):'')+'</div>';
+ if(tpl==='minimal')return signoff+nameBlock.replace(accent,'#1A1714')+contact;
+ if(tpl==='bold')return signoff+'<table cellpadding="0" cellspacing="0" border="0"><tr><td style="background:'+accent+';border-radius:10px;padding:12px 16px">'+nameBlock+'</td></tr>'
+  +'<tr><td style="padding-top:10px">'+contact+'</td></tr></table>';
+ return signoff+'<table cellpadding="0" cellspacing="0" border="0"><tr>'
+  +'<td style="border-left:4px solid '+accent+';padding-left:14px">'+nameBlock
+  +'<div style="padding-top:6px">'+contact+'</div></td></tr></table>';}
+function render(){$('prev').innerHTML=sigHTML();}
+function example(){$('name').value='Alex Example';$('role').value='Marketing Assistant';$('company').value='Example Studio';
+ $('phone').value='+1 506 555 0123';$('email').value='alex@example.com';$('website').value='example.com';
+ $('linkedin').value='linkedin.com/in/alexexample';$('instagram').value='@alexexample';
+ $('template').value='classic';$('signoff').value='Best regards,';
+ accent='#6E1423';$('customColor').value=accent;syncSw();render();}
+function blank(){['name','role','company','phone','email','website','linkedin','instagram','signoff'].forEach(function(id){$(id).value='';});
+ render();$('name').focus();}
+['name','role','company','phone','email','website','linkedin','instagram','template','signoff'].forEach(function(id){
+ $(id).addEventListener('input',render);$(id).addEventListener('change',render);});
+$('exampleBtn').addEventListener('click',example);$('blankBtn').addEventListener('click',blank);
+$('copyRichBtn').addEventListener('click',function(){var html=sigHTML();
+ var plain=$('prev').innerText;
+ if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){
+  navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),
+   'text/plain':new Blob([plain],{type:'text/plain'})})]).then(function(){
+   $('msg').textContent='Signature copied ✓ Paste it into your email settings.';$('msg').className='msg ok';})
+  .catch(function(){copyTxt(plain);});
+ }else copyTxt(plain);});
+$('copyHtmlBtn').addEventListener('click',function(){copyTxt(sigHTML());});
+$('dlBtn').addEventListener('click',function(){
+ dlText('email-signature.html','<!doctype html><html><body>'+sigHTML()+'</body></html>','text/html;charset=utf-8');
+ $('msg').textContent='HTML file downloaded ✓';$('msg').className='msg ok';});
+example();
+})();</script></body></html>

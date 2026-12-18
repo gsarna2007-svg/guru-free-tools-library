@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Custom Font Generator · example.com</title>
+<meta name="description" content="Turn plain text into fancy copy-and-paste fonts for Instagram, WhatsApp and bios, or design it with real fonts and download it as an image. Free, nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna">
+<link rel="canonical" href="https://example.com/tools/custom-font-generator/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Custom Font Generator — Guru's free tools">
+<meta property="og:description" content="Fancy copy-and-paste text styles, plus a font designer you can download as an image. Free, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/custom-font-generator/">
+<meta property="og:image" content="https://example.com/assets/og-custom-font-generator.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Custom Font Generator on example.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Custom Font Generator — Guru's free tools">
+<meta name="twitter:description" content="Fancy copy-and-paste text styles, plus a font designer you can download as an image. Free, nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-custom-font-generator.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>
+.app-ico{display:inline-flex;width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-9px;margin-right:10px;box-shadow:0 8px 20px rgba(110,20,35,.25)}.app-ico svg{width:25px;height:25px}
+.style-list{display:grid;gap:10px;margin-top:16px}
+.style-row{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;background:var(--paper);min-width:0}
+.style-row .meta{flex:0 0 118px;min-width:0}
+.style-row .meta b{display:block;font-size:.86rem;color:var(--burg)}
+:root[data-theme="dark"] .style-row .meta b{color:#F0C9CE}
+.style-row .out{flex:1 1 auto;min-width:0;font-size:1.18rem;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap}
+.style-row .copy{flex:0 0 auto;min-height:44px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer;font-family:inherit}
+.style-row .copy:hover{border-color:var(--burg);color:var(--burg)}
+.style-row .copy.done{background:var(--burg);color:var(--cream);border-color:var(--burg)}
+#fontCanvas{max-width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:repeating-conic-gradient(#efe9e2 0% 25%,#fff 0% 50%) 0 0/22px 22px}
+.checkrow{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600}
+.checkrow input{width:24px;height:24px;flex:0 0 auto}
+h2.sec{margin:30px 0 4px;font-size:1.35rem;letter-spacing:-.01em}
+@media(max-width:560px){.style-row{flex-wrap:wrap}.style-row .meta{flex:1 1 100%}.style-row .out{flex:1 1 100%;order:2}.style-row .copy{order:3;width:100%}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Custom Font Generator","url":"https://example.com/tools/custom-font-generator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span>
+    <span class="sp"></span>
+    <button class="pill" id="shareTool" type="button">Share</button>
+    <button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button>
+    <a class="pill" href="/tools/">All tools</a>
+  </header>
+  <p class="eyebrow">Guru's free tool library</p>
+  <h1><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20 12 4l7 16"/><path d="M8.2 14h7.6"/></svg></span>Custom Font <span class="accent">Generator</span></h1>
+  <p class="sub">Type something and get it back in fancy styles you can copy and paste into Instagram, WhatsApp, bios and usernames. Or design it properly below with real fonts, colours and spacing, then download it as an image. Your text stays on your device — never uploaded, used, shared or sold.</p>
+  <div class="panel" id="work">
+    <div class="field"><label class="f" for="fontText">Your text</label>
+    <textarea id="fontText" maxlength="280" placeholder="Type your name, a quote, anything…">Gurkirat</textarea></div>
+    <div class="row">
+      <button class="btn ghost" id="clearBtn" type="button">Clear</button>
+      <button class="btn ghost" id="sampleBtn" type="button">Try a sample</button>
+    </div>
+    <div class="msg" id="fontMsg" aria-live="polite"></div>
+    <h2 class="sec">Copy-and-paste styles</h2>
+    <p class="howto">These are special Unicode letters, so they paste anywhere text goes — no font file needed. Tap Copy on the one you like. Some very old apps may show a box for a few styles; the bold, italic and sans ones work almost everywhere.</p>
+    <div class="style-list" id="styleList"></div>
+
+    <h2 class="sec">Design it as an image</h2>
+    <p class="howto">Pick a real font, colour and background, then download a crisp PNG for posts, stickers, thumbnails and profile pictures.</p>
+    <div class="grid" style="margin-top:16px">
+      <div>
+        <div class="field"><label class="f" for="family">Font</label><select id="family">
+          <option value="Georgia,'Times New Roman',serif">Elegant Serif — Georgia</option>
+          <option value="'Palatino Linotype',Palatino,Georgia,serif">Book Serif — Palatino</option>
+          <option value="Didot,'Bodoni MT','Playfair Display',Georgia,serif">Fashion Serif — Didot</option>
+          <option value="'Times New Roman',Times,serif">Classic — Times</option>
+          <option value="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" selected>Clean Sans — System</option>
+          <option value="Verdana,Geneva,sans-serif">Wide Sans — Verdana</option>
+          <option value="'Trebuchet MS','Segoe UI',sans-serif">Friendly Sans — Trebuchet</option>
+          <option value="Futura,'Avenir Next','Century Gothic',sans-serif">Geometric — Futura</option>
+          <option value="Impact,'Arial Black',sans-serif">Bold Poster — Impact</option>
+          <option value="'Brush Script MT','Segoe Script',cursive">Handwriting — Brush Script</option>
+          <option value="'Comic Sans MS','Comic Neue',cursive">Playful — Comic Sans</option>
+          <option value="Copperplate,'Copperplate Gothic Light',serif">Engraved — Copperplate</option>
+          <option value="Rockwell,'Courier Bold',Georgia,serif">Slab — Rockwell</option>
+          <option value="'Courier New',Courier,monospace">Typewriter — Courier</option>
+          <option value="Papyrus,fantasy">Rustic — Papyrus</option>
+        </select></div>
+        <div class="field"><label class="f" for="weight">Weight</label><select id="weight">
+          <option value="300">Light</option><option value="400">Regular</option>
+          <option value="600">Semi-bold</option><option value="700" selected>Bold</option>
+          <option value="900">Extra bold</option>
+        </select></div>
+        <div class="field"><label class="f" for="size">Text size <small id="sizeVal"></small></label>
+        <input type="range" id="size" min="28" max="220" step="2" value="96"></div>
+        <div class="field"><label class="f" for="spacing">Letter spacing <small id="spacingVal"></small></label>
+        <input type="range" id="spacing" min="-2" max="30" step="1" value="0"></div>
+        <div class="field"><label class="f" for="textColor">Text colour</label>
+        <input type="color" id="textColor" value="#6E1423"></div>
+        <div class="field"><label class="f" for="bgColor">Background colour</label>
+        <input type="color" id="bgColor" value="#FAF7F2"></div>
+        <label class="checkrow"><input type="checkbox" id="transparent"> Transparent background (PNG/WebP)</label>
+        <label class="checkrow"><input type="checkbox" id="italic"> Italic</label>
+        <label class="checkrow"><input type="checkbox" id="shadow"> Soft shadow</label>
+        <label class="checkrow"><input type="checkbox" id="outline"> Outline</label>
+        <div class="field"><label class="f" for="align">Alignment</label><select id="align">
+          <option value="center" selected>Centre</option><option value="left">Left</option><option value="right">Right</option>
+        </select></div>
+        <div class="field"><label class="f" for="format">Download format</label><select id="format">
+          <option value="image/png" selected>PNG — sharp, transparency</option>
+          <option value="image/jpeg">JPEG — smallest</option>
+          <option value="image/webp">WebP — small, modern</option>
+        </select></div>
+        <div class="row">
+          <button class="btn" id="dlBtn" type="button">Download image</button>
+          <button class="btn ghost" id="copyImgBtn" type="button">Copy image</button>
+        </div>
+      </div>
+      <div class="preview">
+        <canvas id="fontCanvas" width="1000" height="420" aria-label="Designed text preview"></canvas>
+        <p class="howto">Live preview. The download is rendered at double size, so it stays sharp.</p>
+        <div class="stats">
+          <div class="stat"><small>Styles</small><strong id="stStyles">—</strong></div>
+          <div class="stat"><small>Image</small><strong id="stDims">—</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything happens only in this browser tab, on your device. Your text is never uploaded, used, shared or sold — not now, not later — and closing the tab removes it completely.</span></div>
+  <p class="howto">More create tools: <a href="/tools/qr/">QR Code Generator</a> · <a href="/tools/barcode-generator/">Barcode Generator</a> · <a href="/tools/resume-builder/">Resume Builder</a> · <a href="/tools/meme-generator/">Meme Generator</a> · <a href="/tools/watermark-image/">Watermark Image</a> · <a href="/tools/">All tools</a></p>
+  <section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+  <footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var input=$('fontText'),list=$('styleList'),msg=$('fontMsg');
+function rangeMap(upper,lower,digit,exceptions){
+  return function(text){
+    var out='';
+    for(var ch of text){
+      if(exceptions&&exceptions[ch])out+=exceptions[ch];
+      else if(ch>='A'&&ch<='Z')out+=String.fromCodePoint(upper+ch.charCodeAt(0)-65);
+      else if(ch>='a'&&ch<='z')out+=String.fromCodePoint(lower+ch.charCodeAt(0)-97);
+      else if(digit&&ch>='0'&&ch<='9')out+=String.fromCodePoint(digit+ch.charCodeAt(0)-48);
+      else out+=ch;
+    }
+    return out;
+  };
+}
+function circled(text){
+  var out='';
+  for(var ch of text){
+    if(ch>='A'&&ch<='Z')out+=String.fromCodePoint(0x24B6+ch.charCodeAt(0)-65);
+    else if(ch>='a'&&ch<='z')out+=String.fromCodePoint(0x24D0+ch.charCodeAt(0)-97);
+    else if(ch==='0')out+='\u24EA';
+    else if(ch>='1'&&ch<='9')out+=String.fromCodePoint(0x2460+ch.charCodeAt(0)-49);
+    else out+=ch;
+  }
+  return out;
+}
+function parenthesized(text){
+  var out='';
+  for(var ch of text){
+    var l=ch.toLowerCase();
+    if(l>='a'&&l<='z')out+=String.fromCodePoint(0x249C+l.charCodeAt(0)-97);
+    else if(ch>='1'&&ch<='9')out+=String.fromCodePoint(0x2474+ch.charCodeAt(0)-49);
+    else out+=ch;
+  }
+  return out;
+}
+var SMALLCAPS={a:'ᴀ',b:'ʙ',c:'ᴄ',d:'ᴅ',e:'ᴇ',f:'ꜰ',g:'ɢ',h:'ʜ',i:'ɪ',j:'ᴊ',k:'ᴋ',l:'ʟ',m:'ᴍ',n:'ɴ',o:'ᴏ',p:'ᴘ',q:'ǫ',r:'ʀ',s:'ꜱ',t:'ᴛ',u:'ᴜ',v:'ᴠ',w:'ᴡ',x:'x',y:'ʏ',z:'ᴢ'};
+var UPSIDE={a:'ɐ',b:'q',c:'ɔ',d:'p',e:'ǝ',f:'ɟ',g:'ƃ',h:'ɥ',i:'ᴉ',j:'ɾ',k:'ʞ',l:'l',m:'ɯ',n:'u',o:'o',p:'d',q:'b',r:'ɹ',s:'s',t:'ʇ',u:'n',v:'ʌ',w:'ʍ',x:'x',y:'ʎ',z:'z',A:'∀',C:'Ɔ',D:'ᗡ',E:'Ǝ',F:'Ⅎ',G:'⅁',H:'H',I:'I',J:'ſ',K:'ʞ',L:'˥',M:'W',N:'N',O:'O',P:'Ԁ',R:'ᴚ',S:'S',T:'⊥',U:'∩',V:'Λ',W:'M',X:'X',Y:'⅄',Z:'Z','1':'Ɩ','2':'ᄅ','3':'Ɛ','4':'ㄣ','5':'Ƽ','6':'9','7':'ㄥ','8':'8','9':'6','0':'0','?':'¿','!':'¡','.':'˙',',':"'","'":',','(' :')',')':'(','[':']',']':'[','{':'}','}':'{','<':'>','>':'<','&':'⅋','_':'‾'};
+function combining(mark){
+  return function(text){
+    var out='';
+    for(var ch of text)out+=ch==='\n'?ch:ch+mark;
+    return out;
+  };
+}
+var ZALGO=['\u030d','\u030e','\u0304','\u0305','\u033f','\u0311','\u0306','\u0310','\u0352','\u0357','\u0351','\u0307','\u0308','\u030a','\u0342','\u0343','\u0344','\u034a','\u034b','\u034c','\u0303','\u0302','\u030c','\u0350','\u0300','\u0301','\u030b','\u030f','\u0312','\u0313','\u0314','\u033d','\u0309','\u0363','\u0364','\u0365','\u0366','\u0367','\u0368','\u0369','\u036a','\u036b','\u036c','\u036d','\u036e','\u036f','\u033e','\u035b','\u0346','\u031a'];
+function zalgo(text){
+  var out='',i=0;
+  for(var ch of text){
+    out+=ch;
+    if(/[A-Za-z0-9]/.test(ch)){out+=ZALGO[i%ZALGO.length]+ZALGO[(i*7+3)%ZALGO.length];i++;}
+  }
+  return out;
+}
+var STYLES=[
+ ['Bold',rangeMap(0x1D400,0x1D41A,0x1D7CE)],
+ ['Italic',rangeMap(0x1D434,0x1D44E,null,{h:'\u210E'})],
+ ['Bold Italic',rangeMap(0x1D468,0x1D482,null)],
+ ['Script',rangeMap(0x1D49C,0x1D4B6,null,{B:'\u212C',E:'\u2130',F:'\u2131',H:'\u210B',I:'\u2110',L:'\u2112',M:'\u2133',R:'\u211B',e:'\u212F',g:'\u210A',o:'\u2134'})],
+ ['Bold Script',rangeMap(0x1D4D0,0x1D4EA,null)],
+ ['Fraktur',rangeMap(0x1D504,0x1D51E,null,{C:'\u212D',H:'\u210C',I:'\u2111',R:'\u211C',Z:'\u2128'})],
+ ['Bold Fraktur',rangeMap(0x1D56C,0x1D586,null)],
+ ['Double-Struck',rangeMap(0x1D538,0x1D552,0x1D7D8,{C:'\u2102',H:'\u210D',N:'\u2115',P:'\u2119',Q:'\u211A',R:'\u211D',Z:'\u2124'})],
+ ['Sans',rangeMap(0x1D5A0,0x1D5BA,0x1D7E2)],
+ ['Sans Bold',rangeMap(0x1D5D4,0x1D5EE,0x1D7EC)],
+ ['Sans Italic',rangeMap(0x1D608,0x1D622,null)],
+ ['Sans Bold Italic',rangeMap(0x1D63C,0x1D656,null)],
+ ['Monospace',rangeMap(0x1D670,0x1D68A,0x1D7F6)],
+ ['Bubble',circled],
+ ['Dark Bubble',function(t){return rangeMap(0x1F150,0x1F150,null)(t.toUpperCase());}],
+ ['Squared',function(t){return rangeMap(0x1F130,0x1F130,null)(t.toUpperCase());}],
+ ['Dark Squared',function(t){return rangeMap(0x1F170,0x1F170,null)(t.toUpperCase());}],
+ ['Parenthesized',parenthesized],
+ ['Full Width',function(t){return rangeMap(0xFF21,0xFF41,0xFF10,{' ':'\u3000'})(t);}],
+ ['Small Caps',function(t){var o='';for(var ch of t)o+=SMALLCAPS[ch.toLowerCase()]||ch;return o;}],
+ ['Upside Down',function(t){return Array.from(t).reverse().map(function(ch){return UPSIDE[ch]||ch;}).join('');}],
+ ['Strikethrough',combining('\u0336')],
+ ['Underline',combining('\u0332')],
+ ['Double Underline',combining('\u0333')],
+ ['Aesthetic',function(t){return Array.from(t.replace(/ /g,'  ')).join('\u2009');}],
+ ['Sparkle',function(t){return '★彡 '+t+' 彡★';}],
+ ['Royal',function(t){return '꧁༺ '+t+' ༻꧂';}],
+ ['Hearts',function(t){return '♡ '+t+' ♡';}],
+ ['Boxed',function(t){return '【 '+t+' 】';}],
+ ['Glitch',zalgo]
+];
+$('stStyles').textContent=STYLES.length+' copy styles';
+function currentText(){var t=input.value;return t.trim()?t:'Your text';}
+function renderStyles(){
+  var text=currentText();
+  list.innerHTML='';
+  STYLES.forEach(function(pair){
+    var styled=pair[1](text);
+    var row=document.createElement('div');row.className='style-row';
+    var meta=document.createElement('div');meta.className='meta';
+    var b=document.createElement('b');b.textContent=pair[0];meta.appendChild(b);
+    var out=document.createElement('div');out.className='out';out.textContent=styled;
+    var btn=document.createElement('button');btn.type='button';btn.className='copy';btn.textContent='Copy';
+    btn.setAttribute('aria-label','Copy '+pair[0]+' style');
+    btn.addEventListener('click',function(){copyText(styled,btn,pair[0]);});
+    row.appendChild(meta);row.appendChild(out);row.appendChild(btn);
+    list.appendChild(row);
+  });
+}
+function copyText(text,btn,name){
+  function done(){
+    btn.textContent='Copied ✓';btn.classList.add('done');
+    msg.textContent=name+' style copied — paste it anywhere.';msg.className='msg ok';
+    setTimeout(function(){btn.textContent='Copy';btn.classList.remove('done');},2000);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){fallback();});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}
+    catch(e){msg.textContent='Copy did not work here — long-press the styled text to copy it manually.';msg.className='msg err';}
+    ta.remove();
+  }
+}
+var canvas=$('fontCanvas'),ctx=canvas.getContext('2d');
+function fontString(scale){
+  return ($('italic').checked?'italic ':'')+$('weight').value+' '+(parseFloat($('size').value)*scale)+'px '+$('family').value;
+}
+function wrapLines(c,text,maxW,spacing){
+  var lines=[];
+  text.split('\n').forEach(function(para){
+    var words=para.split(/\s+/).filter(Boolean);
+    if(!words.length){lines.push('');return;}
+    var line='';
+    words.forEach(function(w){
+      var trial=line?line+' '+w:w;
+      var width=c.measureText(trial).width+spacing*Math.max(0,trial.length-1);
+      if(width>maxW&&line){lines.push(line);line=w;}else line=trial;
+    });
+    if(line)lines.push(line);
+  });
+  return lines;
+}
+function draw(scale){
+  var text=currentText();
+  var size=parseFloat($('size').value)*scale;
+  var spacing=parseFloat($('spacing').value)*scale;
+  var pad=Math.max(36*scale,size*0.55);
+  var maxTextW=1100*scale;
+  var meas=document.createElement('canvas').getContext('2d');
+  meas.font=fontString(scale);
+  try{meas.letterSpacing=spacing+'px';}catch(e){}
+  var lines=wrapLines(meas,text,maxTextW,spacing);
+  var textW=0;
+  lines.forEach(function(l){textW=Math.max(textW,meas.measureText(l).width+spacing*Math.max(0,l.length-1));});
+  var lineH=size*1.28;
+  var W=Math.ceil(Math.min(1400*scale,Math.max(520*scale,textW+pad*2)));
+  var H=Math.ceil(lines.length*lineH+pad*2);
+  canvas.width=W;canvas.height=H;
+  if(!$('transparent').checked){ctx.fillStyle=$('bgColor').value;ctx.fillRect(0,0,W,H);}
+  else ctx.clearRect(0,0,W,H);
+  ctx.font=fontString(scale);
+  try{ctx.letterSpacing=spacing+'px';}catch(e){}
+  ctx.fillStyle=$('textColor').value;
+  ctx.textBaseline='middle';
+  var align=$('align').value;
+  ctx.textAlign=align;
+  var x=align==='left'?pad:(align==='right'?W-pad:W/2);
+  if($('shadow').checked){ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=14*scale;ctx.shadowOffsetY=6*scale;}
+  else{ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;}
+  lines.forEach(function(l,i){
+    var y=pad+lineH*(i+0.5);
+    if($('outline').checked){
+      ctx.lineWidth=Math.max(2,size/16);ctx.strokeStyle=$('bgColor').value;ctx.lineJoin='round';
+      ctx.strokeText(l,x,y);
+    }
+    ctx.fillText(l,x,y);
+  });
+  $('stDims').textContent=Math.round(W)+' × '+Math.round(H)+' px';
+  $('sizeVal').textContent='— '+$('size').value+' px';
+  $('spacingVal').textContent='— '+$('spacing').value+' px';
+  return canvas;
+}
+var timer=null;
+function queue(){clearTimeout(timer);timer=setTimeout(function(){renderStyles();draw(1);},50);}
+input.addEventListener('input',queue);
+['family','weight','size','spacing','textColor','bgColor','transparent','italic','shadow','outline','align'].forEach(function(id){
+  $(id).addEventListener('input',function(){draw(1);});
+  $(id).addEventListener('change',function(){draw(1);});
+});
+$('clearBtn').addEventListener('click',function(){input.value='';queue();input.focus();});
+$('sampleBtn').addEventListener('click',function(){input.value='Hello from Guru';queue();});
+function downloadBlob(blob,name){
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  msg.textContent='Downloaded '+name+' ✓';msg.className='msg ok';
+}
+$('dlBtn').addEventListener('click',function(){
+  draw(2);
+  var fmt=$('format').value;
+  var out=canvas;
+  if(fmt==='image/jpeg'){
+    out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height;
+    var oc=out.getContext('2d');oc.fillStyle=$('bgColor').value;oc.fillRect(0,0,out.width,out.height);oc.drawImage(canvas,0,0);
+  }
+  out.toBlob(function(blob){
+    draw(1);
+    if(!blob){msg.textContent='Download failed in this browser. Try PNG.';msg.className='msg err';return;}
+    var ext=fmt==='image/png'?'png':(fmt==='image/webp'?'webp':'jpg');
+    downloadBlob(blob,'custom-font.'+ext);
+  },fmt,0.95);
+});
+$('copyImgBtn').addEventListener('click',function(){
+  if(!navigator.clipboard||!window.ClipboardItem){
+    msg.textContent='Copy image is not supported in this browser — use Download image instead.';msg.className='msg err';return;
+  }
+  draw(2);
+  canvas.toBlob(function(blob){
+    draw(1);
+    if(!blob){msg.textContent='Could not copy the image. Use Download image instead.';msg.className='msg err';return;}
+    navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(function(){
+      msg.textContent='Image copied — paste it anywhere.';msg.className='msg ok';
+    }).catch(function(){
+      msg.textContent='Copy was blocked here — use Download image instead.';msg.className='msg err';
+    });
+  },'image/png');
+});
+renderStyles();draw(1);
+})();
+</script>
+</body>
+</html>

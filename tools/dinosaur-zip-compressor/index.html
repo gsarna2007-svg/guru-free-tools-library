@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dinosaur Zip Compressor · example.com</title>
+<meta name="description" content="Dinosaur Zip Compressor by Guru: shrink an existing ZIP file by recompressing everything inside it, in your browser. Nothing uploaded, no sign-up, no watermark.">
+<meta name="author" content="Gurkiratsingh Sarna">
+<link rel="canonical" href="https://example.com/tools/dinosaur-zip-compressor/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Dinosaur Zip Compressor — Guru's free tools">
+<meta property="og:description" content="Already have a ZIP? Recompress it smaller. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/dinosaur-zip-compressor/">
+<meta property="og:image" content="https://example.com/assets/og-dinosaur-zip-compressor.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="A cartoon dinosaur squashing a ZIP file — Dinosaur Zip Compressor on example.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dinosaur Zip Compressor — Guru's free tools">
+<meta name="twitter:description" content="Already have a ZIP? Recompress it smaller. Free, no sign-up, nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-dinosaur-zip-compressor.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Dinosaur Zip Compressor","url":"https://example.com/tools/dinosaur-zip-compressor/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+<style>
+.app-ico{display:inline-flex;width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-9px;margin-right:10px;box-shadow:0 8px 20px rgba(110,20,35,.28)}
+.app-ico svg{width:26px;height:26px}
+.bar{height:12px;border-radius:999px;background:var(--tint);border:1.5px solid var(--line);overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6E1423,#8E1B30);border-radius:999px;transition:width .25s ease}
+.flist{list-style:none;margin:16px 0 4px;padding:0;display:grid;gap:8px;max-height:320px;overflow:auto}
+.flist li{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:9px 12px;background:var(--card,#fff);min-width:0}
+.flist .fn{flex:1;min-width:0}
+.flist .fn b{display:block;overflow-wrap:anywhere;font-size:.95em}
+.flist .fn span{opacity:.75;font-size:.88em}
+.flist .junk{opacity:.55}
+.checkrow{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.checkrow input{width:24px;height:24px;flex:none;accent-color:#6E1423}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span>
+    <span class="sp"></span>
+    <button class="pill" id="shareTool" type="button">Share</button>
+    <button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button>
+    <a class="pill" href="/tools/">All tools</a>
+  </header>
+  <p class="eyebrow">Guru's free tool library</p>
+  <h1><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="currentColor" stroke="none"><polygon points="1.5,15.5 8,10 9.5,16"/><ellipse cx="13" cy="12.2" rx="7" ry="4.6"/><circle cx="20" cy="14.2" r="2.3"/><rect x="9" y="15" width="2.6" height="5.4" rx="1.3"/><rect x="15.8" y="15" width="2.6" height="5.4" rx="1.3"/></g><g fill="rgba(0,0,0,.30)" stroke="none"><polygon points="7.6,8.6 9.8,4.6 11.4,8.4"/><polygon points="11.8,7.8 14,4 15.6,7.8"/><polygon points="15.8,8.4 17.6,5.2 19,9"/></g><circle cx="20.6" cy="13.7" r=".8" fill="rgba(0,0,0,.55)" stroke="none"/></svg></span>Dinosaur <span class="accent">Zip Compressor</span></h1>
+  <p class="sub">🦕 Already have a ZIP file that is too big to email or upload? The dinosaur stomps on it: everything inside is unpacked and recompressed as small as this browser can, then packed back into a smaller ZIP. Your data stays on your device: your ZIP is never uploaded, used, shared or sold.</p>
+  <div class="panel">
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Tap to choose a ZIP file to shrink">
+      <b>Tap to choose your ZIP file</b><br>or drop it here. One existing .zip — it stays on your device.
+    </div>
+    <input type="file" id="fileInput" accept=".zip,application/zip,application/x-zip-compressed" hidden>
+    <div id="work" hidden>
+      <ul class="flist" id="flist"></ul>
+      <label class="checkrow" for="junkToggle"><input type="checkbox" id="junkToggle" checked><span>Remove junk files inside (<b>__MACOSX</b>, <b>.DS_Store</b>, <b>Thumbs.db</b>) — they only waste space</span></label>
+      <div class="field" style="margin-top:10px"><label class="f" for="outNameInput">Name for the smaller file</label><input id="outNameInput" type="text" value="dinosaur-archive" autocomplete="off"></div>
+      <div class="stats"><div class="stat"><small>Files inside</small><strong id="stFiles">—</strong></div><div class="stat"><small>Your ZIP now</small><strong id="stTotal">—</strong></div><div class="stat"><small>Smaller ZIP</small><strong id="stNew">—</strong></div><div class="stat"><small>You save</small><strong id="stSave">—</strong></div></div>
+      <div class="bar" id="barWrap" hidden><i id="barFill"></i></div>
+      <div class="row">
+        <button class="btn" id="goBtn" type="button">🦕 Stomp it smaller</button>
+        <button class="btn ghost" id="dlBtn" type="button" disabled>Download smaller ZIP</button>
+        <button class="btn ghost" id="clearBtn" type="button">Clear</button>
+      </div>
+      <div class="msg" id="msg" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything happens only in this browser tab, on your device. Your ZIP is never uploaded, used, shared or sold — not now, not later — and closing the tab removes it completely.</span></div>
+  <p class="howto"><b>Honest note:</b> this helps most when the ZIP was made quickly (stored or lightly compressed), or has junk files inside. A ZIP that was already squeezed at maximum — like one from the <a href="/tools/zip-compressor/">Elephant Zip Compressor</a> 🐘 — is already tight, so the dinosaur may only shave off a little. Photos, videos and PDFs inside barely shrink either; they are already compressed. Password-protected ZIPs cannot be opened here.</p>
+  <p class="howto">More from the library: <a href="/tools/zip-compressor/">Elephant Zip Compressor</a> · <a href="/tools/pdf-compressor/">PDF Compressor</a> · <a href="/tools/image-compressor/">Image Compressor</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+  <footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>(function(){'use strict';
+function $(id){return document.getElementById(id)}
+var zipFile=null,entries=[],outBlob=null,outName='',busy=false;
+function say(t,cls){var m=$('msg');m.textContent=t;m.className='msg '+(cls||'');}
+function progress(p){$('barWrap').hidden=false;$('barFill').style.width=Math.round(p*100)+'%';}
+function isJunk(name){
+  var parts=name.split('/');
+  if(parts[0]==='__MACOSX')return true;
+  var base=parts[parts.length-1];
+  return base==='.DS_Store'||base==='Thumbs.db'||base==='desktop.ini'||base.indexOf('._')===0;
+}
+var CRC_TABLE=null;
+function crc32(bytes){
+  if(!CRC_TABLE){CRC_TABLE=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CRC_TABLE[n]=c>>>0;}}
+  var crc=0xFFFFFFFF;
+  for(var i=0;i<bytes.length;i++)crc=CRC_TABLE[(crc^bytes[i])&0xFF]^(crc>>>8);
+  return (crc^0xFFFFFFFF)>>>0;
+}
+function parseZip(buf){
+  var dv=new DataView(buf),bytes=new Uint8Array(buf);
+  if(buf.byteLength<22)throw new Error('That file is too small to be a ZIP.');
+  var eocd=-1,min=Math.max(0,buf.byteLength-22-65536);
+  for(var i=buf.byteLength-22;i>=min;i--){
+    if(dv.getUint32(i,true)===0x06054b50&&i+22+dv.getUint16(i+20,true)===buf.byteLength){eocd=i;break;}
+  }
+  if(eocd<0)throw new Error('That does not look like a ZIP file. Pick a .zip and try again.');
+  var disk=dv.getUint16(eocd+4,true),cdDisk=dv.getUint16(eocd+6,true);
+  var count=dv.getUint16(eocd+10,true),cdSize=dv.getUint32(eocd+12,true),cdOff=dv.getUint32(eocd+16,true);
+  if(disk!==0||cdDisk!==0)throw new Error('Multi-part ZIPs are not supported here.');
+  if(count===0xFFFF||cdSize===0xFFFFFFFF||cdOff===0xFFFFFFFF)throw new Error('ZIP64 archives (very large ZIPs) are not supported here yet.');
+  if(count>10000)throw new Error('That ZIP has more than 10,000 files inside — too many for this tool.');
+  var dec=new TextDecoder('utf-8'),list=[],p=cdOff,totalRaw=0;
+  for(var n=0;n<count;n++){
+    if(p+46>buf.byteLength||dv.getUint32(p,true)!==0x02014b50)throw new Error('That ZIP looks damaged — its file list does not read properly.');
+    var flags=dv.getUint16(p+8,true),method=dv.getUint16(p+10,true);
+    var time=dv.getUint16(p+12,true),date=dv.getUint16(p+14,true);
+    var crc=dv.getUint32(p+16,true),csize=dv.getUint32(p+20,true),usize=dv.getUint32(p+24,true);
+    var nlen=dv.getUint16(p+28,true),elen=dv.getUint16(p+30,true),clen=dv.getUint16(p+32,true);
+    var extAttr=dv.getUint32(p+38,true),localOff=dv.getUint32(p+42,true);
+    if(csize===0xFFFFFFFF||usize===0xFFFFFFFF||localOff===0xFFFFFFFF)throw new Error('ZIP64 archives (very large ZIPs) are not supported here yet.');
+    var name=dec.decode(bytes.subarray(p+46,p+46+nlen));
+    if(flags&1)throw new Error('That ZIP is password-protected, so the dinosaur cannot open it here.');
+    if(method!==0&&method!==8)throw new Error('That ZIP uses a compression type this browser cannot open (method '+method+').');
+    if(localOff+30>buf.byteLength||dv.getUint32(localOff,true)!==0x04034b50)throw new Error('That ZIP looks damaged — a file inside does not read properly.');
+    var lnlen=dv.getUint16(localOff+26,true),lelen=dv.getUint16(localOff+28,true);
+    var dataOff=localOff+30+lnlen+lelen;
+    if(dataOff+csize>buf.byteLength)throw new Error('That ZIP looks damaged — a file inside runs past the end.');
+    var isDir=name.charAt(name.length-1)==='/';
+    var isLink=((extAttr>>>16)&0xF000)===0xA000;
+    totalRaw+=usize;
+    list.push({name:name,method:method,crc:crc,csize:csize,usize:usize,time:time,date:date,extAttr:extAttr,
+      data:bytes.subarray(dataOff,dataOff+csize),isDir:isDir,isLink:isLink,junk:isJunk(name),note:''});
+    p+=46+nlen+elen+clen;
+  }
+  if(totalRaw>500*1048576)throw new Error('That ZIP unpacks to more than 500 MB — too big for a browser tab. Try a smaller ZIP.');
+  return list;
+}
+async function inflateRaw(data){
+  if(typeof DecompressionStream==='undefined')throw new Error('This browser cannot unpack ZIP files. Try a newer browser.');
+  var stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+async function deflateBest(raw){
+  if(typeof CompressionStream==='undefined'||raw.length===0)return null;
+  var best=null;
+  try{best=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());}catch(e){}
+  try{
+    var gz=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+    if(gz.length>18){var payload=gz.subarray(10,gz.length-8);if(!best||payload.length<best.length)best=payload;}
+  }catch(e){}
+  return best;
+}
+function render(){
+  var ul=$('flist');ul.innerHTML='';
+  var show=Math.min(entries.length,200);
+  for(var i=0;i<show;i++){
+    var it=entries[i],li=document.createElement('li');
+    if(it.junk)li.className='junk';
+    var fn=document.createElement('div');fn.className='fn';
+    var b=document.createElement('b');b.textContent=it.name;
+    var s=document.createElement('span');
+    s.textContent=it.isDir?'folder':GPTools.fmtBytes(it.usize)+' → '+GPTools.fmtBytes(it.csize)+' in ZIP'+(it.junk?' · junk':'')+(it.note?' · '+it.note:'');
+    fn.appendChild(b);fn.appendChild(s);li.appendChild(fn);ul.appendChild(li);
+  }
+  if(entries.length>show){
+    var more=document.createElement('li');more.textContent='…and '+(entries.length-show)+' more files inside.';
+    ul.appendChild(more);
+  }
+  $('work').hidden=!zipFile;
+  $('stFiles').textContent=entries.filter(function(e){return !e.isDir;}).length;
+  $('stTotal').textContent=zipFile?GPTools.fmtBytes(zipFile.size):'—';
+}
+function changed(){outBlob=null;$('dlBtn').disabled=true;$('barWrap').hidden=true;$('stNew').textContent='—';$('stSave').textContent='—';render();}
+async function addFile(f){
+  if(!f)return;
+  try{
+    var buf=await f.arrayBuffer();
+    entries=parseZip(buf);zipFile=f;
+    var base=f.name.replace(/\.zip$/i,'');
+    $('outNameInput').value=(base||'dinosaur-archive')+'-dinosaur';
+    changed();
+    var junk=entries.filter(function(e){return e.junk;}).length;
+    say('Opened '+f.name+' — '+entries.filter(function(e){return !e.isDir;}).length+' files inside'+(junk?', including '+junk+' junk file'+(junk===1?'':'s'):'')+'. Tap “Stomp it smaller”.','');
+  }catch(e){
+    zipFile=null;entries=[];$('work').hidden=false;render();
+    say(e&&e.message?e.message:'That ZIP could not be opened.','err');
+  }
+}
+var drop=$('drop'),input=$('fileInput');
+drop.addEventListener('click',function(){input.click();});
+drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click();}});
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){addFile(e.dataTransfer.files&&e.dataTransfer.files[0]);});
+input.addEventListener('change',function(){addFile(input.files&&input.files[0]);input.value='';});
+$('junkToggle').addEventListener('change',changed);
+$('clearBtn').addEventListener('click',function(){zipFile=null;entries=[];changed();$('work').hidden=true;say('Cleared.','');});
+$('dlBtn').addEventListener('click',function(){
+  if(!outBlob)return;
+  var a=document.createElement('a');a.href=URL.createObjectURL(outBlob);a.download=outName;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  say('Downloaded '+outName+' ✓','ok');
+});
+function cleanName(v,fallback,ext){
+  v=String(v||'').trim().replace(/[\\/:*?"<>|]+/g,'-').replace(/\.[a-z0-9]+$/i,'');
+  return (v||fallback)+ext;
+}
+$('goBtn').addEventListener('click',async function(){
+  if(busy||!zipFile||!entries.length)return;
+  busy=true;$('goBtn').disabled=true;$('dlBtn').disabled=true;progress(0.02);
+  try{
+    var dropJunk=$('junkToggle').checked;
+    var keep=entries.filter(function(e){return !(dropJunk&&e.junk);});
+    if(!keep.length)throw new Error('Everything inside that ZIP is junk files — nothing left to pack.');
+    var enc=new TextEncoder(),chunks=[],central=[],offset=0,removed=entries.length-keep.length;
+    for(var i=0;i<keep.length;i++){
+      var it=keep[i];
+      say('Stomping '+(i+1)+' of '+keep.length+': '+it.name,'');
+      var data,method,crc=it.crc;
+      if(it.isDir||it.isLink||it.usize===0){
+        data=it.data;method=it.method;
+        if(it.isDir){data=new Uint8Array(0);method=0;crc=0;}
+      }else{
+        var raw=it.method===8?await inflateRaw(it.data):it.data;
+        if(raw.length!==it.usize||crc32(raw)!==it.crc)throw new Error('“'+it.name+'” inside that ZIP looks damaged, so nothing was changed.');
+        var squeezed=await deflateBest(raw);
+        if(squeezed&&squeezed.length<it.csize&&squeezed.length<raw.length){data=squeezed;method=8;}
+        else if(it.csize<=raw.length){data=it.data;method=it.method;}
+        else{data=raw;method=0;}
+        it.note=GPTools.fmtBytes(data.length)+' after stomp';
+      }
+      var nameBytes=enc.encode(it.name);
+      var local=new DataView(new ArrayBuffer(30));
+      local.setUint32(0,0x04034b50,true);local.setUint16(4,20,true);local.setUint16(6,0x0800,true);
+      local.setUint16(8,method,true);local.setUint16(10,it.time,true);local.setUint16(12,it.date,true);
+      local.setUint32(14,crc,true);local.setUint32(18,data.length,true);local.setUint32(22,it.usize,true);
+      local.setUint16(26,nameBytes.length,true);local.setUint16(28,0,true);
+      chunks.push(new Uint8Array(local.buffer),nameBytes,data);
+      var cen=new DataView(new ArrayBuffer(46));
+      cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);cen.setUint16(8,0x0800,true);
+      cen.setUint16(10,method,true);cen.setUint16(12,it.time,true);cen.setUint16(14,it.date,true);
+      cen.setUint32(16,crc,true);cen.setUint32(20,data.length,true);cen.setUint32(24,it.usize,true);
+      cen.setUint16(28,nameBytes.length,true);cen.setUint32(38,it.extAttr,true);cen.setUint32(42,offset,true);
+      central.push(new Uint8Array(cen.buffer),nameBytes);
+      offset+=30+nameBytes.length+data.length;
+      progress(0.05+0.9*(i+1)/keep.length);
+      if(i%8===7){render();await new Promise(function(r){setTimeout(r,0);});}
+    }
+    var centralSize=central.reduce(function(a,c){return a+c.length},0);
+    var end=new DataView(new ArrayBuffer(22));
+    end.setUint32(0,0x06054b50,true);end.setUint16(8,keep.length,true);end.setUint16(10,keep.length,true);
+    end.setUint32(12,centralSize,true);end.setUint32(16,offset,true);
+    outBlob=new Blob(chunks.concat(central,[new Uint8Array(end.buffer)]),{type:'application/zip'});
+    outName=cleanName($('outNameInput').value,'dinosaur-archive','.zip');
+    $('stNew').textContent=GPTools.fmtBytes(outBlob.size);
+    var save=zipFile.size>0?Math.round((1-outBlob.size/zipFile.size)*100):0;
+    $('stSave').textContent=save>0?save+'% smaller':'already tight';
+    progress(1);render();$('dlBtn').disabled=false;
+    var junkNote=removed?' Removed '+removed+' junk file'+(removed===1?'':'s')+'.':'';
+    say(save>0?'Done — stomped '+GPTools.fmtBytes(zipFile.size)+' down to '+GPTools.fmtBytes(outBlob.size)+' ('+save+'% smaller).'+junkNote+' Download it below.'
+      :'Done — this ZIP was already squeezed tight, so the new one is about the same size.'+junkNote+' Download it below.','ok');
+  }catch(e){say(e&&e.message?e.message:'Something went wrong shrinking that ZIP.','err');$('barWrap').hidden=true;}
+  busy=false;$('goBtn').disabled=false;
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flashcard Maker · example.com</title>
+<meta name="description" content="Free flashcard maker by Guru: make study decks, flip cards, shuffle, track what you know, print or export. Saves in your browser, nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/flashcard-maker/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Flashcard Maker — Guru's free tools">
+<meta property="og:description" content="Make study flashcards, flip, shuffle and track what you know.">
+<meta property="og:url" content="https://example.com/tools/flashcard-maker/">
+<meta property="og:image" content="https://example.com/assets/og-flashcard-maker.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Flashcard Maker on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Flashcard Maker — Guru's free tools">
+<meta name="twitter:description" content="Make study flashcards, flip, shuffle and track what you know.">
+<meta name="twitter:image" content="https://example.com/assets/og-flashcard-maker.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}
+textarea{width:100%;min-height:64px;resize:vertical}
+.out-card{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;text-align:left}
+.out-card h3{margin:0 0 6px;font-size:.95rem;color:#6E1423}
+.out-card p{margin:0;line-height:1.6;overflow-wrap:anywhere}
+.mini{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;cursor:pointer}
+.mini:hover{border-color:#6E1423}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+@media(max-width:560px){.btnrow .btn,.btnrow .mini{flex:1}}
+.flash{perspective:1200px;max-width:480px;margin:0 auto;cursor:pointer;min-height:260px}
+.flash-inner{position:relative;width:100%;min-height:260px;transition:transform .5s;transform-style:preserve-3d}
+.flash.flipped .flash-inner{transform:rotateY(180deg)}
+.flash-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px 22px;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:center}
+.flash-front{background:linear-gradient(150deg,#FFF8F3,#EFE7DD);color:#1A1714;border:2px solid #6E1423}
+.flash-back{background:linear-gradient(150deg,#6E1423,#4A0E18);color:#FFF8F3;transform:rotateY(180deg)}
+.flash-face p{font-size:1.5rem;font-weight:800;margin:0;line-height:1.35;overflow-wrap:anywhere}
+.flash-tag{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
+.flash-hint{font-size:.8rem;opacity:.6}
+@media(prefers-reduced-motion:reduce){.flash-inner{transition:none}}
+#printArea{display:none}
+@media print{body>*{display:none!important}#printArea{display:block!important}.pcard{border:1.5px solid #999;border-radius:10px;padding:18px;margin:0 0 12px;page-break-inside:avoid}.pcard b{color:#6E1423}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Flashcard Maker","url":"https://example.com/tools/flashcard-maker/","applicationCategory":"EducationApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="15" height="13" rx="2"/><path d="M8 6V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-1"/></svg></span>Flashcard <span class="accent">Maker</span></h1>
+<p class="sub">Make a deck, <b>tap the card to flip it</b>, shuffle, and mark what you know. It opens with a French basics example deck.</p>
+<div class="panel"><div class="grid">
+<div>
+<div class="field"><label class="f" for="deckName">Deck name</label><input id="deckName" type="text" placeholder="e.g. French basics"></div>
+<div class="field"><label class="f" for="front">Front of card (question / word)</label><input id="front" type="text" placeholder="e.g. Bonjour"></div>
+<div class="field"><label class="f" for="back">Back of card (answer)</label><textarea id="back" placeholder="e.g. Hello / good morning"></textarea></div>
+<div class="btnrow"><button class="btn" id="addCard" type="button">＋ Add card</button><button class="btn ghost" id="exampleBtn" type="button">Load example deck</button><button class="btn ghost" id="blankBtn" type="button">Start blank</button></div>
+<p class="howto" style="text-align:left">Your deck saves automatically in this browser. Export it as a file to keep a backup or share it with a friend.</p>
+<div class="btnrow"><button class="mini" id="exportBtn" type="button">Export deck (.json)</button><label class="mini" style="display:inline-flex;align-items:center;cursor:pointer">Import deck<input id="importFile" type="file" accept=".json,application/json" hidden></label><button class="mini" id="printBtn" type="button">Print cards</button></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+<h2 style="font-size:1.05rem;text-align:left;margin:18px 0 8px">Cards in this deck <span id="cardCount"></span></h2>
+<div id="cardList"></div>
+</div>
+<div class="preview">
+<div class="flash" id="flash" role="button" tabindex="0" aria-label="Flashcard, tap to flip"><div class="flash-inner" id="flashInner">
+<div class="flash-face flash-front"><span class="flash-tag" id="flashTag">Front</span><p id="flashFront">Add a card to start</p><span class="flash-hint">Tap to flip</span></div>
+<div class="flash-face flash-back"><span class="flash-tag">Back</span><p id="flashBack"></p><span class="flash-hint">Tap to flip back</span></div>
+</div></div>
+<p class="howto" id="progress" aria-live="polite"></p>
+<div class="btnrow" style="justify-content:center"><button class="mini" id="prevBtn" type="button">← Prev</button><button class="mini" id="shuffleBtn" type="button">🔀 Shuffle</button><button class="mini" id="nextBtn" type="button">Next →</button></div>
+<div class="btnrow" style="justify-content:center"><button class="btn ghost" id="dontKnow" type="button">✗ Still learning</button><button class="btn" id="know" type="button">✓ I know this</button></div>
+<p class="howto" id="score" aria-live="polite"></p>
+</div></div></div>
+<div id="printArea" aria-hidden="true"></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything you type stays on your device and is processed only in this browser tab. It is never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More from the library: <a href="/tools/citation-generator/">Citation Generator</a> · <a href="/tools/timetable-maker/">Timetable Maker</a> · <a href="/tools/leave-application/">Leave Application</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>(function(){
+'use strict';var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+var deck={name:'',cards:[]},order=[],pos=0,known={};
+try{var saved=JSON.parse(localStorage.getItem('gp-flashcards')||'null');if(saved&&saved.cards)deck=saved}catch(e){}
+function save(){try{localStorage.setItem('gp-flashcards',JSON.stringify(deck))}catch(e){}}
+function resetOrder(){order=deck.cards.map(function(_,i){return i});pos=0;known={}}
+function msg(t,ok){$('msg').textContent=t;$('msg').className='msg '+(ok?'ok':'')}
+function render(){
+ $('deckName').value=deck.name||'';
+ $('cardCount').textContent=deck.cards.length?'('+deck.cards.length+')':'';
+ $('cardList').innerHTML=deck.cards.length?deck.cards.map(function(c,i){
+  return '<div class="out-card"><p><b>'+esc(c.f)+'</b> — '+esc(c.b)+'</p><div class="btnrow"><button type="button" class="mini" data-go="'+i+'">Study this</button><button type="button" class="mini" data-del="'+i+'">Delete</button></div></div>'}).join('')
+ :'<p class="howto" style="text-align:left">No cards yet. Add your first one above, or load the example deck.</p>';
+ $('cardList').querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){
+  deck.cards.splice(+b.dataset.del,1);save();resetOrder();render()})});
+ $('cardList').querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){
+  pos=order.indexOf(+b.dataset.go);if(pos<0)pos=0;show()})});
+ show();
+}
+function show(){
+ $('flash').classList.remove('flipped');
+ if(!deck.cards.length){$('flashFront').textContent='Add a card to start';$('flashBack').textContent='';
+  $('progress').textContent='';$('score').textContent='';return}
+ if(pos>=order.length)pos=0;if(pos<0)pos=order.length-1;
+ var c=deck.cards[order[pos]];
+ $('flashFront').textContent=c.f;$('flashBack').textContent=c.b;
+ $('flashTag').textContent=(deck.name||'Flashcard')+' · front';
+ $('progress').textContent='Card '+(pos+1)+' of '+order.length;
+ var k=Object.keys(known).filter(function(x){return known[x]}).length;
+ $('score').textContent=k?'You know '+k+' of '+deck.cards.length+' cards. Keep going!':'Flip the card, then mark “I know this” or “Still learning”.';
+}
+function flip(){$('flash').classList.toggle('flipped')}
+$('flash').addEventListener('click',flip);
+$('flash').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+$('nextBtn').addEventListener('click',function(){pos=(pos+1)%Math.max(order.length,1);show()});
+$('prevBtn').addEventListener('click',function(){pos=(pos-1+order.length)%Math.max(order.length,1);show()});
+$('shuffleBtn').addEventListener('click',function(){for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}pos=0;show();msg('Shuffled 🔀',true)});
+$('know').addEventListener('click',function(){if(deck.cards.length){known[order[pos]]=true;pos=(pos+1)%order.length;show()}});
+$('dontKnow').addEventListener('click',function(){if(deck.cards.length){known[order[pos]]=false;pos=(pos+1)%order.length;show()}});
+$('addCard').addEventListener('click',function(){
+ var f=$('front').value.trim(),b=$('back').value.trim();
+ if(!f||!b){msg('Type both the front and the back first.');return}
+ deck.cards.push({f:f,b:b});deck.name=$('deckName').value.trim();save();resetOrder();pos=deck.cards.length-1;
+ $('front').value='';$('back').value='';render();msg('Card added ✓ Add the next one.',true);$('front').focus()});
+$('deckName').addEventListener('input',function(){deck.name=$('deckName').value.trim();save();show()});
+function example(){deck={name:'French basics',cards:[
+ {f:'Bonjour',b:'Hello / good morning'},{f:'Merci',b:'Thank you'},{f:'S\u2019il vous plaît',b:'Please'},
+ {f:'Au revoir',b:'Goodbye'},{f:'Comment ça va ?',b:'How are you?'},{f:'Je m\u2019appelle…',b:'My name is…'},
+ {f:'Où sont les toilettes ?',b:'Where is the bathroom?'},{f:'Combien ça coûte ?',b:'How much does it cost?'}]};
+ save();resetOrder();render();msg('Example deck loaded — tap the card to flip it.',true)}
+$('exampleBtn').addEventListener('click',example);
+$('blankBtn').addEventListener('click',function(){deck={name:'',cards:[]};save();resetOrder();render();$('deckName').focus()});
+$('exportBtn').addEventListener('click',function(){
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(deck,null,2)],{type:'application/json'}));
+ a.download=(deck.name||'flashcards').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.json';a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},2000)});
+$('importFile').addEventListener('change',function(){var f=this.files[0];if(!f)return;
+ f.text().then(function(t){try{var d=JSON.parse(t);if(!d.cards)throw 0;
+  deck={name:d.name||'',cards:d.cards.filter(function(c){return c.f&&c.b})};save();resetOrder();render();
+  msg('Deck imported: '+deck.cards.length+' cards ✓',true)}catch(e){msg('That file is not a flashcard deck from this tool.')}})});
+$('printBtn').addEventListener('click',function(){
+ $('printArea').innerHTML='<h1>'+esc(deck.name||'Flashcards')+'</h1>'+deck.cards.map(function(c){
+  return '<div class="pcard"><b>'+esc(c.f)+'</b><br>'+esc(c.b)+'</div>'}).join('');
+ window.print()});
+if(!deck.cards.length)example();else{resetOrder();render()}
+})();</script></body></html>

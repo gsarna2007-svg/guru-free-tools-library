@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>File Splitter & Joiner · example.com</title>
+<meta name="description" content="Free file splitter and joiner by Guru: split a big file into small parts for email or upload limits, then join the parts back into the original. Nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/file-splitter/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="File Splitter & Joiner — Guru's free tools">
+<meta property="og:description" content="Split a big file into parts that fit email limits, join them back later. Free, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/file-splitter/">
+<meta property="og:image" content="https://example.com/assets/og-file-splitter.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="File Splitter & Joiner on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="File Splitter & Joiner — Guru's free tools">
+<meta name="twitter:description" content="Split a big file into parts that fit email limits, join them back later. Free, nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-file-splitter.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"File Splitter & Joiner","url":"https://example.com/tools/file-splitter/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+<style>.app-ico{display:inline-flex;width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-9px;margin-right:10px;box-shadow:0 8px 20px rgba(110,20,35,.28)}.app-ico svg{width:26px;height:26px}
+.flist{list-style:none;margin:16px 0 4px;padding:0;display:grid;gap:8px;max-height:380px;overflow:auto}.flist li{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:9px 12px;background:var(--card,#fff);min-width:0}.flist .fn{flex:1;min-width:0}.flist .fn b{display:block;overflow-wrap:anywhere;font-size:.95em}.flist .fn span{opacity:.75;font-size:.88em}.flist input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:#6E1423}.flist .btn{flex:none}
+.bar{height:12px;border-radius:999px;background:var(--tint);border:1.5px solid var(--line);overflow:hidden;margin:14px 0 4px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6E1423,#8E1B30);border-radius:999px;transition:width .25s ease}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}.seg button{flex:1;min-width:140px;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;padding:10px}.seg button[aria-pressed="true"]{background:#6E1423;border-color:#6E1423;color:#FFF8F3}
+.group{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;background:var(--card,#fff)}.group h3{margin:0 0 6px;font-size:1em;overflow-wrap:anywhere}.group ul{margin:0;padding-left:20px}.group li{overflow-wrap:anywhere;margin:3px 0}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}</style>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8 20 19M8.5 16 20 5"/></svg></span>File Splitter <span class="accent">&amp; Joiner</span></h1>
+<p class="sub">Too big to email? Split any file into small parts, send them one by one, and join them back into the exact original here. Nothing is uploaded.</p>
+<div class="panel">
+<div class="seg" role="group" aria-label="Split or join">
+<button type="button" id="modeSplit" aria-pressed="true">✂️ Split a file</button>
+<button type="button" id="modeJoin" aria-pressed="false">🧩 Join parts back</button>
+</div>
+<div id="splitPane">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Tap to choose a file to split"><b>Tap to choose a file to split</b><br>or drop it here. Any file — it stays on your device.</div>
+<input type="file" id="fileInput" hidden>
+<div class="row" style="margin-top:12px"><button class="btn ghost" id="exampleBtn" type="button">Try example</button></div>
+<div id="splitWork" hidden>
+<div class="field" style="margin-top:14px"><label class="f" for="partSize">Size of each part (MB)</label><input id="partSize" type="number" min="0.01" step="any" value="10" inputmode="decimal">
+<p class="howto" style="text-align:left">Common limits: email about 20–25 MB, WhatsApp documents about 100 MB. Pick a little under the limit, like 9 MB for a 10 MB limit.</p></div>
+<div class="stats"><div class="stat"><small>Your file</small><strong id="stFile">—</strong></div><div class="stat"><small>Parts</small><strong id="stParts">—</strong></div><div class="stat"><small>Each part</small><strong id="stEach">—</strong></div></div>
+<ul class="flist" id="partList"></ul>
+<div class="row"><button class="btn" id="dlAllParts" type="button">Download all parts (one ZIP)</button><button class="btn ghost" id="clearSplit" type="button">Clear</button></div>
+</div></div>
+<div id="joinPane" hidden>
+<div class="drop" id="dropJoin" tabindex="0" role="button" aria-label="Tap to choose the part files"><b>Tap to choose the part files</b><br>or drop them here. Choose every .part001, .part002 … file together.</div>
+<input type="file" id="joinInput" multiple hidden>
+<div id="joinWork" hidden>
+<ul class="flist" id="joinList"></ul>
+<div class="field" style="margin-top:12px"><label class="f" for="joinName">Name for the joined file</label><input id="joinName" type="text" value="joined-file" autocomplete="off"></div>
+<div class="stats"><div class="stat"><small>Parts</small><strong id="stJoinParts">—</strong></div><div class="stat"><small>Joined size</small><strong id="stJoinSize">—</strong></div></div>
+<div class="row"><button class="btn" id="joinBtn" type="button">Join and download</button><button class="btn ghost" id="clearJoin" type="button">Clear</button></div>
+</div></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+</div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything happens only in this browser tab, on your device. Your files are never uploaded, used, shared or sold — not now, not later — and closing the tab removes them completely.</span></div>
+<p class="howto"><b>How it works:</b> parts are named <b>yourfile.part001</b>, <b>.part002</b> and so on. The person receiving them opens this same tool, chooses <b>Join parts back</b>, picks every part together, and gets the original file back — byte for byte. Missing a part? The tool warns you before joining.</p>
+<p class="howto">More from the library: <a href="/tools/zip-compressor/">Elephant Zip Compressor</a> · <a href="/tools/dinosaur-zip-compressor/">Dinosaur Zip Compressor</a> · <a href="/tools/file-converter/">File Converter</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>(function(){'use strict';
+function $(id){return document.getElementById(id)}
+function fmt(n){if(n<1024)return n+' B';var u=['KB','MB','GB'],i=-1;do{n/=1024;i++}while(n>=1024&&i<2);return n.toFixed(n>=100?0:1)+' '+u[i]}
+function saveBlob(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function baseName(p){var s=String(p).replace(/\\/g,'/').split('/').filter(function(x){return x&&x!=='.'&&x!=='..'});return s.length?s[s.length-1]:'file'}
+var CRC_T=null;function crc32(bytes){if(!CRC_T){CRC_T=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CRC_T[n]=c>>>0}}var crc=0xFFFFFFFF;for(var i=0;i<bytes.length;i++)crc=CRC_T[(crc^bytes[i])&255]^(crc>>>8);return (crc^0xFFFFFFFF)>>>0}
+function storeZip(files){ /* files: [{name,bytes}] -> Blob, stored (no compression) */
+ var enc=new TextEncoder(),chunks=[],central=[],offset=0;
+ files.forEach(function(f){var name=enc.encode(f.name),crc=crc32(f.bytes),size=f.bytes.length;
+  var lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);lh.setUint32(14,crc,true);lh.setUint32(18,size,true);lh.setUint32(22,size,true);lh.setUint16(26,name.length,true);
+  chunks.push(new Uint8Array(lh.buffer),name,f.bytes);
+  var ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(10,0,true);ch.setUint32(16,crc,true);ch.setUint32(20,size,true);ch.setUint32(24,size,true);ch.setUint16(28,name.length,true);ch.setUint32(42,offset,true);
+  central.push(new Uint8Array(ch.buffer),name);offset+=30+name.length+size;});
+ var cdSize=central.reduce(function(a,c){return a+c.length},0);
+ var end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,cdSize,true);end.setUint32(16,offset,true);
+ return new Blob(chunks.concat(central,[new Uint8Array(end.buffer)]),{type:'application/zip'});}
+async function inflate(bytes,format){var ds=new DecompressionStream(format);var buf=await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer();return new Uint8Array(buf)}
+
+var srcFile=null,parts=[],joinFiles=[];
+function setMode(m){$('modeSplit').setAttribute('aria-pressed',m==='split'?'true':'false');$('modeJoin').setAttribute('aria-pressed',m==='join'?'true':'false');$('splitPane').hidden=m!=='split';$('joinPane').hidden=m!=='join';}
+$('modeSplit').addEventListener('click',function(){setMode('split')});
+$('modeJoin').addEventListener('click',function(){setMode('join')});
+function partName(i){return srcFile.name+'.part'+String(i+1).padStart(3,'0')}
+function buildParts(){if(!srcFile)return;var mb=parseFloat($('partSize').value);
+ if(!(mb>0)){$('msg').textContent='Part size must be bigger than 0 MB.';$('msg').className='msg err';return;}
+ var size=Math.max(1,Math.round(mb*1024*1024));parts=[];
+ for(var off=0;off<srcFile.size;off+=size)parts.push(srcFile.slice(off,Math.min(srcFile.size,off+size)));
+ if(!parts.length)parts=[srcFile.slice(0,0)];
+ $('stFile').textContent=fmt(srcFile.size);$('stParts').textContent=parts.length;$('stEach').textContent=fmt(size);
+ var ul=$('partList');ul.innerHTML='';
+ parts.forEach(function(p,i){var li=document.createElement('li');
+  li.innerHTML='<div class="fn"><b>'+esc(partName(i))+'</b><span>'+fmt(p.size)+'</span></div><button class="btn ghost" type="button" data-p="'+i+'">Download</button>';
+  ul.appendChild(li);});
+ ul.querySelectorAll('[data-p]').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-p');saveBlob(parts[i],partName(i));});});
+ $('msg').textContent=parts.length===1?'Your file already fits in one part — make the part size smaller to split it.':'Ready: '+parts.length+' parts. Send every part, then join them here with the Join tab.';
+ $('msg').className='msg ok';}
+function setSrc(f){srcFile=f;$('splitWork').hidden=false;buildParts();}
+$('partSize').addEventListener('input',buildParts);
+$('dlAllParts').addEventListener('click',async function(){if(!parts.length)return;
+ var files=[];for(var i=0;i<parts.length;i++)files.push({name:partName(i),bytes:new Uint8Array(await parts[i].arrayBuffer())});
+ files.push({name:'HOW-TO-JOIN.txt',bytes:new TextEncoder().encode('These are the parts of '+srcFile.name+'.\nSend every .part file, then open https://example.com/tools/file-splitter/ , choose "Join parts back", pick all the parts together, and download the joined file.\nParts: '+parts.length+'\nOriginal size: '+srcFile.size+' bytes\n')});
+ saveBlob(storeZip(files),srcFile.name+'-parts.zip');
+ $('msg').textContent='Downloaded all '+parts.length+' parts in one ZIP ✓';$('msg').className='msg ok';});
+$('clearSplit').addEventListener('click',function(){srcFile=null;parts=[];$('splitWork').hidden=true;$('fileInput').value='';});
+function wireDrop(dropId,inputId,fn){var drop=$(dropId),fi=$(inputId);
+ drop.addEventListener('click',function(){fi.click()});
+ drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click();}});
+ ['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over')})});
+ ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over')})});
+ drop.addEventListener('drop',function(e){fn(Array.prototype.slice.call(e.dataTransfer.files));});
+ fi.addEventListener('change',function(){fn(Array.prototype.slice.call(fi.files));});}
+wireDrop('drop','fileInput',function(fs){if(fs[0])setSrc(fs[0])});
+$('exampleBtn').addEventListener('click',function(){
+ var text='Hello from Guru!\n\nThis is an example file for the File Splitter.\n'.repeat(4000);
+ setSrc(new File([text],'example-big-note.txt',{type:'text/plain'}));
+ $('partSize').value='0.05';buildParts();});
+function renderJoin(){var ul=$('joinList');ul.innerHTML='';
+ joinFiles.forEach(function(f,i){var li=document.createElement('li');
+  li.innerHTML='<div class="fn"><b>'+(i+1)+'. '+esc(f.name)+'</b><span>'+fmt(f.size)+'</span></div>'
+   +'<button class="btn ghost" type="button" data-up="'+i+'" aria-label="Move up">↑</button><button class="btn ghost" type="button" data-down="'+i+'" aria-label="Move down">↓</button><button class="btn ghost" type="button" data-rm="'+i+'" aria-label="Remove">✕</button>';
+  ul.appendChild(li);});
+ ul.querySelectorAll('[data-up]').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-up');if(i>0){var t=joinFiles[i-1];joinFiles[i-1]=joinFiles[i];joinFiles[i]=t;renderJoin();}})});
+ ul.querySelectorAll('[data-down]').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-down');if(i<joinFiles.length-1){var t=joinFiles[i+1];joinFiles[i+1]=joinFiles[i];joinFiles[i]=t;renderJoin();}})});
+ ul.querySelectorAll('[data-rm]').forEach(function(b){b.addEventListener('click',function(){joinFiles.splice(+b.getAttribute('data-rm'),1);renderJoin();})});
+ $('stJoinParts').textContent=joinFiles.length;
+ $('stJoinSize').textContent=fmt(joinFiles.reduce(function(a,f){return a+f.size},0));
+ $('joinWork').hidden=!joinFiles.length;}
+wireDrop('dropJoin','joinInput',function(fs){if(!fs.length)return;
+ joinFiles=fs.slice().sort(function(a,b){return a.name.localeCompare(b.name,undefined,{numeric:true})});
+ var first=joinFiles[0].name.replace(/\.part\d+$/i,'');
+ if(first&&first!==joinFiles[0].name)$('joinName').value=first;
+ renderJoin();
+ var nums=joinFiles.map(function(f){var m=f.name.match(/\.part(\d+)$/i);return m?+m[1]:null});
+ var missing=[];if(nums.every(function(n){return n!==null})){for(var i=1;i<=Math.max.apply(null,nums);i++)if(nums.indexOf(i)<0)missing.push(i);}
+ $('msg').textContent=missing.length?'⚠️ Part '+missing.join(', ')+' looks missing — the joined file will be broken without it. Add it before joining.':'Parts sorted in order. Check the list, then join.';
+ $('msg').className=missing.length?'msg err':'msg ok';});
+$('joinBtn').addEventListener('click',async function(){if(!joinFiles.length)return;
+ var blob=new Blob(joinFiles);saveBlob(blob,$('joinName').value.trim()||'joined-file');
+ var note='Joined '+joinFiles.length+' parts into '+fmt(blob.size)+' ✓';
+ try{var h=await crypto.subtle.digest('SHA-256',await blob.arrayBuffer());
+  note+=' SHA-256: '+Array.prototype.map.call(new Uint8Array(h),function(b){return b.toString(16).padStart(2,'0')}).join('').slice(0,16)+'…';}catch(e){}
+ $('msg').textContent=note;$('msg').className='msg ok';});
+$('clearJoin').addEventListener('click',function(){joinFiles=[];renderJoin();$('joinInput').value='';});
+})();</script>
+</body></html>

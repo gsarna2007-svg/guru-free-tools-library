@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Google Review QR Code Generator · example.com</title>
+<meta name="description" content="Free Google review QR code generator by Guru: paste your Google review link or Place ID, get a printable QR poster for your counter, table or receipt. Nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/google-review-qr-generator/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Google Review QR Code Generator — Guru's free tools">
+<meta property="og:description" content="Paste your Google review link or Place ID and download a printable QR poster customers scan to review your business. Free, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/google-review-qr-generator/">
+<meta property="og:image" content="https://example.com/assets/og-google-review-qr-generator.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Google Review QR Code Generator on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Google Review QR Code Generator — Guru's free tools">
+<meta name="twitter:description" content="Paste your Google review link or Place ID and download a printable QR poster customers scan to review your business. Free, nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-google-review-qr-generator.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}canvas.qrprev{width:min(100%,380px);height:auto;display:block;margin:0 auto;border-radius:18px;border:1.5px solid var(--line);background:#fff}.seg{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}.seg button{flex:1;min-width:150px;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;padding:10px}.seg button[aria-pressed="true"]{background:#6E1423;border-color:#6E1423;color:#FFF8F3}.stars{font-size:26px;letter-spacing:4px;color:#E8A33D;text-align:center;margin:6px 0 2px}.poster-name{text-align:center;font-weight:800;font-size:20px;margin:0}.steps{text-align:left;margin:8px 0;padding-left:22px;line-height:1.55}.steps li{margin:6px 0}code.linkout{display:block;word-break:break-all;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;margin:10px 0}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Google Review QR Code Generator","url":"https://example.com/tools/google-review-qr-generator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="m12 3.2 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.9-5.4 2.9 1-6L3.3 9.6l6-.9Z"/></svg></span>Google Review QR <span class="accent">Generator</span></h1>
+<p class="sub">Customers scan one code and land straight on your Google review form — no searching for your business name first. Print it for the counter, tables, receipts or the door. Your link never leaves your device.</p>
+<div class="panel"><div class="grid"><div>
+<div class="field"><label class="f" for="bizName">Business name (shown on the poster)</label><input id="bizName" value="Example Café" autocomplete="off" placeholder="e.g. Nancy Studios"></div>
+<div class="seg" role="group" aria-label="How will you add your business?">
+<button type="button" id="modeLink" aria-pressed="true">I have my review link</button>
+<button type="button" id="modePlace" aria-pressed="false">I have my Place ID</button>
+</div>
+<div class="field" id="linkField"><label class="f" for="reviewLink">Your Google review link</label><input id="reviewLink" value="" autocomplete="off" spellcheck="false" placeholder="https://g.page/r/…/review">
+<p class="howto" style="text-align:left">Get it free: sign in to the Google account that manages your Business Profile, search your business name on Google, choose <b>Read reviews → Ask for reviews</b> (sometimes “Get more reviews”), then <b>Copy</b> the link. It usually starts with <b>g.page/r/</b> and ends with <b>/review</b>.</p></div>
+<div class="field" id="placeField" hidden><label class="f" for="placeId">Your Google Place ID</label><input id="placeId" value="" autocomplete="off" spellcheck="false" placeholder="ChIJ…">
+<p class="howto" style="text-align:left">No access to the profile? Open Google's <a href="https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder" target="_blank" rel="noopener noreferrer">Place ID Finder</a>, search your exact business name and address, and copy the Place ID it shows (a long code starting with letters like <b>ChIJ</b>). Check the address matches — similar names are common. This tool builds your review link from it.</p></div>
+<div class="row"><button class="btn ghost" id="exampleBtn" type="button">Try example</button><button class="btn ghost" id="copyLink" type="button">Copy review link</button><button class="btn ghost" id="testLink" type="button">Test link ↗</button></div>
+<code class="linkout" id="linkOut" aria-live="polite"></code>
+<p class="howto" style="text-align:left">⭐ Ask every customer honestly. Google's rules do not allow paying or rewarding people for reviews, or only asking customers you expect to be happy — that can get reviews removed.</p>
+</div><div class="preview">
+<p class="poster-name" id="posterName">Example Café</p>
+<div class="stars" aria-hidden="true">★★★★★</div>
+<canvas id="qrCanvas" class="qrprev" width="1024" height="1024" role="img" aria-label="Your Google review QR code preview"></canvas>
+<div class="msg" id="msg" aria-live="polite"></div>
+<div class="row" style="margin-top:14px"><button class="btn" id="dlPoster" type="button">Download poster PNG</button><button class="btn ghost" id="dlPng" type="button">QR only PNG</button><button class="btn ghost" id="dlJpg" type="button">JPG</button></div>
+<p class="howto" style="text-align:left">Test before printing: scan the code with your phone camera. It should open the review form for <b>your</b> business, not a search page or another shop.</p></div></div></div>
+<div class="panel"><h2 style="margin-top:0">How to get more Google reviews with it</h2>
+<ol class="steps">
+<li><b>Print the poster</b> and put it where happy customers pause: till, table, waiting area, exit door.</li>
+<li><b>Ask at the right moment</b> — right after a good haircut, meal or fix, while they still remember it.</li>
+<li><b>Keep it short:</b> “Scan this and tell Google how we did — it really helps a small business.”</li>
+<li><b>Reply to reviews</b>, good and bad. People read your replies before they visit.</li>
+<li>Put the same link in your Instagram bio, WhatsApp replies and invoice footer.</li>
+</ol></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything you type stays on your device and is processed only in this browser tab. It is never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More from the library: <a href="/tools/qr/">QR Code Generator</a> · <a href="/tools/wifi-qr-generator/">WiFi QR Code Generator</a> · <a href="/tools/whatsapp-link-generator/">WhatsApp Link Generator</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script src="/tools/qrcode.js?v=20261218a"></script>
+<script>function drawQR(canvas,text){var qr=new GurkiratQR.QRCode(0,GurkiratQR.QRErrorCorrectLevel.M);qr.addData(unescape(encodeURIComponent(text)));qr.make();var n=qr.getModuleCount(),size=1024,q=4,cell=size/(n+q*2);canvas.width=size;canvas.height=size;var c=canvas.getContext('2d');c.fillStyle='#ffffff';c.fillRect(0,0,size,size);c.fillStyle='#1a1714';for(var r=0;r<n;r++)for(var col=0;col<n;col++)if(qr.isDark(r,col))c.fillRect((col+q)*cell,(r+q)*cell,cell+0.5,cell+0.5);}
+function saveBlob(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);}
+function copyText(t,msg){function done(){msg.textContent='Copied ✓';msg.className='msg ok';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback();});}else fallback();function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){msg.textContent='Copy failed — select the link and copy it manually.';msg.className='msg err';}ta.remove();}}
+(function(){'use strict';var $=function(id){return document.getElementById(id)};var msg=$('msg'),link='',mode='link';
+var EXAMPLE_PLACE='ChIJLU7jZClu5kcR4PcOOO6p3I0';
+function setMode(m){mode=m;$('modeLink').setAttribute('aria-pressed',m==='link'?'true':'false');$('modePlace').setAttribute('aria-pressed',m==='place'?'true':'false');$('linkField').hidden=m!=='link';$('placeField').hidden=m!=='place';render();}
+function buildLink(){var warn='';
+if(mode==='place'){var pid=$('placeId').value.trim();
+if(!pid)return{url:'',err:'Paste your Place ID, or switch to “I have my review link”.'};
+if(!/^[A-Za-z0-9_-]{10,}$/.test(pid))return{url:'',err:'That does not look like a Place ID. It is one long code with no spaces, starting with letters like ChIJ.'};
+return{url:'https://search.google.com/local/writereview?placeid='+encodeURIComponent(pid),warn:''};}
+var raw=$('reviewLink').value.trim();
+if(!raw)return{url:'',err:'Paste your Google review link — it usually starts with g.page/r/ and ends with /review.'};
+if(!/^https?:\/\//i.test(raw))raw='https://'+raw;
+var u;try{u=new URL(raw);}catch(e){return{url:'',err:'That link does not look complete. Copy the whole review link from Google and paste it again.'};}
+var host=u.hostname.toLowerCase();
+var okHost=/(^|\.)google\.[a-z.]+$/.test(host)||host==='g.page'||host==='maps.app.goo.gl'||host==='goo.gl'||host==='search.google.com';
+if(!okHost)return{url:'',err:'That is not a Google link. Paste the review link from your Business Profile (g.page/r/…/review), not your website or Instagram.'};
+if(host==='g.page'&&!/\/review\/?$/.test(u.pathname))warn='This g.page link does not end in /review, so it may open your profile instead of the review form. Copy the “Ask for reviews” link if you can.';
+if(/google\./.test(host)&&u.pathname.indexOf('/maps')===0)warn='That is a Google Maps link — it opens your listing, and customers still have to find the review button. The “Ask for reviews” link works better.';
+return{url:u.href,warn:warn};}
+function render(){$('posterName').textContent=$('bizName').value.trim()||'Your business';
+var r=buildLink();link=r.url;
+$('linkOut').textContent=link||'Your review link will appear here.';
+if(!link){msg.textContent=r.err;msg.className='msg err';}
+else{try{drawQR($('qrCanvas'),link);msg.textContent=r.warn||'Ready — scan it to test, then download the poster.';msg.className=r.warn?'msg err':'msg ok';}catch(e){link='';msg.textContent='That link is too long for one QR code.';msg.className='msg err';}}
+['dlPoster','dlPng','dlJpg','copyLink','testLink'].forEach(function(id){$(id).disabled=!link;});}
+function poster(){var W=1240,H=1754,cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');
+c.fillStyle='#FAF7F2';c.fillRect(0,0,W,H);c.strokeStyle='#6E1423';c.lineWidth=10;
+if(c.roundRect){c.beginPath();c.roundRect(36,36,W-72,H-72,48);c.stroke();}
+var name=$('bizName').value.trim()||'Your business';
+c.fillStyle='#1A1714';c.textAlign='center';
+var fs=92;c.font='800 '+fs+'px system-ui,Arial,sans-serif';
+while(c.measureText(name).width>W-220&&fs>40){fs-=6;c.font='800 '+fs+'px system-ui,Arial,sans-serif';}
+c.fillText(name,W/2,220);
+c.fillStyle='#E8A33D';c.font='90px system-ui,Arial,sans-serif';c.fillText('★★★★★',W/2,345);
+c.fillStyle='#6E1423';c.font='800 64px system-ui,Arial,sans-serif';c.fillText('Scan to review us',W/2,455);
+c.font='700 52px system-ui,Arial,sans-serif';c.fillStyle='#463F45';c.fillText('on Google',W/2,530);
+var qs=820;c.drawImage($('qrCanvas'),(W-qs)/2,610,qs,qs);
+c.fillStyle='#1A1714';c.font='600 44px system-ui,Arial,sans-serif';
+c.fillText('Point your phone camera at the code',W/2,1530);
+c.font='500 38px system-ui,Arial,sans-serif';c.fillStyle='#463F45';
+c.fillText('It takes less than a minute. Thank you!',W/2,1605);
+return cv;}
+['bizName','reviewLink','placeId'].forEach(function(id){$(id).addEventListener('input',render);});
+$('modeLink').addEventListener('click',function(){setMode('link');});
+$('modePlace').addEventListener('click',function(){setMode('place');});
+$('exampleBtn').addEventListener('click',function(){$('bizName').value='Example Café';$('placeId').value=EXAMPLE_PLACE;setMode('place');msg.textContent='Example loaded with a sample Place ID — replace it with your own before printing.';msg.className='msg ok';});
+$('copyLink').addEventListener('click',function(){if(link)copyText(link,msg);});
+$('testLink').addEventListener('click',function(){if(link)window.open(link,'_blank','noopener');});
+$('dlPng').addEventListener('click',function(){if(link)$('qrCanvas').toBlob(function(b){saveBlob(b,'google-review-qr-gurkirat-pro.png');},'image/png');});
+$('dlJpg').addEventListener('click',function(){if(link)$('qrCanvas').toBlob(function(b){saveBlob(b,'google-review-qr-gurkirat-pro.jpg');},'image/jpeg',0.95);});
+$('dlPoster').addEventListener('click',function(){if(link)poster().toBlob(function(b){saveBlob(b,'google-review-poster-gurkirat-pro.png');},'image/png');});
+$('placeId').value=EXAMPLE_PLACE;setMode('place');
+msg.textContent='Example shown with a sample Place ID — replace it with your own link or Place ID before printing.';msg.className='msg ok';
+})();</script>
+</body></html>

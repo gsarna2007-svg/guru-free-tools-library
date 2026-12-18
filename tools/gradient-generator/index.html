@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gradient Generator · example.com</title>
+<meta name="description" content="Free gradient generator by Guru: build linear, radial and conic colour gradients, copy the CSS, or download a PNG wallpaper or banner. Nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/gradient-generator/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Gradient Generator — Guru's free tools">
+<meta property="og:description" content="Linear, radial and conic gradients with copy-ready CSS and PNG download. Free, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/gradient-generator/">
+<meta property="og:image" content="https://example.com/assets/og-gradient-generator.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Gradient Generator on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Gradient Generator — Guru's free tools">
+<meta name="twitter:description" content="Linear, radial and conic gradients with copy-ready CSS and PNG download. Free, nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-gradient-generator.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>
+.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}
+canvas.preview{width:100%;height:auto;display:block;border-radius:18px;border:1.5px solid var(--line);background:repeating-conic-gradient(#ddd6cc 0 25%,#f4efe7 0 50%) 0 0/22px 22px}
+.preset-row{display:flex;flex-wrap:wrap;gap:9px}
+.preset{min-height:48px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:750;cursor:pointer}
+textarea.code{width:100%;min-height:74px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+
+#gradPreview{height:280px;border-radius:18px;border:1.5px solid var(--line)}
+.stop-row{display:grid;grid-template-columns:64px 1fr 1fr 52px;gap:10px;align-items:end;margin-bottom:10px}
+.stop-row input[type=color]{width:64px;height:52px;padding:4px}
+@media(max-width:640px){#gradPreview{height:200px}.stop-row{grid-template-columns:58px 1fr 48px}.stop-row .poswrap{grid-column:1/-1}}
+
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Gradient Generator","url":"https://example.com/tools/gradient-generator/","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 15c4-5 7 2 11-2 2.5-2.5 5-2 7 0" opacity=".65"/></svg></span>Gradient <span class="accent">Generator</span></h1>
+<p class="sub">Blend colours into a smooth gradient for a website, wallpaper, banner or social post. Copy the CSS for your site, or download the gradient as a full-size PNG. Everything happens in your browser; nothing is uploaded.</p>
+<div class="panel">
+
+<div id="gradPreview" role="img" aria-label="Gradient preview"></div>
+<div class="row" style="margin-top:16px">
+<div class="field"><label class="f" for="gType">Gradient type</label><select id="gType"><option value="linear" selected>Linear — straight blend</option><option value="radial">Radial — glow from centre</option><option value="conic">Conic — sweep around</option></select></div>
+<div class="field"><label class="f" for="gAngle">Angle <span id="angleVal">135°</span></label><input type="range" id="gAngle" min="0" max="360" value="135"></div>
+<div class="field"><label class="f" for="gSize">Download size</label><select id="gSize"><option value="1920x1080" selected>1920 × 1080 — desktop wallpaper</option><option value="1080x1080">1080 × 1080 — square post</option><option value="1080x1920">1080 × 1920 — phone / story</option><option value="1200x630">1200 × 630 — link banner</option><option value="2560x1440">2560 × 1440 — big screen</option></select></div>
+</div>
+<p class="howto" style="text-align:left"><b>Colour stops</b> — pick colours and slide where each one sits:</p>
+<div id="stops"></div>
+<div class="row"><button class="btn ghost" id="addStop" type="button">+ Add colour</button><button class="btn ghost" id="randomGrad" type="button">🎲 Random gradient</button><button class="btn ghost" id="exampleBtn" type="button">Try burgundy example</button></div>
+<p class="howto" style="text-align:left;margin-top:18px"><b>Ready-made gradients</b> — tap one:</p>
+<div class="preset-row" id="presets"></div>
+<p class="howto" style="text-align:left;margin-top:18px"><b>CSS code</b> — paste into your website:</p>
+<textarea class="code" id="cssOut" readonly aria-label="Gradient CSS code"></textarea>
+<div class="row" style="margin-top:14px"><button class="btn" id="copyCss" type="button">Copy CSS</button><button class="btn ghost" id="copyColors" type="button">Copy colours</button><button class="btn ghost" id="dlPng" type="button">Download PNG</button></div>
+<div class="msg" id="gMsg" aria-live="polite"></div>
+
+</div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> your design stays on your device and is made only in this browser tab. Nothing is uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More from the library: <a href="/tools/color-palette-generator/">Color Palette Generator</a> · <a href="/tools/logo-maker/">Logo Maker</a> · <a href="/tools/social-post-maker/">Social Post Maker</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>
+
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var stops=[{c:'#6E1423',p:0},{c:'#C89B6D',p:55},{c:'#FAF7F2',p:100}];
+var PRESETS=[
+ ['Burgundy paper',['#4A0E18','#6E1423','#C89B6D','#FAF7F2'],135,'linear'],
+ ['Sunset',['#5F0F40','#9A031E','#FB8B24','#FFD23F'],120,'linear'],
+ ['Ocean',['#0B3954','#087E8B','#7BD3EA','#E0FBFC'],160,'linear'],
+ ['Forest',['#081C15','#1B4332','#40916C','#D8F3DC'],150,'linear'],
+ ['Berry glow',['#2B0A3D','#7B2CBF','#E53888','#FFC8DD'],0,'radial'],
+ ['Peach cream',['#FF9A8B','#FF6A88','#FF99AC','#FFF1E6'],45,'linear'],
+ ['Night sky',['#0F2027','#203A43','#2C5364','#7BD3EA'],180,'linear'],
+ ['Rainbow sweep',['#FF595E','#FFCA3A','#8AC926','#1982C4','#6A4C93'],0,'conic']
+];
+function sorted(){return stops.slice().sort(function(a,b){return a.p-b.p;});}
+function css(){
+  var s=sorted().map(function(x){return x.c.toUpperCase()+' '+x.p+'%';}).join(', ');
+  var t=$('gType').value;
+  if(t==='radial')return 'background: radial-gradient(circle, '+s+');';
+  if(t==='conic')return 'background: conic-gradient(from '+$('gAngle').value+'deg, '+s+');';
+  return 'background: linear-gradient('+$('gAngle').value+'deg, '+s+');';
+}
+function render(){
+  $('angleVal').textContent=$('gAngle').value+'°';
+  $('gradPreview').style.background=css().replace('background: ','').replace(/;$/,'');
+  $('cssOut').value=css();
+  var wrap=$('stops');wrap.innerHTML='';
+  stops.forEach(function(st,i){
+    var d=document.createElement('div');d.className='stop-row';
+    d.innerHTML='<div class="field"><label class="f">Colour '+(i+1)+'</label><input type="color" value="'+st.c+'"></div>'
+      +'<div class="field"><label class="f">HEX</label><input type="text" value="'+st.c.toUpperCase()+'" maxlength="7" spellcheck="false"></div>'
+      +'<div class="field poswrap"><label class="f">Position '+st.p+'%</label><input type="range" min="0" max="100" value="'+st.p+'"></div>'
+      +'<button type="button" class="btn ghost" '+(stops.length<=2?'disabled':'')+' aria-label="Remove colour '+(i+1)+'">✕</button>';
+    var ins=d.querySelectorAll('input');
+    ins[0].addEventListener('input',function(){st.c=this.value;ins[1].value=this.value.toUpperCase();renderPreviewOnly();});
+    ins[1].addEventListener('change',function(){var v=this.value.trim();if(v[0]!=='#')v='#'+v;if(/^#[0-9a-fA-F]{6}$/.test(v)){st.c=v.toLowerCase();render();}else this.value=st.c.toUpperCase();});
+    ins[2].addEventListener('input',function(){st.p=+this.value;d.querySelector('.poswrap label').textContent='Position '+st.p+'%';renderPreviewOnly();});
+    d.querySelector('button').addEventListener('click',function(){stops.splice(i,1);render();});
+    wrap.appendChild(d);
+  });
+  $('addStop').disabled=stops.length>=5;
+}
+function renderPreviewOnly(){
+  $('angleVal').textContent=$('gAngle').value+'°';
+  $('gradPreview').style.background=css().replace('background: ','').replace(/;$/,'');
+  $('cssOut').value=css();
+}
+function msg(t){$('gMsg').textContent=t;$('gMsg').className='msg ok';}
+function copy(t,label){if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){msg('Copied '+label+' ✓');});else msg(label+': '+t);}
+$('gType').addEventListener('change',renderPreviewOnly);
+$('gAngle').addEventListener('input',renderPreviewOnly);
+$('addStop').addEventListener('click',function(){
+  if(stops.length>=5)return;
+  stops.push({c:'#087E8B',p:Math.round(100/(stops.length))});
+  stops.forEach(function(s,i){s.p=Math.round(i*100/(stops.length-1));});
+  render();
+});
+function hslHex(h,s,l){s/=100;l/=100;var c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2,r=0,g=0,b=0;
+  if(h<60){r=c;g=x;}else if(h<120){r=x;g=c;}else if(h<180){g=c;b=x;}else if(h<240){g=x;b=c;}else if(h<300){r=x;b=c;}else{r=c;b=x;}
+  function p(v){return Math.round((v+m)*255).toString(16).padStart(2,'0');}return '#'+p(r)+p(g)+p(b);}
+$('randomGrad').addEventListener('click',function(){
+  var h=Math.random()*360,n=2+Math.floor(Math.random()*3);stops=[];
+  for(var i=0;i<n;i++)stops.push({c:hslHex((h+i*(40+Math.random()*70))%360,55+Math.random()*35,28+Math.random()*42),p:Math.round(i*100/(n-1))});
+  $('gAngle').value=Math.floor(Math.random()*360);render();msg('Random gradient — tweak the stops or roll again.');
+});
+$('exampleBtn').addEventListener('click',function(){
+  stops=[{c:'#4a0e18',p:0},{c:'#6e1423',p:45},{c:'#c89b6d',p:78},{c:'#faf7f2',p:100}];
+  $('gType').value='linear';$('gAngle').value=135;render();msg('Burgundy example loaded — now make it yours.');
+});
+PRESETS.forEach(function(p){
+  var b=document.createElement('button');b.type='button';b.className='preset';b.textContent=p[0];
+  b.style.background='linear-gradient(90deg,'+p[1].join(',')+')';b.style.color='#FFF8F3';b.style.textShadow='0 1px 4px rgba(0,0,0,.55)';
+  b.addEventListener('click',function(){
+    stops=p[1].map(function(c,i){return{c:c.toLowerCase(),p:Math.round(i*100/(p[1].length-1))};});
+    $('gAngle').value=p[2];$('gType').value=p[3];render();msg('Loaded “'+p[0]+'”.');
+  });
+  $('presets').appendChild(b);
+});
+$('copyCss').addEventListener('click',function(){copy(css(),'CSS');});
+$('copyColors').addEventListener('click',function(){copy(sorted().map(function(s){return s.c.toUpperCase();}).join(', '),'colours');});
+$('dlPng').addEventListener('click',function(){
+  var wh=$('gSize').value.split('x'),W=+wh[0],H=+wh[1];
+  var cv=document.createElement('canvas');cv.width=W;cv.height=H;var ctx=cv.getContext('2d');
+  var t=$('gType').value,ang=+$('gAngle').value,g;
+  if(t==='radial')g=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)/1.4);
+  else if(t==='conic'&&ctx.createConicGradient)g=ctx.createConicGradient(ang*Math.PI/180,W/2,H/2);
+  else{var a=(ang-90)*Math.PI/180,cx=W/2,cy=H/2,len=(Math.abs(W*Math.cos(a))+Math.abs(H*Math.sin(a)))/2;
+    g=ctx.createLinearGradient(cx-Math.cos(a)*len,cy-Math.sin(a)*len,cx+Math.cos(a)*len,cy+Math.sin(a)*len);}
+  sorted().forEach(function(s){g.addColorStop(s.p/100,s.c);});
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  cv.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='gradient-'+W+'x'+H+'-gurkirat-pro.png';
+    document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    msg('Gradient PNG downloaded ('+W+' × '+H+') ✓');},'image/png');
+});
+render();
+})();
+
+</script></body></html>

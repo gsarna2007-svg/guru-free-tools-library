@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HTML to PDF · example.com</title>
+<meta name="description" content="Free HTML to PDF converter by Guru: paste HTML or upload an .html file and save it as a PDF in your browser. Nothing uploaded, no sign-up.">
+<meta name="author" content="Gurkiratsingh Sarna">
+<link rel="canonical" href="https://example.com/tools/html-to-pdf/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="HTML to PDF — Guru's free tools">
+<meta property="og:description" content="Paste HTML, get a PDF. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/html-to-pdf/">
+<meta property="og:image" content="https://example.com/assets/og-html-to-pdf.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="HTML to PDF on example.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HTML to PDF — Guru's free tools">
+<meta name="twitter:description" content="Paste HTML, get a PDF. Free, no sign-up, nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-html-to-pdf.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"HTML to PDF","url":"https://example.com/tools/html-to-pdf/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+<style>.app-ico{display:inline-flex;width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-9px;margin-right:10px;box-shadow:0 8px 20px rgba(110,20,35,.28)}
+.app-ico svg{width:25px;height:25px}
+.ai-badge{display:inline-flex;vertical-align:middle;margin-left:8px;padding:3px 9px;border-radius:999px;background:#FFDD00;color:#111;border:1.5px solid #111;font-size:.72rem;font-weight:900;letter-spacing:.04em;line-height:1.2;white-space:nowrap}
+.bar{height:12px;border-radius:999px;background:var(--tint);border:1.5px solid var(--line);overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6E1423,#8E1B30);border-radius:999px;transition:width .25s ease}
+.outbox{width:100%;min-height:180px;white-space:pre-wrap;overflow-wrap:anywhere}
+.diff{border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;background:var(--paper);max-height:420px;overflow:auto;line-height:1.55;font-size:.95rem}
+.diff .add{background:rgba(30,122,70,.16);border-radius:6px;padding:1px 4px}
+.diff .del{background:rgba(179,38,30,.14);border-radius:6px;padding:1px 4px;text-decoration:line-through}
+.diff p{margin:0 0 8px}
+.cropwrap{position:relative;max-width:520px;margin:0 auto}
+.cropwrap canvas{width:100%;height:auto;display:block;border-radius:14px;border:1.5px solid var(--line);background:#fff}
+.cropbox{position:absolute;border:2.5px dashed #6E1423;background:rgba(110,20,35,.08);pointer-events:none;border-radius:4px}
+.checkrow{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 14px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span>
+    <span class="sp"></span>
+    <button class="pill" id="shareTool" type="button">Share</button>
+    <button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button>
+    <a class="pill" href="/tools/">All tools</a>
+  </header>
+  <p class="eyebrow">Guru's free tool library</p>
+  <h1><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-4 5 4 5M16 7l4 5-4 5M13.5 4l-3 16"/></svg></span>HTML to <span class="accent">PDF</span></h1>
+  <p class="sub">Paste some HTML — or drop an .html file — and turn it into a clean PDF page. Great for receipts, notes and simple web pages. It all happens on your device.</p>
+  <div class="panel">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Tap to choose an .html file"><b>Tap to choose an .html file</b><br>or drop it here — or just paste below. It stays on your device.</div>
+    <input type="file" id="dropInput" accept="text/html,.html,.htm" hidden>
+    <div id="work">
+      <div class="field" style="margin-top:16px"><label class="f" for="htmlIn">Or paste HTML</label>
+      <textarea id="htmlIn" class="outbox" placeholder="&lt;h1&gt;Hello&lt;/h1&gt;&lt;p&gt;My page…&lt;/p&gt;"></textarea></div>
+      <div class="grid">
+        <div class="field"><label class="f" for="paper">Paper</label>
+        <select id="paper"><option value="letter">Letter (Canada / US)</option><option value="a4">A4 (Europe / India)</option></select></div>
+        <div class="field"><label class="f" for="outNameInput">File name</label><input id="outNameInput" type="text" value="page" autocomplete="off"></div>
+      </div>
+<div class="stats"><div class="stat"><small>Source</small><strong id="stFile">—</strong></div><div class="stat"><small>Characters</small><strong id="stSize">—</strong></div><div class="stat"><small>Pages</small><strong id="stPages">—</strong></div><div class="stat"><small>PDF size</small><strong id="stNew">—</strong></div></div><div class="bar" id="barWrap" hidden><i id="barFill"></i></div>
+      <div class="row"><button class="btn" id="goBtn" type="button">Make PDF</button><button class="btn ghost" id="dlBtn" type="button" disabled>Download PDF</button><button class="btn ghost" id="clearBtn" type="button">Clear</button></div>
+      <div class="msg" id="msg" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything happens only in this browser tab, on your device. Your files are never uploaded, used, shared or sold — not now, not later — and closing the tab removes them completely.</span></div>
+  <p class="howto"><b>Good to know:</b> Inline styles work best. Pictures or fonts loaded from other websites may be blocked by the browser for safety, so a page that depends on them can look plainer than the original. Scripts in your HTML never run.</p>
+  <p class="howto">More from the library: <a href="/tools/word-to-pdf/">Word to PDF</a> · <a href="/tools/file-converter/">File Converter</a> · <a href="/tools/pdf-to-word/">PDF to Word</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+  <footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script src="/tools/pdf-common.js?v=20261219a"></script>
+<script>(function(){'use strict';
+function $(id){return document.getElementById(id)}
+
+var outBlob=null,outName='',busy=false;
+function say(t,cls){var m=$('msg');m.textContent=t;m.className='msg '+(cls||'');}
+function progress(p){$('barWrap').hidden=false;$('barFill').style.width=Math.round(p*100)+'%';}
+GPPdf.wireDrop($('drop'),$('dropInput'),async function(list){
+  var f=list&&list[0];if(!f)return;
+  $('htmlIn').value=await f.text();
+  $('stFile').textContent=f.name;$('stSize').textContent=$('htmlIn').value.length;
+  $('outNameInput').value=GPPdf.baseName(f.name);
+  say('Loaded '+f.name+'. Tap “Make PDF”.','');
+});
+$('clearBtn').addEventListener('click',function(){$('htmlIn').value='';outBlob=null;$('dlBtn').disabled=true;say('Cleared.','');});
+$('dlBtn').addEventListener('click',function(){if(outBlob){GPPdf.downloadBlob(outBlob,outName);say('Downloaded '+outName+' ✓','ok');}});
+function stripScripts(html){
+  return html.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi,'');
+}
+$('goBtn').addEventListener('click',async function(){
+  if(busy)return;
+  var html=$('htmlIn').value.trim();
+  if(!html){say('Paste some HTML or choose an .html file first.','err');return;}
+  busy=true;$('goBtn').disabled=true;progress(0.05);say('Rendering your page…','');
+  try{
+    var PDFLib=await GPPdf.loadPdfLib();
+    var letter=$('paper').value==='letter';
+    var pageW=letter?612:595.28,pageH=letter?792:841.89,margin=42;
+    var cssW=794,cssPageH=Math.round(cssW*pageH/pageW);
+    var bodyHtml=stripScripts(html);
+    var styleMatch=bodyHtml.match(/<style[\s\S]*?<\/style>/gi);
+    var styles=styleMatch?styleMatch.join('\n'):'';
+    var inner=bodyHtml.replace(/<style[\s\S]*?<\/style>/gi,'');
+    var bm=inner.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+    if(bm)inner=bm[1];
+    var frame=document.createElement('iframe');
+    frame.setAttribute('sandbox','allow-same-origin');
+    frame.style.cssText='position:fixed;left:-10000px;top:0;width:'+cssW+'px;height:600px;border:0;background:#fff';
+    document.body.appendChild(frame);
+    var docHtml='<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;padding:'+Math.round(margin*cssW/pageW)+'px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1A1714;background:#fff;line-height:1.55}img{max-width:100%}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:6px 9px}</style>'+styles+'</head><body>'+inner+'</body></html>';
+    await new Promise(function(res){frame.onload=res;frame.srcdoc=docHtml;});
+    await new Promise(function(r){setTimeout(r,350);});
+    var fdoc=frame.contentDocument;
+    var fullH=Math.max(fdoc.body.scrollHeight,fdoc.documentElement.scrollHeight,cssPageH);
+    var pages=Math.min(30,Math.ceil(fullH/cssPageH));
+    var out=await PDFLib.PDFDocument.create();
+    for(var i=0;i<pages;i++){
+      say('Making page '+(i+1)+' of '+pages+'…','');
+      var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+cssW+'" height="'+cssPageH+'"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml" style="width:'+cssW+'px;height:'+fullH+'px;transform:translateY(-'+(i*cssPageH)+'px);background:#fff">'+
+        new XMLSerializer().serializeToString(fdoc.documentElement)+'</div></foreignObject></svg>';
+      var img=new Image();
+      var url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
+      await new Promise(function(res,rej){img.onload=res;img.onerror=function(){rej(new Error('The browser could not render that HTML. Simplify it and try again.'));};img.src=url;});
+      var canvas=document.createElement('canvas');
+      canvas.width=cssW*2;canvas.height=cssPageH*2;
+      var ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      URL.revokeObjectURL(url);
+      var jpg=await new Promise(function(r){canvas.toBlob(r,'image/jpeg',0.9);});
+      var embedded=await out.embedJpg(new Uint8Array(await jpg.arrayBuffer()));
+      var page=out.addPage([pageW,pageH]);
+      page.drawImage(embedded,{x:0,y:0,width:pageW,height:pageH});
+      progress(0.1+0.85*(i+1)/pages);
+    }
+    frame.remove();
+    var bytes=await out.save({useObjectStreams:true});
+    outBlob=new Blob([bytes],{type:'application/pdf'});
+    outName=GPPdf.cleanName($('outNameInput').value,'page','.pdf');
+    $('dlBtn').disabled=false;
+    $('stPages').textContent=pages;$('stNew').textContent=GPTools.fmtBytes(outBlob.size);
+    $('stSize').textContent=html.length;
+    progress(1);say('Done — '+pages+' page'+(pages===1?'':'s')+'. Download below.','ok');
+  }catch(e){say(e&&e.message?e.message:'Something went wrong rendering that HTML.','err');$('barWrap').hidden=true;}
+  busy=false;$('goBtn').disabled=false;
+});
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Image Compressor · example.com</title>
+<meta name="description" content="Free image compressor by Guru: resize and compress photos in your browser, see the new file size, download. Nothing uploaded, no sign-up.">
+<meta name="author" content="Gurkiratsingh Sarna">
+<link rel="canonical" href="https://example.com/tools/image-compressor/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Image Compressor — Guru's free tools">
+<meta property="og:description" content="Shrink a photo in your browser. Resize, set quality, download. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/image-compressor/">
+<meta property="og:image" content="https://example.com/assets/og-image-compressor.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Image Compressor on example.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Image Compressor — Guru's free tools">
+<meta name="twitter:description" content="Shrink a photo in your browser. Free, no sign-up, nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-image-compressor.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Image Compressor","url":"https://example.com/tools/image-compressor/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span>
+    <span class="sp"></span>
+    <button class="pill" id="shareTool" type="button">Share</button>
+    <button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button>
+    <a class="pill" href="/tools/">All tools</a>
+  </header>
+  <p class="eyebrow">Guru's free tool library</p>
+  <h1>Image <span class="accent">Compressor</span></h1>
+  <p class="sub">Shrink a photo before you send it, upload it, or put it on a website. Pick the image, set the size and quality, download the smaller file. Your data stays on your device: your photo never leaves it, and is never uploaded, used, shared or sold.</p>
+
+  <div class="panel">
+    <div class="drop" id="imgDrop" tabindex="0" role="button" aria-label="Choose an image to compress">
+      <b>Tap to choose a photo</b><br>or drop it here. JPG, PNG, WebP and most phone photos work. It stays on your device.
+    </div>
+    <input type="file" id="imgFile" accept="image/*" hidden>
+    <div id="work" hidden>
+      <div class="grid" style="margin-top:20px">
+        <div>
+          <div class="field">
+            <label class="f" for="maxW">Max width <small id="maxWVal"></small></label>
+            <input type="range" id="maxW" min="320" max="4000" step="20" value="1920">
+          </div>
+          <div class="field">
+            <label class="f" for="quality">Quality <small id="qualityVal"></small></label>
+            <input type="range" id="quality" min="30" max="100" step="1" value="80">
+          </div>
+          <div class="field">
+            <label class="f" for="format">Download format</label>
+            <select id="format">
+              <option value="image/jpeg" selected>JPEG — smallest for photos</option>
+              <option value="image/webp">WebP — even smaller, modern browsers</option>
+              <option value="image/png">PNG — lossless, bigger file</option>
+            </select>
+          </div>
+          <div class="stats">
+            <div class="stat"><small>Original</small><strong id="stOrig">—</strong></div>
+            <div class="stat"><small>Compressed</small><strong id="stNew">—</strong></div>
+            <div class="stat"><small>You save</small><strong id="stSave">—</strong></div>
+            <div class="stat"><small>New size</small><strong id="stDims">—</strong></div>
+          </div>
+          <div class="row">
+            <button class="btn" id="dlBtn" type="button">Download compressed</button>
+            <button class="btn ghost" id="resetBtn" type="button">Different photo</button>
+          </div>
+          <div class="msg" id="imgMsg" aria-live="polite"></div>
+        </div>
+        <div class="preview">
+          <img id="previewImg" alt="Compressed image preview">
+          <p class="howto">Preview of the compressed version. Slide quality down and watch the file size — 75–85 usually looks the same and saves a lot.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> compression happens only in this browser tab, on your device. Your photo is never uploaded, used, shared or sold — not now, not later — and closing the tab removes it completely.</span></div>
+  <p class="howto">More from the library: <a href="/tools/qr/">QR Code Generator</a> · <a href="/ls/">Short Link with Gurkirat</a> · <a href="/tools/">All tools</a></p>
+  <section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+  <footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var drop=$('imgDrop'),fileEl=$('imgFile'),msg=$('imgMsg');
+var bitmap=null,origFile=null,outBlob=null,outName='compressed.jpg',timer=null,seq=0;
+drop.addEventListener('click',function(){fileEl.click();});
+drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fileEl.click();}});
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){var f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f)load(f);});
+fileEl.addEventListener('change',function(){if(fileEl.files[0])load(fileEl.files[0]);});
+document.addEventListener('paste',function(e){
+  var items=e.clipboardData&&e.clipboardData.items;if(!items)return;
+  for(var i=0;i<items.length;i++)if(/^image\//.test(items[i].type)){load(items[i].getAsFile());break;}
+});
+function load(f){
+  if(!f||!/^image\//.test(f.type)){alert('That file is not an image.');return;}
+  origFile=f;
+  var done=function(bmp){
+    bitmap=bmp;
+    $('work').hidden=false;
+    drop.innerHTML='<b>'+f.name.replace(/[<>&"]/g,'')+'</b><br>Tap to choose a different photo.';
+    var mw=$('maxW');mw.max=Math.max(320,bmp.width);mw.value=Math.min(1920,bmp.width);
+    compress();
+    $('work').scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  if(window.createImageBitmap){
+    createImageBitmap(f,{imageOrientation:'from-image'}).then(done).catch(function(){fallback();});
+  }else fallback();
+  function fallback(){
+    var url=URL.createObjectURL(f),img=new Image();
+    img.onload=function(){done(img);};
+    img.onerror=function(){URL.revokeObjectURL(url);alert('Could not read that image. Try a JPG or PNG.');};
+    img.src=url;
+  }
+}
+function labels(){
+  $('maxWVal').textContent='— '+$('maxW').value+' px';
+  $('qualityVal').textContent='— '+$('quality').value+( $('format').value==='image/png'?' (ignored for PNG)':'');
+}
+function compress(){
+  if(!bitmap)return;
+  labels();
+  var mySeq=++seq;
+  var maxW=parseInt($('maxW').value,10),q=parseInt($('quality').value,10)/100,fmt=$('format').value;
+  var scale=Math.min(1,maxW/bitmap.width);
+  var w=Math.max(1,Math.round(bitmap.width*scale)),h=Math.max(1,Math.round(bitmap.height*scale));
+  var c=document.createElement('canvas');c.width=w;c.height=h;
+  var ctx=c.getContext('2d');
+  if(fmt==='image/jpeg'){ctx.fillStyle='#ffffff';ctx.fillRect(0,0,w,h);}
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  ctx.drawImage(bitmap,0,0,w,h);
+  c.toBlob(function(blob){
+    if(mySeq!==seq||!blob)return;
+    outBlob=blob;
+    var ext=fmt==='image/png'?'png':(fmt==='image/webp'?'webp':'jpg');
+    outName=(origFile.name.replace(/\.[^.]+$/,'')||'image')+'-compressed.'+ext;
+    var old=$('previewImg').src;
+    $('previewImg').src=URL.createObjectURL(blob);
+    if(old&&old.indexOf('blob:')===0)URL.revokeObjectURL(old);
+    $('stOrig').textContent=GPTools.fmtBytes(origFile.size);
+    $('stNew').textContent=GPTools.fmtBytes(blob.size);
+    var save=origFile.size>0?Math.round((1-blob.size/origFile.size)*100):0;
+    $('stSave').textContent=save>0?save+'% smaller':(save===0?'same size':Math.abs(save)+'% bigger');
+    $('stDims').textContent=w+' × '+h;
+    msg.textContent=blob.size<origFile.size?'Nice — that saved '+GPTools.fmtBytes(origFile.size-blob.size)+'.':'This setting makes a bigger file. Try lower quality or a smaller width.';
+    msg.className='msg '+(blob.size<origFile.size?'ok':'err');
+  },fmt,q);
+}
+function queue(){clearTimeout(timer);timer=setTimeout(compress,150);labels();}
+['maxW','quality','format'].forEach(function(id){$(id).addEventListener('input',queue);$(id).addEventListener('change',queue);});
+$('dlBtn').addEventListener('click',function(){
+  if(!outBlob)return;
+  var a=document.createElement('a');a.href=URL.createObjectURL(outBlob);a.download=outName;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  msg.textContent='Downloaded '+outName+' ✓';msg.className='msg ok';
+});
+$('resetBtn').addEventListener('click',function(){
+  bitmap=null;origFile=null;outBlob=null;fileEl.value='';
+  $('work').hidden=true;
+  drop.innerHTML='<b>Tap to choose a photo</b><br>or drop it here. JPG, PNG, WebP and most phone photos work. It stays on your device.';
+  drop.scrollIntoView({behavior:'smooth',block:'center'});
+});
+labels();
+})();
+</script>
+</body>
+</html>

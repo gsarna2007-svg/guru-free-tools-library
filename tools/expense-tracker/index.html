@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Expense Tracker · example.com</title>
+<meta name="description" content="Free expense tracker by Guru: log spending by category, see totals and budget left, save on your device or download CSV. Nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/expense-tracker/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Expense Tracker — Guru's free tools">
+<meta property="og:description" content="Log spending, see category totals and budget left. CSV download.">
+<meta property="og:url" content="https://example.com/tools/expense-tracker/">
+<meta property="og:image" content="https://example.com/assets/og-expense-tracker.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Expense Tracker on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Expense Tracker — Guru's free tools">
+<meta name="twitter:description" content="Log spending, see category totals and budget left. CSV download.">
+<meta name="twitter:image" content="https://example.com/assets/og-expense-tracker.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}
+.entry{border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;background:var(--paper)}
+.entry .row>*{flex:1 1 120px}.entry label.f{font-size:.85rem;margin-bottom:5px}.entry .field{margin-bottom:10px}
+.del{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}
+.paper{background:#fff;color:#1A1714;border-radius:16px;border:1.5px solid #E3DAD0;padding:26px 24px;text-align:left;box-shadow:0 14px 34px rgba(26,23,20,.10);overflow-wrap:anywhere;line-height:1.65;font-size:.98rem;white-space:pre-wrap}
+.paper h2{margin:0 0 6px;font-size:1.3rem;color:#6E1423;white-space:normal}.paper h3{margin:18px 0 6px;color:#6E1423;white-space:normal}
+.bar-row{display:grid;grid-template-columns:minmax(90px,1fr) 2fr auto;gap:10px;align-items:center;margin:8px 0;text-align:left;font-size:.92rem}
+.bar{height:14px;background:var(--tint);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#6E1423,#8E1B30);border-radius:999px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--surface);box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0}.sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--burg)}
+.sig-prev{background:#fff;color:#1A1714;border:1.5px solid #E3DAD0;border-radius:16px;padding:22px;text-align:left;overflow-wrap:anywhere}
+canvas.cardcv{width:100%;height:auto;border-radius:14px;box-shadow:0 14px 34px rgba(26,23,20,.16)}
+@media(max-width:560px){.paper,.sig-prev{padding:20px 16px}.bar-row{grid-template-columns:1fr auto}.bar-row .bar{grid-column:1/-1;order:3}}
+@media print{body>*{display:none!important}.paper{position:absolute;inset:0;border:none;box-shadow:none;border-radius:0}@page{size:letter;margin:16mm}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Expense Tracker","url":"https://example.com/tools/expense-tracker/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></svg></span>Expense <span class="accent">Tracker</span></h1>
+<p class="sub">Log what you spend, see <b>where it went</b> by category, and how much budget is left. It opens with a made-up example month.</p>
+<div class="panel"><div class="grid">
+<div>
+<div class="row"><div class="field"><label class="f" for="budget">Monthly budget (optional)</label><input id="budget" type="number" min="0" step="1" inputmode="decimal" placeholder="e.g. 1200"></div>
+<div class="field"><label class="f" for="cur">Currency</label><select id="cur"><option value="CAD">CAD $</option><option value="USD">USD $</option><option value="INR">INR ₹</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option><option value="AUD">AUD $</option></select></div></div>
+<div id="rows"></div>
+<div class="row"><button class="btn ghost" id="addBtn" type="button">+ Add expense</button><button class="btn ghost" id="exampleBtn" type="button">Load example</button><button class="btn ghost" id="blankBtn" type="button">Start blank</button></div>
+<div class="row" style="margin-top:10px"><button class="btn ghost" id="saveBtn" type="button">Save on this device</button><button class="btn ghost" id="clearBtn" type="button">Clear saved</button></div>
+<p class="howto" style="text-align:left">Nothing is saved unless you tap <b>Save on this device</b> — then it lives only in this browser, and Clear saved removes it. Download the CSV for your records or taxes.</p>
+</div>
+<div class="preview">
+<div class="stats">
+<div class="stat"><small>Total spent</small><strong id="stTotal">—</strong></div>
+<div class="stat"><small>Expenses</small><strong id="stCount">0</strong></div>
+<div class="stat"><small>Biggest</small><strong id="stBig">—</strong></div>
+<div class="stat"><small>Budget left</small><strong id="stLeft">—</strong></div>
+</div>
+<div id="cats" aria-label="Spending by category"></div>
+<div class="row" style="margin-top:14px"><button class="btn" id="csvBtn" type="button">Download CSV</button><button class="btn ghost" id="copyBtn" type="button">Copy summary</button></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+</div></div></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything you type stays on your device and is processed only in this browser tab. It is never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More office tools: <a href="/tools/timesheet-calculator/">Timesheet Calculator</a> · <a href="/tools/expense-tracker/">Expense Tracker</a> · <a href="/tools/meeting-notes-generator/">Meeting Notes</a> · <a href="/tools/business-card-maker/">Business Card Maker</a> · <a href="/tools/email-signature-generator/">Email Signature</a> · <a href="/tools/invoice-generator/">Invoice Generator</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>(function(){'use strict';
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function v(id){var e=$(id);return e?(e.value||'').trim():'';}
+function dl(name,blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},3000);}
+function dlText(name,text,type){dl(name,new Blob([text],{type:type||'text/plain;charset=utf-8'}));}
+function copyTxt(t){var m=$('msg');function done(){if(m){m.textContent='Copied ✓';m.className='msg ok';}}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback();});}else fallback();
+ function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){if(m){m.textContent='Copy did not work — select the text and copy it manually.';m.className='msg err';}}ta.remove();}}
+function money(n,cur){try{return new Intl.NumberFormat(undefined,{style:'currency',currency:cur||'CAD'}).format(n);}catch(e){return (cur||'')+' '+n.toFixed(2);}}
+function csvCell(s){s=String(s==null?'':s);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+
+var rowsEl=$('rows'),CATS=['Food','Transport','Rent','Bills','Shopping','Health','Study','Fun','Work','Other'];
+function rowHTML(d){d=d||{};var opts=CATS.map(function(c){return '<option'+(c===d.cat?' selected':'')+'>'+c+'</option>';}).join('');
+ return '<div class="entry"><div class="row">'
+ +'<div class="field"><label class="f">Date</label><input type="date" class="r-date" value="'+esc(d.date||'')+'"></div>'
+ +'<div class="field"><label class="f">Category</label><select class="r-cat">'+opts+'</select></div>'
+ +'<div class="field"><label class="f">Amount</label><input type="number" class="r-amt" min="0" step="0.01" inputmode="decimal" placeholder="0.00" value="'+esc(d.amt==null?'':d.amt)+'"></div></div>'
+ +'<div class="row"><div class="field"><label class="f">What was it?</label><input type="text" class="r-desc" placeholder="e.g. Groceries" value="'+esc(d.desc||'')+'"></div>'
+ +'<div class="field"><label class="f">Paid by</label><select class="r-pay"><option>Card</option><option>Cash</option><option>UPI</option><option>Bank</option><option>Other</option></select></div>'
+ +'<button type="button" class="del">Remove</button></div></div>';}
+function addRow(d){var w=document.createElement('div');w.innerHTML=rowHTML(d);var el=w.firstChild;rowsEl.appendChild(el);
+ if(d&&d.pay)el.querySelector('.r-pay').value=d.pay;
+ el.querySelector('.del').addEventListener('click',function(){el.remove();render();});
+ el.querySelectorAll('input,select').forEach(function(i){i.addEventListener('input',render);i.addEventListener('change',render);});}
+function data(){var out=[];rowsEl.querySelectorAll('.entry').forEach(function(el){
+ out.push({date:el.querySelector('.r-date').value,cat:el.querySelector('.r-cat').value,
+  amt:parseFloat(el.querySelector('.r-amt').value)||0,desc:el.querySelector('.r-desc').value.trim(),pay:el.querySelector('.r-pay').value});});
+ return out;}
+function render(){var rows=data().filter(function(r){return r.amt>0;}),cur=v('cur');
+ var total=rows.reduce(function(a,r){return a+r.amt;},0);
+ var big=rows.reduce(function(a,r){return Math.max(a,r.amt);},0);
+ var budget=parseFloat(v('budget'))||0;
+ $('stTotal').textContent=money(total,cur);$('stCount').textContent=rows.length;
+ $('stBig').textContent=rows.length?money(big,cur):'—';
+ $('stLeft').textContent=budget?money(budget-total,cur):'No budget';
+ $('stLeft').style.color=(budget&&budget-total<0)?'#B3261E':'';
+ var by={};rows.forEach(function(r){by[r.cat]=(by[r.cat]||0)+r.amt;});
+ var cats=Object.keys(by).sort(function(a,b){return by[b]-by[a];});
+ $('cats').innerHTML=cats.length?('<h3 style="text-align:left;margin:8px 0">Where it went</h3>'+cats.map(function(c){
+   var pct=total?Math.round(by[c]/total*100):0;
+   return '<div class="bar-row"><span>'+esc(c)+'</span><span class="bar"><i style="width:'+pct+'%"></i></span><b>'+money(by[c],cur)+' · '+pct+'%</b></div>';}).join(''))
+  :'<p class="howto">Add an expense and the category breakdown appears here.</p>';}
+function summary(){var rows=data().filter(function(r){return r.amt>0;}),cur=v('cur');
+ var total=rows.reduce(function(a,r){return a+r.amt;},0);
+ var lines=['Expenses — total '+money(total,cur)+' ('+rows.length+' items)'];
+ rows.forEach(function(r){lines.push((r.date||'')+' '+r.cat+': '+money(r.amt,cur)+(r.desc?' — '+r.desc:'')+' ('+r.pay+')');});
+ return lines.join('\n');}
+function example(){$('budget').value='1200';$('cur').value='CAD';rowsEl.innerHTML='';
+ var t=new Date();function iso(o){var d=new Date(t);d.setDate(d.getDate()+o);return d.toISOString().slice(0,10);}
+ addRow({date:iso(-6),cat:'Rent',amt:650,desc:'Room rent share',pay:'Bank'});
+ addRow({date:iso(-4),cat:'Food',amt:86.40,desc:'Groceries',pay:'Card'});
+ addRow({date:iso(-3),cat:'Transport',amt:45,desc:'Bus pass top-up',pay:'Card'});
+ addRow({date:iso(-2),cat:'Study',amt:32.99,desc:'Notebook + pens',pay:'Card'});
+ addRow({date:iso(-1),cat:'Fun',amt:18.50,desc:'Movie ticket',pay:'Cash'});render();}
+function blank(){$('budget').value='';rowsEl.innerHTML='';addRow({date:new Date().toISOString().slice(0,10)});render();}
+['budget','cur'].forEach(function(id){$(id).addEventListener('input',render);$(id).addEventListener('change',render);});
+$('addBtn').addEventListener('click',function(){addRow({date:new Date().toISOString().slice(0,10)});render();});
+$('exampleBtn').addEventListener('click',example);$('blankBtn').addEventListener('click',blank);
+$('csvBtn').addEventListener('click',function(){var lines=[['Date','Category','Description','Amount','Currency','Paid by'].join(',')];
+ data().forEach(function(r){lines.push([r.date,r.cat,csvCell(r.desc),r.amt.toFixed(2),v('cur'),r.pay].join(','));});
+ dlText('expenses.csv',lines.join('\n'),'text/csv;charset=utf-8');$('msg').textContent='CSV downloaded ✓';$('msg').className='msg ok';});
+$('copyBtn').addEventListener('click',function(){copyTxt(summary());});
+$('saveBtn').addEventListener('click',function(){try{localStorage.setItem('gp-expenses',JSON.stringify({budget:v('budget'),cur:v('cur'),rows:data()}));
+ $('msg').textContent='Saved on this device ✓ It will load next visit.';$('msg').className='msg ok';}catch(e){$('msg').textContent='Saving is blocked in this browser.';$('msg').className='msg err';}});
+$('clearBtn').addEventListener('click',function(){try{localStorage.removeItem('gp-expenses');}catch(e){}
+ $('msg').textContent='Saved expenses cleared.';$('msg').className='msg ok';});
+(function(){try{var s=JSON.parse(localStorage.getItem('gp-expenses')||'null');
+ if(s&&s.rows&&s.rows.length){$('budget').value=s.budget||'';$('cur').value=s.cur||'CAD';rowsEl.innerHTML='';
+  s.rows.forEach(addRow);render();$('msg').textContent='Loaded your saved expenses from this device.';$('msg').className='msg ok';return;}}catch(e){}
+ example();})();
+})();</script></body></html>

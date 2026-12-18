@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Image Color Changer · example.com</title>
+<meta name="description" content="Change the colours of any image in your browser: hue shift, tint, replace one colour with another, presets and sliders. Free, nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna">
+<link rel="canonical" href="https://example.com/tools/image-color-changer/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Image Color Changer — Guru's free tools">
+<meta property="og:description" content="Change the colours of any image in your browser: hue shift, tint, replace one colour with another, presets and sliders. Free, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/image-color-changer/">
+<meta property="og:image" content="https://example.com/assets/og-image-color-changer.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Image Color Changer on example.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Image Color Changer — Guru's free tools">
+<meta name="twitter:description" content="Change the colours of any image in your browser: hue shift, tint, replace one colour with another, presets and sliders. Free, nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-image-color-changer.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico{display:inline-flex;width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-9px;margin-right:10px;box-shadow:0 8px 20px rgba(110,20,35,.25)}.app-ico svg{width:25px;height:25px}#out{max-width:100%;height:auto;border-radius:14px;border:1px solid var(--border,#E3DAD0);background:repeating-conic-gradient(#efe9e2 0% 25%,#fff 0% 50%) 0 0/22px 22px;cursor:crosshair}.swatches{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px}.swatches button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--border,#E3DAD0);background:var(--surface,#FFF8F3);color:inherit;font:inherit;font-weight:700;cursor:pointer}.swatches button[aria-pressed="true"]{background:#6E1423;color:#FFF8F3;border-color:#6E1423}.colorrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.colorrow input[type=color]{width:64px;height:48px;padding:2px;border:1px solid var(--border,#E3DAD0);border-radius:12px;background:var(--surface,#FFF8F3);cursor:pointer;flex:none}.colorrow .hex{font-weight:700;letter-spacing:.02em}@media(max-width:560px){#out{width:100%}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Image Color Changer","url":"https://example.com/tools/image-color-changer/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span>
+    <span class="sp"></span>
+    <button class="pill" id="shareTool" type="button">Share</button>
+    <button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button>
+    <a class="pill" href="/tools/">All tools</a>
+  </header>
+  <p class="eyebrow">Guru's free tool library</p>
+  <h1><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2s-.6-1.6-.6-2.4c0-1 .8-1.6 2-1.6H18a3 3 0 0 0 3-3c0-4.4-4-9-9-9Z"/><circle cx="7.5" cy="10.5" r=".8" fill="currentColor"/><circle cx="12" cy="7.5" r=".8" fill="currentColor"/><circle cx="16.5" cy="10.5" r=".8" fill="currentColor"/></svg></span>Image <span class="accent">Color Changer</span></h1>
+  <p class="sub">Recolour any picture: shift every hue, wash it with a tint, or replace one colour with another — a red car becomes blue, shading kept. Your data stays on your device: your image never leaves it, and is never uploaded, used, shared or sold.</p>
+  <div class="panel">
+    <div class="drop" id="imgDrop" tabindex="0" role="button" aria-label="Tap to choose an image"><b>Tap to choose an image</b><br>or drop it here, or paste. JPG, PNG, WebP and most phone photos work. It stays on your device.</div>
+    <input type="file" id="imgFile" accept="image/*" hidden>
+    <div id="work" hidden>
+      <div class="grid" style="margin-top:20px">
+        <div>
+          <div class="field"><label class="f">Preset look</label>
+            <div class="swatches" id="presets" role="group" aria-label="Preset looks">
+              <button type="button" data-preset="original" aria-pressed="true">Original</button>
+              <button type="button" data-preset="burgundy" aria-pressed="false">Burgundy tint</button>
+              <button type="button" data-preset="sunset" aria-pressed="false">Warm sunset</button>
+              <button type="button" data-preset="cool" aria-pressed="false">Cool blue</button>
+              <button type="button" data-preset="forest" aria-pressed="false">Forest</button>
+              <button type="button" data-preset="mono" aria-pressed="false">Mono</button>
+              <button type="button" data-preset="sepia" aria-pressed="false">Sepia</button>
+              <button type="button" data-preset="vivid" aria-pressed="false">Vivid pop</button>
+              <button type="button" data-preset="duotone" aria-pressed="false">Burgundy duotone</button>
+              <button type="button" data-preset="invert" aria-pressed="false">Invert</button>
+            </div>
+          </div>
+          <div class="field"><label class="f" for="hue">Hue shift <small id="hueVal"></small></label><input type="range" id="hue" min="-180" max="180" value="0"></div>
+          <div class="field"><label class="f" for="sat">Saturation <small id="satVal"></small></label><input type="range" id="sat" min="0" max="220" value="100"></div>
+          <div class="field"><label class="f" for="bright">Brightness <small id="brightVal"></small></label><input type="range" id="bright" min="40" max="160" value="100"></div>
+          <div class="field"><label class="f" for="contrast">Contrast <small id="contrastVal"></small></label><input type="range" id="contrast" min="40" max="180" value="100"></div>
+          <div class="field"><label class="f" for="tintColor">Tint colour</label>
+            <div class="colorrow"><input type="color" id="tintColor" value="#6e1423"><span class="hex" id="tintHex">#6E1423</span></div>
+          </div>
+          <div class="field"><label class="f" for="tintAmt">Tint strength <small id="tintVal"></small></label><input type="range" id="tintAmt" min="0" max="100" value="0"></div>
+          <div class="field"><label class="f">Replace one colour</label>
+            <p class="howto" style="margin:2px 0 8px">Tap the picture to pick the colour to change, or choose it here. Shading and shadows stay, only the colour swaps.</p>
+            <div class="colorrow"><input type="color" id="fromColor" value="#c0392b" aria-label="Colour to replace"><span class="hex" id="fromHex">#C0392B</span><span aria-hidden="true">→</span><input type="color" id="toColor" value="#2456a6" aria-label="New colour"><span class="hex" id="toHex">#2456A6</span></div>
+          </div>
+          <div class="field"><label class="f" for="tol">Replace tolerance <small id="tolVal"></small></label><input type="range" id="tol" min="0" max="100" value="0"></div>
+          <div class="field"><label class="f" for="format">Download format</label><select id="format"><option value="image/jpeg" selected>JPEG — smallest for photos</option><option value="image/png">PNG — lossless / transparency</option><option value="image/webp">WebP — small, modern browsers</option></select></div>
+          <div class="field"><label class="f" for="quality">Quality <small id="qualityVal"></small></label><input type="range" id="quality" min="40" max="100" value="90"></div>
+          <div class="stats">
+            <div class="stat"><small>Original</small><strong id="stOrig">—</strong></div>
+            <div class="stat"><small>Result</small><strong id="stDims">—</strong></div>
+          </div>
+          <div class="row">
+            <button class="btn" id="dlBtn" type="button">Download image</button>
+            <button class="btn ghost" id="holdBtn" type="button">Hold to see original</button>
+            <button class="btn ghost" id="resetBtn" type="button">Different image</button>
+          </div>
+          <div class="msg" id="imgMsg" aria-live="polite"></div>
+        </div>
+        <div class="preview">
+          <canvas id="out" width="800" height="600" aria-label="Recoloured image preview. Tap to pick a colour to replace."></canvas>
+          <p class="howto">Live preview. Tap the picture to pick a colour to replace. The download is full quality, not this smaller preview.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> recolouring happens only in this browser tab, on your device. Your image is never uploaded, used, shared or sold — not now, not later — and closing the tab removes it completely.</span></div>
+  <p class="howto">More image tools: <a href="/tools/image-filters/">Image Filters</a> · <a href="/tools/background-remover/">Background Remover</a> · <a href="/tools/crop-image/">Crop Image</a> · <a href="/tools/resize-image/">Resize Image</a> · <a href="/tools/image-compressor/">Image Compressor</a> · <a href="/tools/image-converter/">Image Converter</a> · <a href="/tools/">All tools</a></p>
+  <section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+  <footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var drop=$('imgDrop'),fileEl=$('imgFile'),msg=$('imgMsg'),canvas=$('out'),ctx=canvas.getContext('2d');
+var DROP_HTML=drop.innerHTML;
+var srcCanvas=document.createElement('canvas'),img=null,origName='image',preset='original',showOriginal=false;
+var PRESETS={
+ original:{hue:0,sat:100,bright:100,contrast:100,tint:'#6e1423',tintAmt:0},
+ burgundy:{hue:0,sat:85,bright:100,contrast:105,tint:'#6e1423',tintAmt:45},
+ sunset:{hue:-12,sat:135,bright:104,contrast:108,tint:'#e07a2f',tintAmt:35},
+ cool:{hue:8,sat:95,bright:101,contrast:104,tint:'#2456a6',tintAmt:35},
+ forest:{hue:25,sat:120,bright:99,contrast:106,tint:'#2e6b34',tintAmt:30},
+ mono:{hue:0,sat:0,bright:102,contrast:112,tint:'#6e1423',tintAmt:0},
+ sepia:{hue:0,sat:55,bright:104,contrast:100,tint:'#8a5a2b',tintAmt:55},
+ vivid:{hue:0,sat:165,bright:103,contrast:114,tint:'#6e1423',tintAmt:0},
+ duotone:{hue:0,sat:100,bright:100,contrast:100,tint:'#6e1423',tintAmt:0},
+ invert:{hue:0,sat:100,bright:100,contrast:100,tint:'#6e1423',tintAmt:0}
+};
+drop.addEventListener('click',function(){fileEl.click();});
+drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fileEl.click();}});
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){loadFiles(e.dataTransfer.files);});
+fileEl.addEventListener('change',function(){loadFiles(fileEl.files);});
+document.addEventListener('paste',function(e){var items=e.clipboardData&&e.clipboardData.items;if(!items)return;var fs=[];for(var i=0;i<items.length;i++)if(/^image\//.test(items[i].type))fs.push(items[i].getAsFile());if(fs.length)loadFiles(fs);});
+function toBitmap(f){return new Promise(function(res,rej){
+  if(window.createImageBitmap){createImageBitmap(f,{imageOrientation:'from-image'}).then(res).catch(function(){fb();});}else fb();
+  function fb(){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){res(im);};im.onerror=function(){URL.revokeObjectURL(u);rej(new Error('read'));};im.src=u;}
+});}
+function loadFiles(list){
+  var files=[].slice.call(list||[]).filter(function(f){return f&&/^image\//.test(f.type);});
+  if(!files.length){msg.textContent='That file is not an image. HEIC photos: convert first with the HEIC to JPG tool.';msg.className='msg err';return;}
+  var f=files[0];origName=(f.name||'image').replace(/\.[^.]+$/,'')||'image';
+  toBitmap(f).then(function(bmp){
+    img=bmp;
+    var scale=Math.min(1,4096/Math.max(img.width,img.height));
+    srcCanvas.width=Math.max(1,Math.round(img.width*scale));
+    srcCanvas.height=Math.max(1,Math.round(img.height*scale));
+    srcCanvas.getContext('2d').drawImage(img,0,0,srcCanvas.width,srcCanvas.height);
+    $('work').hidden=false;
+    drop.innerHTML='<b>'+f.name.replace(/[<>&"]/g,'')+'</b><br>Tap to choose a different image.';
+    render();
+    $('work').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }).catch(function(){msg.textContent='Could not read that image. Try a JPG or PNG — HEIC works best after the HEIC to JPG tool.';msg.className='msg err';});
+}
+function num(id){return parseFloat($(id).value);}
+function hexRgb(hex){var n=parseInt(hex.slice(1),16);return [n>>16&255,n>>8&255,n&255];}
+function rgbToHsl(r,g,b){r/=255;g/=255;b/=255;var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,h=0,s=0,d=mx-mn;
+  if(d){s=l>0.5?d/(2-mx-mn):d/(mx+mn);
+    if(mx===r)h=((g-b)/d+(g<b?6:0));else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60;}
+  return [h,s,l];}
+function hslToRgb(h,s,l){h=((h%360)+360)%360/360;var r,g,b;
+  if(!s){r=g=b=l;}else{var q=l<0.5?l*(1+s):l+s-l*s,p=2*l-q;
+    function f(t){if(t<0)t+=1;if(t>1)t-=1;if(t<1/6)return p+(q-p)*6*t;if(t<1/2)return q;if(t<2/3)return p+(q-p)*(2/3-t)*6;return p;}
+    r=f(h+1/3);g=f(h);b=f(h-1/3);}
+  return [r*255,g*255,b*255];}
+function labels(){
+  $('hueVal').textContent='— '+(num('hue')>0?'+':'')+num('hue')+'°';
+  $('satVal').textContent='— '+num('sat')+'%';
+  $('brightVal').textContent='— '+num('bright')+'%';
+  $('contrastVal').textContent='— '+num('contrast')+'%';
+  $('tintVal').textContent='— '+num('tintAmt')+'%';
+  $('tolVal').textContent='— '+(num('tol')===0?'off':num('tol')+'%');
+  $('qualityVal').textContent='— '+num('quality')+'%';
+  $('tintHex').textContent=$('tintColor').value.toUpperCase();
+  $('fromHex').textContent=$('fromColor').value.toUpperCase();
+  $('toHex').textContent=$('toColor').value.toUpperCase();
+}
+function render(){
+  labels();
+  if(!img)return;
+  var W=srcCanvas.width,H=srcCanvas.height;
+  canvas.width=W;canvas.height=H;
+  if(showOriginal){ctx.drawImage(srcCanvas,0,0);stats();return;}
+  ctx.filter='hue-rotate('+num('hue')+'deg) saturate('+num('sat')+'%) brightness('+num('bright')+'%) contrast('+num('contrast')+'%)';
+  ctx.drawImage(srcCanvas,0,0);
+  ctx.filter='none';
+  var tintAmt=num('tintAmt')/100,tol=num('tol');
+  if(tintAmt>0||tol>0||preset==='duotone'||preset==='invert'){
+    var data=ctx.getImageData(0,0,W,H),px=data.data;
+    var tint=hexRgb($('tintColor').value);
+    var from=hexRgb($('fromColor').value),to=hexRgb($('toColor').value);
+    var fromHsl=rgbToHsl(from[0],from[1],from[2]),toHsl=rgbToHsl(to[0],to[1],to[2]);
+    var tolDeg=tol*1.8;
+    for(var i=0;i<px.length;i+=4){
+      var r=px[i],g=px[i+1],b=px[i+2];
+      if(preset==='invert'){r=255-r;g=255-g;b=255-b;}
+      if(preset==='duotone'){
+        var lum=(0.2126*r+0.7152*g+0.0722*b)/255;
+        r=74+(250-74)*lum;g=14+(247-14)*lum;b=24+(242-24)*lum;
+        var mid=Math.sin(lum*Math.PI)*0.25;
+        r=r*(1-mid)+110*mid;g=g*(1-mid)+20*mid;b=b*(1-mid)+35*mid;
+      }
+      if(tol>0&&preset!=='duotone'){
+        var hsl=rgbToHsl(r,g,b);
+        var dh=Math.abs(hsl[0]-fromHsl[0]);if(dh>180)dh=360-dh;
+        var greySrc=fromHsl[1]<0.12,greyPx=hsl[1]<0.12;
+        var match=0;
+        if(greySrc&&greyPx){match=Math.max(0,1-Math.abs(hsl[2]-fromHsl[2])*3);}
+        else if(!greyPx&&!greySrc){match=Math.max(0,1-dh/Math.max(1,tolDeg));}
+        if(match>0){
+          var nrgb=hslToRgb(toHsl[0],Math.max(hsl[1],toHsl[1]*0.85),hsl[2]);
+          var k=Math.min(1,match*1.6);
+          r=r+(nrgb[0]-r)*k;g=g+(nrgb[1]-g)*k;b=b+(nrgb[2]-b)*k;
+        }
+      }
+      if(tintAmt>0){
+        var l2=(0.2126*r+0.7152*g+0.0722*b)/255;
+        var tr=tint[0]*(0.35+l2),tg=tint[1]*(0.35+l2),tb=tint[2]*(0.35+l2);
+        r=r+(Math.min(255,tr)-r)*tintAmt;g=g+(Math.min(255,tg)-g)*tintAmt;b=b+(Math.min(255,tb)-b)*tintAmt;
+      }
+      px[i]=r;px[i+1]=g;px[i+2]=b;
+    }
+    ctx.putImageData(data,0,0);
+  }
+  stats();
+  msg.textContent='';msg.className='msg';
+}
+function stats(){
+  $('stOrig').textContent=img.width+' × '+img.height+' px';
+  $('stDims').textContent=canvas.width+' × '+canvas.height+' px';
+}
+var timer=null;
+function queue(){clearTimeout(timer);timer=setTimeout(render,70);}
+document.querySelectorAll('#work input, #work select').forEach(function(el){
+  el.addEventListener('input',queue);el.addEventListener('change',queue);
+});
+$('presets').addEventListener('click',function(e){
+  var btn=e.target.closest('button[data-preset]');if(!btn)return;
+  preset=btn.getAttribute('data-preset');
+  document.querySelectorAll('#presets button').forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false');});
+  var p=PRESETS[preset];
+  $('hue').value=p.hue;$('sat').value=p.sat;$('bright').value=p.bright;$('contrast').value=p.contrast;
+  $('tintColor').value=p.tint;$('tintAmt').value=p.tintAmt;
+  render();
+});
+canvas.addEventListener('click',function(e){
+  if(!img)return;
+  var rect=canvas.getBoundingClientRect();
+  var x=Math.floor((e.clientX-rect.left)/rect.width*srcCanvas.width);
+  var y=Math.floor((e.clientY-rect.top)/rect.height*srcCanvas.height);
+  if(x<0||y<0||x>=srcCanvas.width||y>=srcCanvas.height)return;
+  var d=srcCanvas.getContext('2d').getImageData(x,y,1,1).data;
+  var hex='#'+[d[0],d[1],d[2]].map(function(v){return ('0'+v.toString(16)).slice(-2);}).join('');
+  $('fromColor').value=hex;
+  if(num('tol')===0)$('tol').value=35;
+  render();
+  msg.textContent='Picked '+hex.toUpperCase()+' to replace. Adjust tolerance if too much or too little changes.';
+  msg.className='msg ok';
+});
+var hold=$('holdBtn');
+['pointerdown','keydown'].forEach(function(ev){hold.addEventListener(ev,function(e){if(ev==='keydown'&&e.key!==' '&&e.key!=='Enter')return;showOriginal=true;render();});});
+['pointerup','pointerleave','pointercancel','keyup','blur'].forEach(function(ev){hold.addEventListener(ev,function(){if(showOriginal){showOriginal=false;render();}});});
+function downloadBlob(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  msg.textContent='Downloaded '+name+' ✓';msg.className='msg ok';}
+$('dlBtn').addEventListener('click',function(){
+  if(!img)return;
+  var fmt=$('format').value,q=num('quality')/100,out=canvas;
+  if(fmt==='image/jpeg'){
+    out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height;
+    var oc=out.getContext('2d');oc.fillStyle='#ffffff';oc.fillRect(0,0,out.width,out.height);oc.drawImage(canvas,0,0);
+  }
+  out.toBlob(function(blob){
+    if(!blob){msg.textContent='Download failed in this browser. Try PNG.';msg.className='msg err';return;}
+    var ext=fmt==='image/png'?'png':(fmt==='image/webp'?'webp':'jpg');
+    downloadBlob(blob,origName+'-recoloured.'+ext);
+  },fmt,q);
+});
+$('resetBtn').addEventListener('click',function(){
+  img=null;fileEl.value='';$('work').hidden=true;
+  drop.innerHTML=DROP_HTML;drop.scrollIntoView({behavior:'smooth',block:'center'});
+});
+labels();
+})();
+</script>
+</body>
+</html>

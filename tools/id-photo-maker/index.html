@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ID Photo Maker · example.com</title>
+<meta name="description" content="Free ID photo maker by Guru: school, office and online-form ID sizes, background colours, name strip and a 4x6 print sheet. Photo never uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/id-photo-maker/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="ID Photo Maker — Guru's free tools">
+<meta property="og:description" content="Free ID photo maker by Guru: school, office and online-form ID sizes, background colours, name strip and a 4x6 print sheet. Photo never uploaded.">
+<meta property="og:url" content="https://example.com/tools/id-photo-maker/">
+<meta property="og:image" content="https://example.com/assets/og-id-photo-maker.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="ID Photo Maker on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ID Photo Maker — Guru's free tools">
+<meta name="twitter:description" content="Free ID photo maker by Guru: school, office and online-form ID sizes, background colours, name strip and a 4x6 print sheet. Photo never uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-id-photo-maker.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}
+.result{margin-top:16px;background:var(--tint,#EFE7DD);border:1.5px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+.result .big{font-size:clamp(2rem,8vw,3.2rem);font-weight:900;color:var(--burg);line-height:1.05;overflow-wrap:anywhere}
+.result p{margin:8px 0 0;color:var(--muted);font-weight:650}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px;margin-top:14px}
+.stat{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.25rem;color:var(--burg);overflow-wrap:anywhere}.stat span{color:var(--muted);font-size:.9rem;font-weight:650}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+.bar{display:flex;height:22px;border-radius:999px;overflow:hidden;border:1.5px solid var(--line);margin-top:14px;background:var(--surface)}
+.bar i{display:block;height:100%}.bar .p{background:var(--burg)}.bar .i{background:#C9A227}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+.tblwrap{overflow-x:auto;margin-top:12px}canvas.preview{max-width:min(100%,420px);height:auto;display:block;margin:12px auto;border-radius:16px;border:1.5px solid var(--line);background:#fff}
+.menuprev{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.menuprev h2{margin:0;text-align:center}.menuprev .tag{text-align:center;color:var(--muted);margin:4px 0 10px}
+.menuprev h3{color:var(--burg);margin:16px 0 6px;border-bottom:2px solid var(--line);padding-bottom:4px}
+.mi{display:flex;gap:10px;justify-content:space-between;padding:6px 0}.mi small{display:block;color:var(--muted)}.mi b{white-space:nowrap}
+.drop{border:2px dashed var(--line);border-radius:18px;padding:26px 16px;text-align:center;cursor:pointer;background:var(--surface)}
+.drop.over{border-color:var(--burg)}input[type=range]{width:100%;min-height:44px}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}.sw{width:48px;height:48px;border-radius:12px;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed=true]{outline:3px solid var(--burg);outline-offset:2px}
+@media(max-width:640px){.row .btn{flex:1 1 100%}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ID Photo Maker","url":"https://example.com/tools/id-photo-maker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.4"/><path d="M5.5 17c.6-2 1.9-3 3.5-3s2.9 1 3.5 3M15.5 10h3M15.5 14h3"/></svg></span>ID Photo <span class="accent">Maker</span></h1>
+<p class="sub">School, office, gym or online-form ID photo in the exact size, with background colours and a print sheet — made on your device.</p>
+<div class="panel">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a photo"><b>Tap to choose your photo</b><br>or drag &amp; drop, or paste. It never leaves your device.</div>
+<input type="file" id="file" accept="image/*" hidden>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div id="work" hidden><div class="grid2">
+<div class="field"><label class="f" for="size">ID size</label><select id="size">
+<option value="35x45">ID card / EU — 35 × 45 mm</option>
+<option value="30x40">30 × 40 mm</option>
+<option value="40x50">40 × 50 mm</option>
+<option value="45x35">Landscape ID — 45 × 35 mm</option>
+<option value="25x25">1 × 1 inch — 25 × 25 mm</option>
+<option value="51x51">2 × 2 inch — 51 × 51 mm</option>
+<option value="50x70">Canada style — 50 × 70 mm</option>
+<option value="600x600px">Square profile — 600 × 600 px</option>
+<option value="413x531px">Online form — 413 × 531 px</option>
+<option value="custom">Custom mm…</option></select></div>
+<div class="field" id="customField" hidden><label class="f">Custom width × height (mm)</label><div class="row"><input type="number" id="cw" value="35" min="10" max="100" inputmode="numeric" aria-label="Custom width mm"><input type="number" id="ch" value="45" min="10" max="100" inputmode="numeric" aria-label="Custom height mm"></div></div>
+<div class="field"><label class="f" for="fit">Fit</label><select id="fit"><option value="fill">Fill the frame (crop edges)</option><option value="fit">Whole photo with background</option></select></div>
+<div class="field"><label class="f" for="caption">Name strip (optional)</label><input type="text" id="caption" placeholder="e.g. Alex Example"></div>
+</div>
+<div class="field" style="margin-top:10px"><label class="f">Background colour (shows in “whole photo” fit and around the print sheet)</label>
+<div class="swatches" id="swatches"></div></div>
+<div class="grid2" style="margin-top:6px">
+<div class="field"><label class="f" for="zoom">Zoom <span id="zoomVal"></span></label><input type="range" id="zoom" min="100" max="300" value="100"></div>
+<div class="field"><label class="f" for="posY">Move up / down</label><input type="range" id="posY" min="0" max="100" value="35"></div>
+<div class="field"><label class="f" for="posX">Move left / right</label><input type="range" id="posX" min="0" max="100" value="50"></div>
+<div class="field"><label class="f" for="bright">Brightness</label><input type="range" id="bright" min="60" max="140" value="100"></div>
+</div>
+<canvas id="out" class="preview" width="413" height="531" aria-label="ID photo preview"></canvas>
+<p class="howto" id="stats" style="text-align:center"></p>
+<div class="row"><button class="btn" id="dlJpg" type="button">Download JPG</button><button class="btn ghost" id="dlPng" type="button">Download PNG</button><button class="btn ghost" id="dlSheet" type="button">4×6 print sheet</button></div>
+</div>
+<p class="howto" style="text-align:left">Different from the <a href="/tools/passport-photo/">Passport Photo</a> tool: this one is for school, office, gym and online-form ID photos, with more sizes, background colours and a name strip. Official documents have strict rules — always check the exact size and background your organisation asks for.</p></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything stays on your device and is processed only in this browser tab. It is never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More image tools: <a href="/tools/passport-photo/">Passport Photo</a> · <a href="/tools/background-remover/">Background Remover</a> · <a href="/tools/crop-image/">Crop Image</a> · <a href="/tools/image-compressor/">Image Compressor</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>(function(){'use strict';var $=function(id){return document.getElementById(id)};var img=null,bg='#ffffff';
+var BGS=[['#ffffff','White'],['#dbeafe','Light blue'],['#e5e7eb','Light grey'],['#fee2e2','Light red'],['#b91c1c','Red'],['#6E1423','Burgundy'],['#FAF7F2','Ivory']];
+BGS.forEach(function(b,i){var btn=document.createElement('button');btn.type='button';btn.className='sw';btn.style.background=b[0];btn.title=b[1];btn.setAttribute('aria-label',b[1]+' background');btn.setAttribute('aria-pressed',i===0?'true':'false');
+btn.addEventListener('click',function(){bg=b[0];document.querySelectorAll('.sw').forEach(function(s){s.setAttribute('aria-pressed','false')});btn.setAttribute('aria-pressed','true');render()});$('swatches').appendChild(btn)});
+var drop=$('drop'),fileEl=$('file');
+drop.addEventListener('click',function(){fileEl.click()});
+drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fileEl.click()}});
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over')})});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over')})});
+drop.addEventListener('drop',function(e){load(e.dataTransfer.files)});
+fileEl.addEventListener('change',function(){load(fileEl.files)});
+document.addEventListener('paste',function(e){var items=e.clipboardData&&e.clipboardData.items;if(!items)return;for(var i=0;i<items.length;i++)if(/^image\//.test(items[i].type)){load([items[i].getAsFile()]);break}});
+function load(list){var f=list&&list[0];if(!f||!/^image\//.test(f.type)){$('msg').textContent='That is not an image. HEIC photos: convert first with the HEIC to JPG tool.';$('msg').className='msg err';return}
+function done(bmp){img=bmp;$('work').hidden=false;$('msg').textContent='';drop.innerHTML='<b>'+f.name.replace(/[<>&"]/g,'')+'</b><br>Tap to choose a different photo.';render();$('work').scrollIntoView({behavior:'smooth',block:'nearest'})}
+if(window.createImageBitmap)createImageBitmap(f,{imageOrientation:'from-image'}).then(done).catch(function(){fb()});else fb();
+function fb(){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){done(im)};im.onerror=function(){$('msg').textContent='Could not read that image. Try a JPG or PNG.';$('msg').className='msg err'};im.src=u}}
+function dims(){var v=$('size').value;if(v==='custom')return{w:Math.round((parseFloat($('cw').value)||35)/25.4*300),h:Math.round((parseFloat($('ch').value)||45)/25.4*300)};
+if(/px$/.test(v)){var p=v.replace('px','').split('x');return{w:+p[0],h:+p[1]}}
+var q=v.split('x');return{w:Math.round(+q[0]/25.4*300),h:Math.round(+q[1]/25.4*300)}}
+function drawTo(canvas,sheet){var d=dims(),cap=$('caption').value.trim(),capH=cap?Math.round(d.h*0.14):0;
+if(sheet){canvas.width=1800;canvas.height=1200}else{canvas.width=d.w;canvas.height=d.h+capH}
+var c=canvas.getContext('2d');c.fillStyle=bg;c.fillRect(0,0,canvas.width,canvas.height);
+function one(x,y){c.save();c.beginPath();c.rect(x,y,d.w,d.h);c.clip();c.fillStyle=bg;c.fillRect(x,y,d.w,d.h);
+c.filter='brightness('+$('bright').value+'%)';c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+var zoom=$('zoom').value/100,px=$('posX').value/100,py=$('posY').value/100;
+if($('fit').value==='fit'){var s=Math.min(d.w/img.width,d.h/img.height)*zoom,w=img.width*s,h=img.height*s;
+c.drawImage(img,x+(d.w-w)*px,y+(d.h-h)*py,w,h)}
+else{var aspect=d.w/d.h,sw,sh;if(img.width/img.height>aspect){sh=img.height;sw=sh*aspect}else{sw=img.width;sh=sw/aspect}
+sw/=zoom;sh/=zoom;c.drawImage(img,(img.width-sw)*px,(img.height-sh)*py,sw,sh,x,y,d.w,d.h)}
+c.filter='none';c.restore();
+if(cap){c.fillStyle='#ffffff';c.fillRect(x,y+d.h,d.w,capH);c.fillStyle='#1a1714';c.textAlign='center';c.textBaseline='middle';
+c.font='700 '+Math.max(14,capH*0.5)+'px system-ui,Arial';c.fillText(cap.slice(0,40),x+d.w/2,y+d.h+capH/2,d.w*0.94)}
+c.strokeStyle='#cccccc';c.lineWidth=2;c.strokeRect(x+1,y+1,d.w-2,d.h+capH-2)}
+if(sheet){var cols=Math.max(1,Math.floor((1800-40)/(d.w+24))),rows=Math.max(1,Math.floor((1200-40)/(d.h+capH+24)));
+for(var r=0;r<rows;r++)for(var col=0;col<cols;col++)one(20+col*(d.w+24),20+r*(d.h+capH+24));
+return cols*rows+' copies on a 4×6 in sheet'}
+one(0,0);return d.w+' × '+(d.h+capH)+' px at 300 dpi'}
+function render(){if(!img)return;$('customField').hidden=$('size').value!=='custom';$('zoomVal').textContent='— '+$('zoom').value+'%';$('stats').textContent=drawTo($('out'),false)}
+['size','cw','ch','fit','caption','zoom','posX','posY','bright'].forEach(function(id){$(id).addEventListener('input',render);$(id).addEventListener('change',render)});
+function dl(sheet,type,name){if(!img)return;var c=document.createElement('canvas');drawTo(c,sheet);
+c.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)},type,0.95)}
+$('dlJpg').addEventListener('click',function(){dl(false,'image/jpeg','id-photo.jpg')});
+$('dlPng').addEventListener('click',function(){dl(false,'image/png','id-photo.png')});
+$('dlSheet').addEventListener('click',function(){dl(true,'image/jpeg','id-photo-sheet-4x6.jpg')});
+})();</script>
+</body></html>

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Document Merger · example.com</title>
+<meta name="description" content="Free document merger by Guru: combine PDFs, Word documents, text, Markdown, HTML and images into one PDF in your browser. Nothing uploaded, no sign-up.">
+<meta name="author" content="Gurkiratsingh Sarna">
+<link rel="canonical" href="https://example.com/tools/document-merger/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Document Merger — Guru's free tools">
+<meta property="og:description" content="Combine PDFs, Word, text and images into one PDF. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/document-merger/">
+<meta property="og:image" content="https://example.com/assets/og-document-merger.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Document Merger on example.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Document Merger — Guru's free tools">
+<meta name="twitter:description" content="Combine PDFs, Word, text and images into one PDF. Free, no sign-up, nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-document-merger.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Document Merger","url":"https://example.com/tools/document-merger/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+<style>
+.app-ico{display:inline-flex;width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-9px;margin-right:10px;box-shadow:0 8px 20px rgba(110,20,35,.28)}
+.app-ico svg{width:25px;height:25px}
+.bar{height:12px;border-radius:999px;background:var(--tint);border:1.5px solid var(--line);overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6E1423,#8E1B30);border-radius:999px;transition:width .25s ease}
+.flist{list-style:none;margin:16px 0 4px;padding:0;display:grid;gap:10px}
+.flist li{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--card,#fff);min-width:0}
+.flist .fn{flex:1;min-width:0}
+.flist .fn b{display:block;overflow-wrap:anywhere}
+.flist .fn span{opacity:.75;font-size:.9em}
+.flist .ord{display:flex;gap:6px;flex:none}
+.flist .ord button{min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:inherit;font-size:17px;cursor:pointer}
+.flist .ord button:disabled{opacity:.35;cursor:default}
+@media(max-width:560px){.flist li{flex-wrap:wrap}.flist .fn{flex-basis:100%}.flist .ord{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span>
+    <span class="sp"></span>
+    <button class="pill" id="shareTool" type="button">Share</button>
+    <button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button>
+    <a class="pill" href="/tools/">All tools</a>
+  </header>
+  <p class="eyebrow">Guru's free tool library</p>
+  <h1><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M12 12v6M9 15h6"/></svg></span>Document <span class="accent">Merger</span></h1>
+  <p class="sub">Different kinds of documents, one finished PDF. Mix PDFs, Word files, text, Markdown, HTML and images, reorder them, and merge — handy for applications and assignments. Your data stays on your device: nothing is uploaded, used, shared or sold.</p>
+  <div class="panel">
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Tap to choose documents">
+      <b>Tap to choose documents</b><br>or drop them here. PDFs, Word (.docx), text, Markdown, HTML and images — merged into one PDF, in the order shown.
+    </div>
+    <input type="file" id="fileInput" accept=".pdf,.docx,.txt,.md,.html,.htm,.png,.jpg,.jpeg,.webp,.gif,application/pdf,image/*,text/plain" multiple hidden>
+    <div id="work" hidden>
+      <ul class="flist" id="flist"></ul>
+      <div class="field" style="margin-top:16px"><label class="f" for="outNameInput">Name for the finished file</label><input id="outNameInput" type="text" value="merged-documents" autocomplete="off"></div>
+      <div class="stats"><div class="stat"><small>Documents</small><strong id="stFiles">—</strong></div><div class="stat"><small>Total size</small><strong id="stTotal">—</strong></div><div class="stat"><small>Merged pages</small><strong id="stPages">—</strong></div><div class="stat"><small>Merged size</small><strong id="stNew">—</strong></div></div>
+      <div class="bar" id="barWrap" hidden><i id="barFill"></i></div>
+      <div class="row">
+        <button class="btn" id="goBtn" type="button">Merge documents</button>
+        <button class="btn ghost" id="dlBtn" type="button" disabled>Download merged PDF</button>
+        <button class="btn ghost" id="clearBtn" type="button">Clear all</button>
+      </div>
+      <div class="msg" id="msg" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything happens only in this browser tab, on your device. Your files are never uploaded, used, shared or sold — not now, not later — and closing the tab removes them completely.</span></div>
+  <p class="howto"><b>Good to know:</b> PDF pages and images keep their look. Word, text, Markdown and HTML files are merged by their words in a clean layout — fancy Word formatting, tables and fonts are simplified, so check the result before sending it somewhere important. Password-protected PDFs cannot be opened here.</p>
+  <p class="howto">More from the library: <a href="/tools/pdf-merger/">PDF Merger</a> · <a href="/tools/file-converter/">File Converter</a> · <a href="/tools/zip-compressor/">Elephant Zip Compressor</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+  <footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>(function(){'use strict';
+function $(id){return document.getElementById(id)}
+var items=[],nextId=1,outBlob=null,outName='',busy=false;
+function say(t,cls){var m=$('msg');m.textContent=t;m.className='msg '+(cls||'');}
+function progress(p){$('barWrap').hidden=false;$('barFill').style.width=Math.round(p*100)+'%';}
+function render(){
+  var ul=$('flist');ul.innerHTML='';
+  items.forEach(function(it,i){
+    var li=document.createElement('li');
+    var fn=document.createElement('div');fn.className='fn';
+    var b=document.createElement('b');b.textContent=(i+1)+'. '+it.file.name;
+    var s=document.createElement('span');s.textContent=GPTools.fmtBytes(it.file.size)+(it.note?' · '+it.note:'');
+    fn.appendChild(b);fn.appendChild(s);li.appendChild(fn);
+    var ord=document.createElement('div');ord.className='ord';
+    [['↑','Move up',i===0,function(){swap(i,i-1)}],['↓','Move down',i===items.length-1,function(){swap(i,i+1)}],['✕','Remove',false,function(){items.splice(i,1);changed();}]].forEach(function(cfg){
+      var btn=document.createElement('button');btn.type='button';btn.textContent=cfg[0];btn.setAttribute('aria-label',cfg[1]+' '+it.file.name);btn.disabled=cfg[2];
+      btn.addEventListener('click',cfg[3]);ord.appendChild(btn);
+    });
+    li.appendChild(ord);ul.appendChild(li);
+  });
+  $('work').hidden=items.length===0;
+  var total=items.reduce(function(a,it){return a+it.file.size},0);
+  if($('stFiles'))$('stFiles').textContent=items.length;
+  if($('stTotal'))$('stTotal').textContent=items.length?GPTools.fmtBytes(total):'—';
+}
+function swap(a,b){var t=items[a];items[a]=items[b];items[b]=t;changed();}
+function changed(){outBlob=null;$('dlBtn').disabled=true;$('barWrap').hidden=true;render();}
+function wireDrop(dropId,inputId,acceptFn){
+  var drop=$(dropId),input=$(inputId);
+  drop.addEventListener('click',function(){input.click();});
+  drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click();}});
+  ['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+  ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+  drop.addEventListener('drop',function(e){addFiles(e.dataTransfer.files,acceptFn);});
+  input.addEventListener('change',function(){addFiles(input.files,acceptFn);input.value='';});
+}
+function addFiles(list,acceptFn){
+  var added=0,rejected=[];
+  Array.prototype.forEach.call(list||[],function(f){
+    if(acceptFn&&!acceptFn(f)){rejected.push(f.name);return;}
+    items.push({id:nextId++,file:f});added++;
+  });
+  changed();
+  if(rejected.length)say('Skipped (not supported here): '+rejected.join(', '),'err');
+  else if(added)say(added+' file'+(added===1?'':'s')+' added. Reorder with ↑ ↓ if you need, then tap the button below.','');
+}
+function download(){
+  if(!outBlob)return;
+  var a=document.createElement('a');a.href=URL.createObjectURL(outBlob);a.download=outName;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  say('Downloaded '+outName+' ✓','ok');
+}
+function cleanName(v,fallback,ext){
+  v=String(v||'').trim().replace(/[\\/:*?"<>|]+/g,'-').replace(/\.[a-z0-9]+$/i,'');
+  return (v||fallback)+ext;
+}
+var libPromise=null;
+function loadPdfLib(){
+  if(window.PDFLib)return Promise.resolve();
+  if(!libPromise)libPromise=new Promise(function(res,rej){
+    var s=document.createElement('script');s.src='/tools/pdf-lib.min.js?v=20261218a';
+    s.onload=res;s.onerror=function(){libPromise=null;rej(new Error('Could not load the PDF engine. Check your connection and try again.'));};
+    document.head.appendChild(s);
+  });
+  return libPromise;
+}
+
+var OK=/\.(pdf|docx|txt|md|html|htm|png|jpe?g|webp|gif)$/i;
+wireDrop('drop','fileInput',function(f){return OK.test(f.name);});
+$('clearBtn').addEventListener('click',function(){items=[];changed();say('Cleared.','');});
+$('dlBtn').addEventListener('click',download);
+function sanitize(t){
+  return String(t).replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\u2026/g,'...').replace(/[^\x09\x0A\x0D\x20-\xFF]/g,'?');
+}
+function stripHtml(t){
+  var d=new DOMParser().parseFromString(t,'text/html');
+  d.querySelectorAll('script,style').forEach(function(n){n.remove();});
+  return (d.body?d.body.innerText||d.body.textContent:'')||'';
+}
+function stripMd(t){
+  return t.replace(/^#{1,6}\s+/gm,'').replace(/\*\*([^*]+)\*\*/g,'$1').replace(/\*([^*]+)\*/g,'$1')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/^>\s?/gm,'').replace(/`([^`]+)`/g,'$1');
+}
+async function inflateRaw(bytes){
+  var ds=new DecompressionStream('deflate-raw');
+  var stream=new Blob([bytes]).stream().pipeThrough(ds);
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+async function docxText(file){
+  var buf=new Uint8Array(await file.arrayBuffer());
+  var dv=new DataView(buf.buffer,buf.byteOffset,buf.byteLength);
+  // find End of Central Directory
+  var eocd=-1;
+  for(var i=buf.length-22;i>=Math.max(0,buf.length-66000);i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;}}
+  if(eocd<0)throw new Error('"'+file.name+'" does not look like a Word .docx file.');
+  var count=dv.getUint16(eocd+10,true),off=dv.getUint32(eocd+16,true),xml=null;
+  for(var n=0;n<count;n++){
+    if(dv.getUint32(off,true)!==0x02014b50)break;
+    var method=dv.getUint16(off+10,true),csize=dv.getUint32(off+20,true);
+    var nlen=dv.getUint16(off+28,true),elen=dv.getUint16(off+30,true),clen=dv.getUint16(off+32,true);
+    var lho=dv.getUint32(off+42,true);
+    var name=new TextDecoder().decode(buf.subarray(off+46,off+46+nlen));
+    if(name==='word/document.xml'){
+      var lnlen=dv.getUint16(lho+26,true),lelen=dv.getUint16(lho+28,true);
+      var start=lho+30+lnlen+lelen,comp=buf.subarray(start,start+csize);
+      var raw=method===0?comp:await inflateRaw(comp);
+      xml=new TextDecoder().decode(raw);break;
+    }
+    off+=46+nlen+elen+clen;
+  }
+  if(!xml)throw new Error('Could not read the words inside "'+file.name+'".');
+  return xml.replace(/<w:tab[^>]*\/>/g,'\t').replace(/<\/w:p>/g,'\n')
+    .replace(/<[^>]+>/g,'')
+    .replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&')
+    .replace(/\n{3,}/g,'\n\n');
+}
+async function imagePngBytes(file){
+  var bmp=await createImageBitmap(file);
+  var c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;
+  c.getContext('2d').drawImage(bmp,0,0);if(bmp.close)bmp.close();
+  var blob=await new Promise(function(r){c.toBlob(r,'image/png');});
+  return {bytes:new Uint8Array(await blob.arrayBuffer()),w:c.width,h:c.height};
+}
+$('goBtn').addEventListener('click',async function(){
+  if(busy||items.length<2){if(items.length<2)say('Add at least two documents to merge.','err');return;}
+  busy=true;$('goBtn').disabled=true;$('dlBtn').disabled=true;progress(0.03);say('Loading the PDF engine…','');
+  try{
+    await loadPdfLib();
+    var out=await PDFLib.PDFDocument.create();
+    var font=await out.embedFont(PDFLib.StandardFonts.Helvetica);
+    var bold=await out.embedFont(PDFLib.StandardFonts.HelveticaBold);
+    var W=612,H=792,M=54;
+    function textPages(title,text){
+      var lines=[];
+      sanitize(text).split(/\r?\n/).forEach(function(para){
+        if(!para.trim()){lines.push('');return;}
+        var words=para.split(/\s+/),line='';
+        words.forEach(function(w){
+          var trial=line?line+' '+w:w;
+          if(font.widthOfTextAtSize(trial,11)>W-2*M&&line){lines.push(line);line=w;}
+          else line=trial;
+        });
+        if(line)lines.push(line);
+      });
+      var page=null,y=0;
+      function newPage(first){
+        page=out.addPage([W,H]);y=H-M;
+        if(first){page.drawText(sanitize(title).slice(0,90),{x:M,y:y,size:15,font:bold,color:PDFLib.rgb(0.43,0.08,0.14)});y-=28;}
+      }
+      newPage(true);
+      lines.forEach(function(line){
+        if(y<M+14)newPage(false);
+        if(line)page.drawText(line,{x:M,y:y,size:11,font:font,color:PDFLib.rgb(0.1,0.09,0.08)});
+        y-=15;
+      });
+    }
+    for(var i=0;i<items.length;i++){
+      var f=items[i].file,ext=(f.name.split('.').pop()||'').toLowerCase();
+      say('Merging '+(i+1)+' of '+items.length+': '+f.name,'');
+      if(ext==='pdf'){
+        var src;
+        try{src=await PDFLib.PDFDocument.load(new Uint8Array(await f.arrayBuffer()));}
+        catch(e){
+          if(/encrypt/i.test(String(e&&e.message)))throw new Error('"'+f.name+'" is password-protected. Remove its password, then try again.');
+          throw new Error('Could not open "'+f.name+'". It may be damaged.');
+        }
+        (await out.copyPages(src,src.getPageIndices())).forEach(function(p){out.addPage(p);});
+        items[i].note=src.getPageCount()+' page'+(src.getPageCount()===1?'':'s');
+      }else if(/^(png|jpe?g|webp|gif)$/.test(ext)){
+        var img,w,h;
+        if(ext==='jpg'||ext==='jpeg'){img=await out.embedJpg(new Uint8Array(await f.arrayBuffer()));w=img.width;h=img.height;}
+        else if(ext==='png'){img=await out.embedPng(new Uint8Array(await f.arrayBuffer()));w=img.width;h=img.height;}
+        else{var conv=await imagePngBytes(f);img=await out.embedPng(conv.bytes);w=conv.w;h=conv.h;}
+        var landscape=w>h,pw=landscape?H:W,ph=landscape?W:H;
+        var scale=Math.min((pw-2*M)/w,(ph-2*M)/h);
+        var page=out.addPage([pw,ph]);
+        page.drawImage(img,{x:(pw-w*scale)/2,y:(ph-h*scale)/2,width:w*scale,height:h*scale});
+        items[i].note='image page';
+      }else{
+        var text;
+        if(ext==='docx')text=await docxText(f);
+        else{var raw=await f.text();text=ext==='html'||ext==='htm'?stripHtml(raw):ext==='md'?stripMd(raw):raw;}
+        if(!text.trim())throw new Error('No readable words found in "'+f.name+'".');
+        textPages(f.name.replace(/\.[^.]+$/,''),text);
+        items[i].note='words';
+      }
+      progress(0.05+0.9*(i+1)/items.length);render();
+      await new Promise(function(r){setTimeout(r,0);});
+    }
+    var bytes=await out.save({useObjectStreams:true});
+    outBlob=new Blob([bytes],{type:'application/pdf'});
+    outName=cleanName($('outNameInput').value,'merged-documents','.pdf');
+    $('stPages').textContent=out.getPageCount();$('stNew').textContent=GPTools.fmtBytes(outBlob.size);
+    progress(1);$('dlBtn').disabled=false;
+    say('Done — '+items.length+' documents merged into one '+out.getPageCount()+'-page PDF. Download it below.','ok');
+  }catch(e){say(e&&e.message?e.message:'Something went wrong merging those documents.','err');$('barWrap').hidden=true;}
+  busy=false;$('goBtn').disabled=false;
+});
+})();
+</script>
+</body>
+</html>

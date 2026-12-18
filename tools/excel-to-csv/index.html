@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Excel to CSV · example.com</title>
+<meta name="description" content="Free Excel to CSV converter by Guru: save any sheet of an .xlsx file as CSV, or every sheet as a ZIP of CSVs. Nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna">
+<link rel="canonical" href="https://example.com/tools/excel-to-csv/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Excel to CSV — Guru's free tools">
+<meta property="og:description" content="Free Excel to CSV converter by Guru: save any sheet of an .xlsx file as CSV, or every sheet as a ZIP of CSVs. Nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/excel-to-csv/">
+<meta property="og:image" content="https://example.com/assets/og-excel-to-csv.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Excel to CSV on example.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Excel to CSV — Guru's free tools">
+<meta name="twitter:description" content="Free Excel to CSV converter by Guru: save any sheet of an .xlsx file as CSV, or every sheet as a ZIP of CSVs. Nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-excel-to-csv.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Excel to CSV","url":"https://example.com/tools/excel-to-csv/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+<style>.app-ico{display:inline-flex;width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-9px;margin-right:10px;box-shadow:0 8px 20px rgba(110,20,35,.28)}.app-ico svg{width:25px;height:25px}
+.gp-prev-table{border-collapse:collapse;min-width:100%;font-size:.92rem;background:var(--paper)}
+.gp-prev-table th,.gp-prev-table td{border:1px solid var(--line);padding:8px 10px;text-align:left;white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis}
+.gp-prev-table th{background:var(--burg);color:#FFF8F3}
+.gp-prev-note{color:var(--muted);font-size:.9rem}
+.checkrow{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 14px}
+.checkrow label{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;cursor:pointer}
+.checkrow input{width:22px;height:22px;accent-color:var(--burg)}
+.outbox{width:100%;min-height:220px;white-space:pre-wrap;overflow-wrap:anywhere}
+#preview{margin:14px 0}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span>
+    <span class="sp"></span>
+    <button class="pill" id="shareTool" type="button">Share</button>
+    <button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button>
+    <a class="pill" href="/tools/">All tools</a>
+  </header>
+  <p class="eyebrow">Guru's free tool library</p>
+  <h1><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16M15.5 4v16"/></svg></span>Excel to <span class="accent">CSV</span></h1>
+  <p class="sub">Pull one sheet out of Excel as a plain CSV, or take every sheet at once in a ZIP. Your file stays on your device.</p>
+  <div class="panel">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Tap to choose an Excel file"><b>Tap to choose an Excel file (.xlsx)</b><br>or drop it here. It stays on your device.</div>
+<input type="file" id="dropInput" accept=".xlsx,.xlsm,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+<div id="work" hidden>
+<div class="stats"><div class="stat"><small>File</small><strong id="stFile">—</strong></div><div class="stat"><small>Sheets</small><strong id="stSheets">—</strong></div><div class="stat"><small>Rows</small><strong id="stRows">—</strong></div></div>
+<div class="field"><label class="f" for="sheetSel">Sheet</label><select id="sheetSel"></select></div>
+<div class="field"><label class="f" for="delim">Separator</label><select id="delim"><option value=",">Comma (standard CSV)</option><option value=";">Semicolon (some European Excel)</option><option value="\t">Tab (TSV)</option></select></div>
+<div id="preview"></div>
+<div class="row"><button class="btn" id="dlBtn" type="button">Download CSV</button><button class="btn ghost" id="zipBtn" type="button">All sheets as ZIP</button><button class="btn ghost" id="clearBtn" type="button">Clear</button></div>
+<div class="msg" id="msg" aria-live="polite"></div></div>
+  </div>
+  <div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything happens only in this browser tab, on your device. Your files are never uploaded, used, shared or sold — not now, not later — and closing the tab removes them completely.</span></div>
+  <p class="howto"><b>Good to know:</b> CSV holds one sheet and plain values only — formatting, colours and formulas do not travel; formulas show their last saved result. Dates are written as YYYY-MM-DD so they sort properly everywhere.</p>
+  <p class="howto">More from the library: <a href="/tools/csv-to-excel/">CSV to Excel</a> · <a href="/tools/excel-to-pdf/">Excel to PDF</a> · <a href="/tools/csv-json/">CSV ⇄ JSON</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+  <footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script src="/tools/pdf-common.js?v=20261219a"></script>
+<script src="/tools/office-common.js?v=20261219a"></script>
+<script>(function(){'use strict';
+function $(id){return document.getElementById(id);}
+function say(t,cls){var m=$('msg');if(m){m.textContent=t;m.className='msg '+(cls||'');}}
+function fail(e){say(e&&e.message?e.message:'Something went wrong. Try again.','err');}
+var file=null,data=null;
+function sheet(){return data.sheets[+$('sheetSel').value||0];}
+function delim(){var v=$('delim').value;return v==='\\t'?'\t':v;}
+function ext(){return delim()==='\t'?'.tsv':'.csv';}
+GPPdf.wireDrop($('drop'),$('dropInput'),async function(list){
+ var f=list&&list[0];if(!f)return;
+ if(!/\.xls[xm]$/i.test(f.name)){say('Choose a modern Excel file (.xlsx). Old .xls files cannot be opened here.','err');return;}
+ file=f;say('Reading the spreadsheet…','');
+ try{
+  data=await GPOffice.parseXlsx(f);
+  $('work').hidden=false;$('stFile').textContent=f.name;$('stSheets').textContent=data.sheets.length;
+  var sel=$('sheetSel');sel.innerHTML='';
+  data.sheets.forEach(function(s,i){var o=document.createElement('option');o.value=i;o.textContent=s.name+' ('+s.rows.length+' rows)';sel.appendChild(o);});
+  $('stRows').textContent=sheet().rows.length;
+  $('preview').innerHTML=GPOffice.previewTable(sheet().rows);
+  say('Ready: '+f.name,'');
+ }catch(e){fail(e);}
+});
+$('sheetSel').addEventListener('change',function(){$('stRows').textContent=sheet().rows.length;$('preview').innerHTML=GPOffice.previewTable(sheet().rows);});
+$('dlBtn').addEventListener('click',function(){
+ if(!data)return;
+ var blob=new Blob(['\ufeff'+GPOffice.toCsv(sheet().rows,delim())],{type:'text/csv;charset=utf-8'});
+ GPPdf.downloadBlob(blob,GPOffice.baseName(file.name)+'-'+sheet().name.replace(/[^a-z0-9_-]+/gi,'-')+ext());
+ say('Downloaded ✓','ok');
+});
+$('zipBtn').addEventListener('click',function(){
+ if(!data)return;var enc=new TextEncoder();
+ var files=data.sheets.map(function(s){return {name:s.name.replace(/[^a-z0-9_-]+/gi,'-')+ext(),data:enc.encode('\ufeff'+GPOffice.toCsv(s.rows,delim()))};});
+ GPPdf.downloadBlob(GPPdf.zipStore(files),GPOffice.baseName(file.name)+'-csv.zip');
+ say('Downloaded '+files.length+' CSV files in one ZIP ✓','ok');
+});
+$('clearBtn').addEventListener('click',function(){file=null;data=null;$('work').hidden=true;say('Cleared.','');});
+})();
+</script>
+</body>
+</html>

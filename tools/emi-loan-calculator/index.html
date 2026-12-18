@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EMI Loan Calculator · example.com</title>
+<meta name="description" content="Free EMI loan calculator by Guru: monthly EMI, total interest, total payable, extra-payment savings and a year-by-year schedule with CSV download. Nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/emi-loan-calculator/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="EMI Loan Calculator — Guru's free tools">
+<meta property="og:description" content="Free EMI loan calculator by Guru: monthly EMI, total interest, total payable, extra-payment savings and a year-by-year schedule with CSV download. Nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/emi-loan-calculator/">
+<meta property="og:image" content="https://example.com/assets/og-emi-loan-calculator.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="EMI Loan Calculator on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="EMI Loan Calculator — Guru's free tools">
+<meta name="twitter:description" content="Free EMI loan calculator by Guru: monthly EMI, total interest, total payable, extra-payment savings and a year-by-year schedule with CSV download. Nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-emi-loan-calculator.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}
+.result{margin-top:16px;background:var(--tint,#EFE7DD);border:1.5px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+.result .big{font-size:clamp(2rem,8vw,3.2rem);font-weight:900;color:var(--burg);line-height:1.05;overflow-wrap:anywhere}
+.result p{margin:8px 0 0;color:var(--muted);font-weight:650}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px;margin-top:14px}
+.stat{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.25rem;color:var(--burg);overflow-wrap:anywhere}.stat span{color:var(--muted);font-size:.9rem;font-weight:650}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+.bar{display:flex;height:22px;border-radius:999px;overflow:hidden;border:1.5px solid var(--line);margin-top:14px;background:var(--surface)}
+.bar i{display:block;height:100%}.bar .p{background:var(--burg)}.bar .i{background:#C9A227}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+.tblwrap{overflow-x:auto;margin-top:12px}canvas.preview{max-width:min(100%,420px);height:auto;display:block;margin:12px auto;border-radius:16px;border:1.5px solid var(--line);background:#fff}
+.menuprev{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.menuprev h2{margin:0;text-align:center}.menuprev .tag{text-align:center;color:var(--muted);margin:4px 0 10px}
+.menuprev h3{color:var(--burg);margin:16px 0 6px;border-bottom:2px solid var(--line);padding-bottom:4px}
+.mi{display:flex;gap:10px;justify-content:space-between;padding:6px 0}.mi small{display:block;color:var(--muted)}.mi b{white-space:nowrap}
+.drop{border:2px dashed var(--line);border-radius:18px;padding:26px 16px;text-align:center;cursor:pointer;background:var(--surface)}
+.drop.over{border-color:var(--burg)}input[type=range]{width:100%;min-height:44px}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}.sw{width:48px;height:48px;border-radius:12px;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed=true]{outline:3px solid var(--burg);outline-offset:2px}
+@media(max-width:640px){.row .btn{flex:1 1 100%}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"EMI Loan Calculator","url":"https://example.com/tools/emi-loan-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></span>EMI Loan <span class="accent">Calculator</span></h1>
+<p class="sub">Home loan, car loan, personal loan — see your monthly EMI, total interest, and how much an extra monthly payment saves you.</p>
+<div class="panel"><div class="grid2">
+<div class="field"><label class="f" for="amount">Loan amount</label><input type="number" id="amount" min="0" step="any" inputmode="decimal" value="25000"></div>
+<div class="field"><label class="f" for="rate">Interest rate (% per year)</label><input type="number" id="rate" min="0" max="100" step="0.01" inputmode="decimal" value="7.5"></div>
+<div class="field"><label class="f" for="years">Tenure (years)</label><input type="number" id="years" min="0" max="50" step="1" inputmode="numeric" value="5"></div>
+<div class="field"><label class="f" for="months">Extra months</label><input type="number" id="months" min="0" max="11" step="1" inputmode="numeric" value="0"></div>
+<div class="field"><label class="f" for="currency">Currency</label><select id="currency"><option value="CAD">CAD $</option><option value="USD">USD $</option><option value="INR">INR ₹</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option><option value="AED">AED</option><option value="AUD">AUD $</option></select></div>
+<div class="field"><label class="f" for="extra">Extra payment / month (optional)</label><input type="number" id="extra" min="0" step="any" inputmode="decimal" value="0"></div>
+</div>
+<div class="row" style="margin-top:12px"><button class="btn ghost" id="exampleBtn" type="button">Try example</button><button class="btn ghost" id="copyBtn" type="button">Copy summary</button><button class="btn ghost" id="csvBtn" type="button">Download schedule CSV</button></div>
+<div class="result" aria-live="polite"><div class="big" id="emiBig">—</div><p id="emiNote">Your monthly EMI</p>
+<div class="bar" aria-hidden="true"><i class="p" id="barP"></i><i class="i" id="barI"></i></div>
+<div class="stats"><div class="stat"><b id="stPrincipal">—</b><span>principal</span></div><div class="stat"><b id="stInterest">—</b><span>total interest</span></div><div class="stat"><b id="stTotal">—</b><span>total payable</span></div><div class="stat"><b id="stMonths">—</b><span>months to clear</span></div></div></div>
+<div class="tblwrap"><table><thead><tr><th>Year</th><th>Paid</th><th>Interest</th><th>Principal</th><th>Balance left</th></tr></thead><tbody id="yearRows"></tbody></table></div>
+<p class="howto" style="text-align:left">Estimate only: this assumes a fixed rate and monthly payments. Bank fees, taxes, insurance and changing rates are not included — your lender's offer is the final word.</p></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything stays on your device and is processed only in this browser tab. It is never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More calculators: <a href="/tools/gpa-calculator/">GPA Calculator</a> · <a href="/tools/percentage-calculator/">Percentage Calculator</a> · <a href="/tools/timesheet-calculator/">Timesheet Calculator</a> · <a href="/tools/expense-tracker/">Expense Tracker</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>(function(){'use strict';var $=function(id){return document.getElementById(id)};var sched=[],summary='';
+function money(v){try{return new Intl.NumberFormat('en-CA',{style:'currency',currency:$('currency').value,maximumFractionDigits:0}).format(v)}catch(e){return v.toFixed(0)}}
+function calc(){var P=parseFloat($('amount').value)||0,annual=parseFloat($('rate').value)||0,n=(parseInt($('years').value)||0)*12+(parseInt($('months').value)||0),extra=Math.max(0,parseFloat($('extra').value)||0);
+sched=[];if(P<=0||n<=0){$('emiBig').textContent='—';$('emiNote').textContent='Enter a loan amount and tenure.';$('yearRows').innerHTML='';return}
+var r=annual/1200,emi=r>0?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n,bal=P,totI=0,totPaid=0,m=0;
+while(bal>0.005&&m<1200){m++;var interest=bal*r,pay=Math.min(emi+extra,bal+interest),principal=pay-interest;bal-=principal;totI+=interest;totPaid+=pay;sched.push({m:m,pay:pay,interest:interest,principal:principal,balance:Math.max(0,bal)})}
+$('emiBig').textContent=money(emi)+(extra?' + '+money(extra):'');
+$('emiNote').textContent='Monthly EMI'+(extra?' plus your extra payment':'')+' · clears in '+m+' months'+(m<n?' ('+(n-m)+' months early)':'');
+$('stPrincipal').textContent=money(P);$('stInterest').textContent=money(totI);$('stTotal').textContent=money(totPaid);$('stMonths').textContent=m;
+var pp=totPaid?P/totPaid*100:100;$('barP').style.width=pp+'%';$('barI').style.width=(100-pp)+'%';
+var years={};sched.forEach(function(s){var y=Math.ceil(s.m/12);years[y]=years[y]||{pay:0,interest:0,principal:0,balance:s.balance};years[y].pay+=s.pay;years[y].interest+=s.interest;years[y].principal+=s.principal;years[y].balance=s.balance});
+$('yearRows').innerHTML=Object.keys(years).map(function(y){var v=years[y];return '<tr><td>Year '+y+'</td><td>'+money(v.pay)+'</td><td>'+money(v.interest)+'</td><td>'+money(v.principal)+'</td><td>'+money(v.balance)+'</td></tr>'}).join('');
+summary='EMI: '+money(emi)+' per month\nLoan: '+money(P)+' at '+annual+'% for '+n+' months\nTotal interest: '+money(totI)+'\nTotal payable: '+money(totPaid)+'\nClears in: '+m+' months';}
+['amount','rate','years','months','currency','extra'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+$('exampleBtn').addEventListener('click',function(){$('amount').value=500000;$('rate').value=9;$('years').value=20;$('months').value=0;$('currency').value='INR';$('extra').value=1000;calc()});
+$('copyBtn').addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText(summary);$('copyBtn').textContent='Copied ✓';setTimeout(function(){$('copyBtn').textContent='Copy summary'},1600)});
+$('csvBtn').addEventListener('click',function(){var csv='Month,Payment,Interest,Principal,Balance\n'+sched.map(function(s){return [s.m,s.pay.toFixed(2),s.interest.toFixed(2),s.principal.toFixed(2),s.balance.toFixed(2)].join(',')}).join('\n');
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='emi-schedule.csv';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)});
+calc();})();</script>
+</body></html>
