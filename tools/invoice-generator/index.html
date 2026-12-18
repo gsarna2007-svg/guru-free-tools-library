@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Invoice Generator · example.com</title>
+<meta name="description" content="Free invoice generator by Guru: add items, region tax (GST/HST, CGST/SGST/IGST, VAT, sales tax) and discount, preview live and download a clean PDF invoice. No sign-up, nothing uploaded — it runs in your browser.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/invoice-generator/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Invoice Generator — Guru's free tools">
+<meta property="og:description" content="Make a clean invoice with items, tax and discount. Download PDF. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/invoice-generator/">
+<meta property="og:image" content="https://example.com/assets/og-invoice-generator.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Invoice Generator on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Invoice Generator — Guru's free tools">
+<meta name="twitter:description" content="Items, tax, discount, live preview, PDF download. Nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-invoice-generator.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>
+.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}
+textarea{width:100%;min-height:64px;resize:vertical}
+.item-row{display:grid;grid-template-columns:1fr 74px 96px 44px;gap:8px;margin-bottom:8px;align-items:end}
+.item-row label{font-size:.78rem;font-weight:700;color:var(--muted);display:block;margin-bottom:4px}
+.item-del{min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.05rem;cursor:pointer}
+.inv-paper{background:#fff;color:#1A1714;border-radius:16px;border:1.5px solid #E3DAD0;padding:26px 24px;text-align:left;box-shadow:0 14px 34px rgba(26,23,20,.10);overflow-wrap:anywhere}
+.inv-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--inv-accent,#6E1423);padding-bottom:14px}
+.inv-title{font-size:1.7rem;font-weight:900;letter-spacing:-.02em;color:var(--inv-accent,#6E1423);margin:0}
+.inv-meta{font-size:.88rem;color:#463F45;text-align:right}
+.inv-parties{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0;font-size:.92rem;line-height:1.5}
+.inv-parties h3{margin:0 0 4px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#8a7f78}
+.inv-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.inv-table th{text-align:left;padding:8px 6px;border-bottom:2px solid #E3DAD0;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:#8a7f78}
+.inv-table td{padding:8px 6px;border-bottom:1px solid #F0E7DC;vertical-align:top}
+.inv-table .num{text-align:right;white-space:nowrap}
+.inv-totals{margin:14px 0 0 auto;width:min(280px,100%);font-size:.95rem}
+.inv-totals div{display:flex;justify-content:space-between;padding:5px 0}
+.inv-totals .due{border-top:2px solid var(--inv-accent,#6E1423);margin-top:6px;padding-top:10px;font-weight:900;font-size:1.08rem;color:var(--inv-accent,#6E1423)}
+.inv-notes{margin-top:18px;font-size:.88rem;color:#463F45;line-height:1.55;white-space:pre-wrap}
+.inv-paper.fmt-a5{max-width:520px;margin:0 auto}
+.inv-paper.fmt-receipt,.inv-paper.fmt-atm{margin:0 auto;font-family:ui-monospace,Menlo,Consolas,monospace;border-radius:4px}
+.inv-paper.fmt-receipt{max-width:340px;padding:18px 16px}
+.inv-paper.fmt-receipt58{max-width:260px;padding:14px 12px;font-size:.85rem}
+.inv-paper.fmt-atm{max-width:380px;padding:20px 18px;background:#FDFDF8}
+.inv-paper.fmt-receipt .inv-head,.inv-paper.fmt-atm .inv-head{flex-direction:column;gap:6px;border-bottom:2px dashed #999;text-align:center;align-items:center}
+.inv-paper.fmt-receipt .inv-meta,.inv-paper.fmt-atm .inv-meta{text-align:center}
+.inv-paper.fmt-receipt .inv-title,.inv-paper.fmt-atm .inv-title{font-size:1.25rem;letter-spacing:.14em}
+.inv-paper.fmt-receipt .inv-parties,.inv-paper.fmt-atm .inv-parties{grid-template-columns:1fr;gap:8px}
+.inv-paper.fmt-receipt .inv-table,.inv-paper.fmt-atm .inv-table{font-size:.82rem}
+.inv-paper.fmt-atm .inv-totals .due{border-top:2px dashed #999}
+@media(max-width:560px){.item-row{grid-template-columns:1fr 64px 84px 44px;gap:6px}.inv-parties{grid-template-columns:1fr}.inv-meta{text-align:left}.inv-paper{padding:20px 16px}}
+@media print{body>*{display:none!important}.inv-paper{position:absolute;inset:0;border:none;box-shadow:none;border-radius:0}@page{size:letter;margin:14mm}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Invoice Generator","url":"https://example.com/tools/invoice-generator/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-2-1.5L14 22l-2-1.5L10 22l-2-1.5L6 22Z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span>Invoice <span class="accent">Generator</span></h1>
+<p class="sub">Make a clean invoice for freelance work, a small business or a one-off job. Pick your region — Canada, US, India or Europe — and the currency and tax type (HST, sales tax, CGST/SGST, IGST or VAT) are set for you. Add your items and discount, watch the preview update, then download the PDF — standard, A4, A5, thermal receipt (80mm/58mm) or ATM slip style. It opens with a made-up example — tap <b>Start blank</b> or just type over it. Your details stay on your device: nothing is uploaded, used, shared or sold.</p>
+<div class="panel"><div class="grid">
+<div>
+<div class="row"><div class="field"><label class="f" for="region">Region</label><select id="region">
+<option value="canada" selected>🇨🇦 Canada — CAD, GST/HST</option>
+<option value="us">🇺🇸 United States — USD, sales tax</option>
+<option value="india">🇮🇳 India — INR, CGST/SGST/IGST</option>
+<option value="europe">🇪🇺 Europe — EUR, VAT</option>
+</select></div>
+<div class="field"><label class="f" for="taxMode">Tax type</label><select id="taxMode"></select></div></div>
+<div class="field"><label class="f" for="format">Invoice format</label><select id="format">
+<option value="standard" selected>Standard invoice (region paper)</option>
+<option value="a4">A4 invoice</option>
+<option value="a5">A5 invoice (half page)</option>
+<option value="receipt80">Receipt — thermal 80mm</option>
+<option value="receipt58">Receipt — thermal 58mm</option>
+<option value="atm">ATM / bank slip style</option>
+</select></div>
+<p class="howto" id="regionNote" style="text-align:left"></p>
+<div class="row"><div class="field"><label class="f" for="bizName">Your name / business</label><input id="bizName" type="text" autocomplete="organization"></div>
+<div class="field"><label class="f" for="bizEmail">Your email</label><input id="bizEmail" type="email" autocomplete="email"></div></div>
+<div class="field"><label class="f" for="bizAddr">Your address (optional)</label><textarea id="bizAddr" rows="2"></textarea></div>
+<div class="field"><label class="f" for="taxId" id="taxIdLabel">GST/HST number (optional)</label><input id="taxId" type="text" autocomplete="off"></div>
+<div class="row"><div class="field"><label class="f" for="clientName">Bill to (client)</label><input id="clientName" type="text"></div>
+<div class="field"><label class="f" for="clientEmail">Client email</label><input id="clientEmail" type="email"></div></div>
+<div class="field"><label class="f" for="clientAddr">Client address (optional)</label><textarea id="clientAddr" rows="2"></textarea></div>
+<div class="row"><div class="field"><label class="f" for="invNo">Invoice number</label><input id="invNo" type="text"></div>
+<div class="field"><label class="f" for="currency">Currency</label><select id="currency"><option value="CAD" selected>CAD $</option><option value="USD">USD $</option><option value="INR">INR ₹</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option><option value="AUD">AUD $</option><option value="AED">AED</option></select></div></div>
+<div class="row"><div class="field"><label class="f" for="issueDate">Issue date</label><input id="issueDate" type="date"></div>
+<div class="field"><label class="f" for="dueDate">Due date</label><input id="dueDate" type="date"></div></div>
+<p class="howto" style="text-align:left"><b>Items</b> — description, quantity and rate. Amounts add up by themselves.</p>
+<div id="items"></div>
+<button class="btn ghost" id="addItem" type="button" style="width:100%">+ Add item</button>
+<div class="row" style="margin-top:14px"><div class="field"><label class="f" for="taxLabel">Tax name</label><input id="taxLabel" type="text" value="HST"></div>
+<div class="field"><label class="f" for="taxRate">Tax %</label><input id="taxRate" type="number" min="0" step="0.01" value="15"></div>
+<div class="field"><label class="f" for="discount">Discount %</label><input id="discount" type="number" min="0" max="100" step="0.01" value="0"></div></div>
+<div class="row" id="tax2Row" hidden><div class="field"><label class="f" for="tax2Label">Second tax name</label><input id="tax2Label" type="text" value="SGST"></div>
+<div class="field"><label class="f" for="tax2Rate">Second tax %</label><input id="tax2Rate" type="number" min="0" step="0.01" value="9"></div>
+<div class="field"><label class="f">Tax total</label><input id="taxTotal" type="text" readonly value="15%"></div></div>
+<div class="row"><div class="field"><label class="f" for="accent">Accent colour</label><input type="color" id="accent" value="#6e1423"></div>
+<div class="field"><label class="f" for="payInfo">Payment details</label><input id="payInfo" type="text" placeholder="e.g. Interac e-Transfer to you@email.com"></div></div>
+<div class="field"><label class="f" for="notes">Notes (optional)</label><textarea id="notes" rows="2" placeholder="Thank you for your business!"></textarea></div>
+<div class="row"><button class="btn ghost" id="exampleBtn" type="button">Load example</button><button class="btn ghost" id="blankBtn" type="button">Start blank</button></div>
+</div>
+<div class="preview">
+<div class="inv-paper" id="paper" aria-label="Invoice preview"></div>
+<div class="msg" id="invMsg" aria-live="polite"></div>
+<div class="row" style="margin-top:14px"><button class="btn" id="dlPdf" type="button">Download PDF</button><button class="btn ghost" id="copySummary" type="button">Copy summary</button></div>
+<p class="howto" style="text-align:left">Download PDF opens your print screen — choose “Save as PDF”. Only the invoice prints. Check your local tax rules (GST/HST/VAT) and invoice requirements before sending; this tool does the maths, not tax advice.</p>
+</div></div></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> your business and client details stay on your device and are processed only in this browser tab. They are never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More from the library: <a href="/tools/resume-builder/">Resume Builder</a> · <a href="/tools/color-palette-generator/">Color Palette Generator</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function today(off){var d=new Date();d.setDate(d.getDate()+(off||0));return d.toISOString().slice(0,10);}
+function fmtDate(v){if(!v)return '—';var d=new Date(v+'T12:00:00');return isNaN(d)?v:d.toLocaleDateString(LOCALE,{year:'numeric',month:'short',day:'numeric'});}
+var LOCALE='en-CA';
+function money(n){try{return new Intl.NumberFormat(LOCALE,{style:'currency',currency:$('currency').value}).format(n);}catch(e){return n.toFixed(2);}}
+function addItem(desc,qty,rate){
+  var row=document.createElement('div');row.className='item-row';
+  row.innerHTML='<div><label>Description</label><input type="text" class="it-desc" placeholder="What did you do?"></div>'
+    +'<div><label>Qty</label><input type="number" class="it-qty" min="0" step="0.01"></div>'
+    +'<div><label>Rate</label><input type="number" class="it-rate" min="0" step="0.01"></div>'
+    +'<button type="button" class="item-del" aria-label="Remove item">×</button>';
+  row.querySelector('.it-desc').value=desc||'';
+  row.querySelector('.it-qty').value=(qty==null?1:qty);
+  row.querySelector('.it-rate').value=(rate==null?'':rate);
+  row.querySelector('.item-del').addEventListener('click',function(){
+    if(document.querySelectorAll('.item-row').length>1)row.remove();else{row.querySelector('.it-desc').value='';row.querySelector('.it-rate').value='';}
+    render();
+  });
+  row.querySelectorAll('input').forEach(function(i){i.addEventListener('input',render);});
+  $('items').appendChild(row);
+}
+function totals(){
+  var sub=0,rows=[];
+  document.querySelectorAll('.item-row').forEach(function(r){
+    var d=r.querySelector('.it-desc').value.trim(),q=parseFloat(r.querySelector('.it-qty').value)||0,rate=parseFloat(r.querySelector('.it-rate').value)||0;
+    if(d||rate){rows.push({d:d||'Item',q:q,rate:rate,amt:q*rate});sub+=q*rate;}
+  });
+  var disc=sub*Math.min(100,Math.max(0,parseFloat($('discount').value)||0))/100;
+  var base=sub-disc;
+  var tax=base*Math.max(0,parseFloat($('taxRate').value)||0)/100;
+  var tax2=$('tax2Row').hidden?0:base*Math.max(0,parseFloat($('tax2Rate').value)||0)/100;
+  return {rows:rows,sub:sub,disc:disc,tax:tax,tax2:tax2,total:base+tax+tax2};
+}
+function render(){
+  var t=totals();
+  $('paper').style.setProperty('--inv-accent',$('accent').value);
+  var items=t.rows.length?t.rows.map(function(r){
+    return '<tr><td>'+esc(r.d)+'</td><td class="num">'+r.q+'</td><td class="num">'+money(r.rate)+'</td><td class="num">'+money(r.amt)+'</td></tr>';
+  }).join(''):'<tr><td colspan="4" style="color:#8a7f78">Add an item on the left…</td></tr>';
+  $('paper').innerHTML=
+    '<div class="inv-head"><div><p class="inv-title">INVOICE</p><div style="font-weight:800">'+esc($('bizName').value||'Your business')+'</div>'
+    +($('bizEmail').value?'<div style="font-size:.88rem;color:#463F45">'+esc($('bizEmail').value)+'</div>':'')
+    +($('bizAddr').value?'<div style="font-size:.88rem;color:#463F45;white-space:pre-wrap">'+esc($('bizAddr').value)+'</div>':'')
+    +($('taxId').value?'<div style="font-size:.88rem;color:#463F45">'+esc($('taxIdLabel').textContent.replace(' (optional)',''))+': '+esc($('taxId').value)+'</div>':'')
+    +'</div><div class="inv-meta"><div><b>'+esc($('invNo').value||'INV-001')+'</b></div><div>Issued: '+fmtDate($('issueDate').value)+'</div><div>Due: '+fmtDate($('dueDate').value)+'</div></div></div>'
+    +'<div class="inv-parties"><div><h3>Bill to</h3><div style="font-weight:800">'+esc($('clientName').value||'Client name')+'</div>'
+    +($('clientEmail').value?'<div>'+esc($('clientEmail').value)+'</div>':'')
+    +($('clientAddr').value?'<div style="white-space:pre-wrap">'+esc($('clientAddr').value)+'</div>':'')
+    +'</div><div><h3>Amount due</h3><div style="font-size:1.35rem;font-weight:900;color:var(--inv-accent,#6E1423)">'+money(t.total)+'</div><div style="color:#463F45">Due '+fmtDate($('dueDate').value)+'</div></div></div>'
+    +'<table class="inv-table"><thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead><tbody>'+items+'</tbody></table>'
+    +'<div class="inv-totals"><div><span>Subtotal</span><span>'+money(t.sub)+'</span></div>'
+    +(t.disc?'<div><span>Discount ('+(parseFloat($('discount').value)||0)+'%)</span><span>−'+money(t.disc)+'</span></div>':'')
+    +(t.tax||t.tax2?'<div><span>'+esc($('taxLabel').value||'Tax')+' ('+(parseFloat($('taxRate').value)||0)+'%)</span><span>'+money(t.tax)+'</span></div>':'')
+    +(t.tax2?'<div><span>'+esc($('tax2Label').value||'Tax 2')+' ('+(parseFloat($('tax2Rate').value)||0)+'%)</span><span>'+money(t.tax2)+'</span></div>':'')
+    +'<div class="due"><span>Total due</span><span>'+money(t.total)+'</span></div></div>'
+    +(($('payInfo').value||$('notes').value)?'<div class="inv-notes">'+($('payInfo').value?'<b>Payment:</b> '+esc($('payInfo').value)+'\n':'')+esc($('notes').value)+'</div>':'');
+  $('taxTotal').value=((parseFloat($('taxRate').value)||0)+($('tax2Row').hidden?0:(parseFloat($('tax2Rate').value)||0)))+'%';
+  $('invMsg').textContent=t.rows.length?('Ready — total due '+money(t.total)+'. Download the PDF and send it to your client.'):'Add at least one item with a rate.';
+  $('invMsg').className='msg '+(t.rows.length?'ok':'');
+}
+var REGIONS={
+ canada:{currency:'CAD',locale:'en-CA',paper:'letter',taxId:'GST/HST number (optional)',
+   note:'Canada: HST is 15% in New Brunswick (13% Ontario, 5% GST-only provinces). Choose GST + PST/QST if your province charges them separately. Letter paper.',
+   modes:[['hst','HST (single tax)','HST',15,null],['gst-pst','GST + PST/QST','GST',5,['PST',7]],['gst','GST only','GST',5,null],['none','No tax','Tax',0,null]]},
+ us:{currency:'USD',locale:'en-US',paper:'letter',taxId:'EIN (optional)',
+   note:'United States: sales tax varies by state and city — set your local rate, or 0 if you do not charge it. Letter paper.',
+   modes:[['sales','Sales tax','Sales tax',0,null],['none','No tax','Tax',0,null]]},
+ india:{currency:'INR',locale:'en-IN',paper:'A4',taxId:'GSTIN (optional)',
+   note:'India: same-state sales split GST into CGST + SGST (18% = 9% + 9%); sales to another state use IGST. Common GST slabs are 5%, 12%, 18% and 28% — edit the rates to your slab. A4 paper.',
+   modes:[['cgst-sgst','CGST + SGST (same state)','CGST',9,['SGST',9]],['igst','IGST (other state)','IGST',18,null],['gst','GST (single line)','GST',18,null],['none','No tax / composition','Tax',0,null]]},
+ europe:{currency:'EUR',locale:'en-GB',paper:'A4',taxId:'VAT ID (optional)',
+   note:'Europe: standard VAT is around 20% but varies by country (19% Germany, 20% France, 21% Spain, 22% Italy). Edit the rate to yours. A4 paper.',
+   modes:[['vat','VAT','VAT',20,null],['reverse','Reverse charge (0%)','VAT — reverse charge',0,null],['none','No tax','Tax',0,null]]}
+};
+function applyTaxMode(){
+  var r=REGIONS[$('region').value],mode=null;
+  r.modes.forEach(function(m){if(m[0]===$('taxMode').value)mode=m;});
+  if(!mode)mode=r.modes[0];
+  $('taxLabel').value=mode[2];$('taxRate').value=mode[3];
+  if(mode[4]){$('tax2Row').hidden=false;$('tax2Label').value=mode[4][0];$('tax2Rate').value=mode[4][1];}
+  else $('tax2Row').hidden=true;
+  render();
+}
+var FORMATS={standard:null,a4:'A4',a5:'A5',receipt80:'80mm 297mm',receipt58:'58mm 297mm',atm:'80mm 200mm'};
+function applyFormat(){
+  var f=$('format').value,paper=$('paper');
+  paper.classList.remove('fmt-a5','fmt-receipt','fmt-receipt58','fmt-atm');
+  if(f==='a5')paper.classList.add('fmt-a5');
+  if(f==='receipt80'||f==='receipt58')paper.classList.add('fmt-receipt');
+  if(f==='receipt58')paper.classList.add('fmt-receipt58');
+  if(f==='atm')paper.classList.add('fmt-atm');
+  var size=FORMATS[f]||REGIONS[$('region').value].paper;
+  var st=document.getElementById('pageSizeStyle');
+  if(!st){st=document.createElement('style');st.id='pageSizeStyle';document.head.appendChild(st);}
+  var margin=(f==='receipt80'||f==='receipt58'||f==='atm')?'4mm':'14mm';
+  st.textContent='@media print{@page{size:'+size+';margin:'+margin+'}}';
+}
+function applyRegion(){
+  var r=REGIONS[$('region').value];
+  $('currency').value=r.currency;LOCALE=r.locale;
+  $('taxIdLabel').textContent=r.taxId;
+  $('regionNote').textContent=r.note;
+  $('taxMode').innerHTML=r.modes.map(function(m){return '<option value="'+m[0]+'">'+m[1]+'</option>';}).join('');
+  applyFormat();
+  applyTaxMode();
+}
+function setExample(){
+  $('bizName').value='Guru Design Studio';$('bizEmail').value='hello@example.com';$('bizAddr').value='Dieppe, New Brunswick';
+  $('clientName').value='Example Café';$('clientEmail').value='owner@examplecafe.com';$('clientAddr').value='Moncton, New Brunswick';
+  $('invNo').value='INV-2026-001';$('currency').value='CAD';$('issueDate').value=today(0);$('dueDate').value=today(14);
+  $('region').value='canada';applyRegion();$('taxId').value='';$('discount').value='0';$('accent').value='#6e1423';
+  $('payInfo').value='Interac e-Transfer to hello@example.com';$('notes').value='Thank you for your business!';
+  $('items').innerHTML='';addItem('Instagram content — 8 posts',8,45);addItem('Menu design (print-ready PDF)',1,180);addItem('Photo editing',3,40);
+  render();
+}
+function setBlank(){
+  ['bizName','bizEmail','bizAddr','taxId','clientName','clientEmail','clientAddr','payInfo','notes'].forEach(function(id){$(id).value='';});
+  $('invNo').value='INV-001';$('issueDate').value=today(0);$('dueDate').value=today(14);$('discount').value='0';
+  $('items').innerHTML='';addItem('',1,'');render();
+  $('bizName').focus();
+}
+['bizName','bizEmail','bizAddr','clientName','clientEmail','clientAddr','invNo','currency','issueDate','dueDate','taxLabel','taxRate','tax2Label','tax2Rate','discount','accent','payInfo','notes'].forEach(function(id){
+  $(id).addEventListener('input',render);$(id).addEventListener('change',render);
+});
+$('region').addEventListener('change',applyRegion);
+$('taxMode').addEventListener('change',applyTaxMode);
+$('format').addEventListener('change',applyFormat);
+$('addItem').addEventListener('click',function(){addItem('',1,'');render();});
+$('exampleBtn').addEventListener('click',setExample);
+$('blankBtn').addEventListener('click',setBlank);
+$('dlPdf').addEventListener('click',function(){window.print();});
+$('copySummary').addEventListener('click',function(){
+  var t=totals();
+  var txt='Invoice '+($('invNo').value||'INV-001')+' from '+($('bizName').value||'—')+' to '+($('clientName').value||'—')+': total due '+money(t.total)+' by '+fmtDate($('dueDate').value)+'.';
+  if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){$('invMsg').textContent='Summary copied ✓';$('invMsg').className='msg ok';});
+});
+setExample();
+})();
+</script></body></html>
