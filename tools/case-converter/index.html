@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Case Converter · example.com</title>
+<meta name="description" content="Free case converter by Guru: UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case, kebab-case and more. Paste text, tap a style, copy. Nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/case-converter/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Case Converter — Guru's free tools">
+<meta property="og:description" content="Free case converter by Guru: UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case, kebab-case and more. Paste text, tap a style, copy. Nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/case-converter/">
+<meta property="og:image" content="https://example.com/assets/og-case-converter.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Case Converter on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Case Converter — Guru's free tools">
+<meta name="twitter:description" content="Free case converter by Guru: UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case, kebab-case and more. Paste text, tap a style, copy. Nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-case-converter.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}
+textarea.big{min-height:190px}textarea.out{min-height:170px;background:var(--surface)}
+.checkrow{display:flex;flex-wrap:wrap;gap:6px 22px;margin:8px 0}.checkrow label{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:650;cursor:pointer}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.btnrow .btn{flex:1 1 150px}
+.casegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:12px 0}
+.casegrid button{min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;padding:10px;overflow-wrap:anywhere}
+.casegrid button[aria-pressed="true"]{background:#6E1423;border-color:#6E1423;color:#FFF8F3}
+.kw{margin:6px 0 0;padding-left:20px}.kw li{margin:3px 0;overflow-wrap:anywhere}
+.diffbox{border:1.5px solid var(--line);border-radius:16px;overflow:auto;max-height:520px;background:var(--paper);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.55}
+.diffbox div{padding:3px 12px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.55em}
+.diffbox .add{background:rgba(38,128,66,.16)}.diffbox .del{background:rgba(178,34,52,.15)}
+.diffbox .sign{font-weight:800;display:inline-block;width:1.2em}
+@media(max-width:640px){textarea.big{min-height:160px}.btnrow .btn{flex-basis:100%}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Case Converter","url":"https://example.com/tools/case-converter/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library · Text tools</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 9 6l5 13M5.8 14.5h6.4"/><path d="M16.5 19v-6.5a2.6 2.6 0 0 1 5.2 0V19M16.5 16h5.2"/></svg></span>Case <span class="accent">Converter</span></h1>
+<p class="sub">Shouty caps from a form? A title that needs Title Case? Paste it, tap a style, copy the result.</p>
+<div class="panel"><div class="field"><label class="f" for="txt">Your text</label><textarea class="big" id="txt" placeholder="Paste or type your text here…"></textarea></div>
+<div class="casegrid" id="caseGrid" role="group" aria-label="Choose a case style"></div>
+<div class="field"><label class="f" for="out">Result</label><textarea class="out" id="out" readonly placeholder="Your converted text appears here…"></textarea></div>
+<div class="btnrow"><button class="btn" id="copyBtn" type="button">Copy result</button><button class="btn ghost" id="swapBtn" type="button">Use result as input</button><button class="btn ghost" id="dlBtn" type="button">Download .txt</button><button class="btn ghost" id="exampleBtn" type="button">Try example</button><button class="btn ghost" id="clearBtn" type="button">Clear</button></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+<p class="howto" style="text-align:left">camelCase, snake_case and kebab-case are for code and file names. Title Case keeps small words like “and” and “of” lowercase in the middle, the way headlines do.</p></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything you type stays on your device and is processed only in this browser tab. It is never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More text tools: <a href="/tools/word-counter/">Word Counter</a> · <a href="/tools/case-converter/">Case Converter</a> · <a href="/tools/remove-duplicate-lines/">Remove Duplicate Lines</a> · <a href="/tools/lorem-ipsum-generator/">Lorem Ipsum Generator</a> · <a href="/tools/text-diff-checker/">Text Diff Checker</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>function copyText(t,msg){function done(){msg.textContent='Copied \u2713';msg.className='msg ok';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback();});}else fallback();function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){msg.textContent='Copy failed \u2014 select the text and copy it manually.';msg.className='msg err';}ta.remove();}}
+function saveText(t,name){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+(function(){'use strict';var $=function(id){return document.getElementById(id)};
+var EX='the quick BROWN fox jumps over the lazy dog. guru\'s free tools make text easy!';
+var SMALL={a:1,an:1,and:1,as:1,at:1,but:1,by:1,en:1,for:1,if:1,in:1,nor:1,of:1,on:1,or:1,per:1,the:1,to:1,via:1,vs:1,with:1};
+function words(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().split(/\s+/).filter(Boolean);}
+function cap(w){return w.charAt(0).toUpperCase()+w.slice(1);}
+var MODES=[
+['UPPERCASE',function(t){return t.toUpperCase();}],
+['lowercase',function(t){return t.toLowerCase();}],
+['Title Case',function(t){return t.toLowerCase().replace(/\b[a-z][a-z']*/g,function(w,i){return (i>0&&SMALL[w])?w:cap(w);});}],
+['Sentence case',function(t){return t.toLowerCase().replace(/(^\s*[a-z])|([.!?]\s+[a-z])/g,function(m){return m.toUpperCase();});}],
+['Capitalize Each Word',function(t){return t.toLowerCase().replace(/\b[a-z]/g,function(c){return c.toUpperCase();});}],
+['aLtErNaTiNg CaSe',function(t){var i=0;return t.replace(/[a-z]/gi,function(c){return (i++%2)?c.toUpperCase():c.toLowerCase();});}],
+['iNVERT cASE',function(t){return t.replace(/[a-z]/gi,function(c){return c===c.toUpperCase()?c.toLowerCase():c.toUpperCase();});}],
+['camelCase',function(t){var w=words(t);return w.map(function(x,i){return i?cap(x):x;}).join('');}],
+['PascalCase',function(t){return words(t).map(cap).join('');}],
+['snake_case',function(t){return words(t).join('_');}],
+['kebab-case',function(t){return words(t).join('-');}],
+['CONSTANT_CASE',function(t){return words(t).join('_').toUpperCase();}],
+['Remove extra spaces',function(t){return t.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();}]];
+var cur=2;
+var grid=$('caseGrid');
+grid.innerHTML=MODES.map(function(m,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===cur)+'">'+esc(m[0])+'</button>';}).join('');
+function update(){$('out').value=MODES[cur][1]($('txt').value);
+grid.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',parseInt(b.dataset.i,10)===cur?'true':'false');});}
+grid.addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(b){cur=parseInt(b.dataset.i,10);update();}});
+$('txt').addEventListener('input',update);
+$('exampleBtn').addEventListener('click',function(){$('txt').value=EX;cur=2;update();$('msg').textContent='Example loaded in Title Case — tap another style to compare.';$('msg').className='msg ok';});
+$('clearBtn').addEventListener('click',function(){$('txt').value='';update();$('txt').focus();});
+$('copyBtn').addEventListener('click',function(){copyText($('out').value,$('msg'));});
+$('swapBtn').addEventListener('click',function(){$('txt').value=$('out').value;update();});
+$('dlBtn').addEventListener('click',function(){saveText($('out').value,'converted-text.txt');});
+$('txt').value=EX;update();})();</script>
+</body></html>

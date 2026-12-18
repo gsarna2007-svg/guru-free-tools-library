@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Background Remover · example.com</title>
+<meta name="description" content="Free AI background remover by Guru: remove the background from a photo in your browser, download a transparent PNG or add a new background colour. No sign-up, nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna">
+<link rel="canonical" href="https://example.com/tools/background-remover/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Background Remover — Guru's free tools">
+<meta property="og:description" content="Remove a photo background in your browser and download a transparent PNG. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/background-remover/">
+<meta property="og:image" content="https://example.com/assets/og-background-remover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Background Remover on example.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Background Remover — Guru's free tools">
+<meta name="twitter:description" content="Transparent PNG cut-outs in your browser. Free, no sign-up, nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-background-remover.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>
+.ai-badge{display:inline-flex;vertical-align:middle;margin-left:8px;padding:3px 9px;border-radius:999px;background:#FFDD00;color:#111;border:1.5px solid #111;font-size:.72rem;font-weight:900;letter-spacing:.04em;line-height:1.2;white-space:nowrap}
+.checker{background-image:linear-gradient(45deg,#D8CCC4 25%,transparent 25%),linear-gradient(-45deg,#D8CCC4 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#D8CCC4 75%),linear-gradient(-45deg,transparent 75%,#D8CCC4 75%);background-color:#FFF8F3;background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0}
+.preview canvas{width:100%;height:auto}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.swatch{width:48px;height:48px;min-height:48px;border-radius:14px;border:2px solid var(--line);cursor:pointer;padding:0;flex:none}
+.swatch[aria-pressed="true"]{border-color:var(--burg);box-shadow:0 0 0 3px rgba(110,20,35,.35)}
+.swatch-label{font-size:.82rem;color:var(--muted);font-weight:700;width:100%}
+progress{width:100%;height:14px;accent-color:var(--burg)}
+.lic{font-size:.86rem;color:var(--muted);line-height:1.6}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Background Remover","url":"https://example.com/tools/background-remover/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span>
+    <span class="sp"></span>
+    <button class="pill" id="shareTool" type="button">Share</button>
+    <button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button>
+    <a class="pill" href="/tools/">All tools</a>
+  </header>
+  <p class="eyebrow">Guru's free tool library</p>
+  <h1>Background <span class="accent">Remover</span><span class="ai-badge" aria-label="AI powered, runs on your device">✨ AI</span></h1>
+  <p class="sub">Cut a person, product or pet out of a photo and download it as a transparent PNG — or put a clean new background colour behind it. The AI model runs in your browser, on your device: your photo is never uploaded, used, shared or sold. Free, no sign-up, no watermark.</p>
+
+  <div class="panel">
+    <div class="drop" id="bgDrop" tabindex="0" role="button" aria-label="Choose a photo to remove the background from">
+      <b>Tap to choose a photo</b><br>or drop or paste it here. JPG, PNG, WebP and most phone photos work. It stays on your device.
+    </div>
+    <input type="file" id="bgFile" accept="image/*" hidden>
+    <div id="work" hidden>
+      <div class="grid" style="margin-top:20px">
+        <div>
+          <div class="field">
+            <label class="f" id="modeLabel">What is in the photo?</label>
+            <div class="seg" role="group" aria-labelledby="modeLabel">
+              <button type="button" id="modeGeneral" aria-pressed="true">General — products, pets, objects</button>
+              <button type="button" id="modePeople" aria-pressed="false">People — portraits</button>
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn" id="removeBtn" type="button">Remove background</button>
+          </div>
+          <p class="howto" id="dlNote">First use downloads the small open-source AI model from this site (best on Wi-Fi). After that your browser keeps it cached, so it starts fast. Your photo itself never leaves this tab.</p>
+          <div id="progWrap" hidden>
+            <progress id="prog" max="100" value="0"></progress>
+          </div>
+          <div class="msg" id="bgMsg" aria-live="polite"></div>
+          <div id="resultTools" hidden>
+            <div class="field">
+              <label class="f">New background</label>
+              <div class="swatches" id="swatches">
+                <button type="button" class="swatch checker" data-bg="transparent" aria-pressed="true" aria-label="Transparent background" title="Transparent"></button>
+                <button type="button" class="swatch" data-bg="#ffffff" style="background:#ffffff" aria-pressed="false" aria-label="White background" title="White"></button>
+                <button type="button" class="swatch" data-bg="#111111" style="background:#111111" aria-pressed="false" aria-label="Black background" title="Black"></button>
+                <button type="button" class="swatch" data-bg="#6E1423" style="background:#6E1423" aria-pressed="false" aria-label="Burgundy background" title="Burgundy"></button>
+                <button type="button" class="swatch" data-bg="#FAF7F2" style="background:#FAF7F2" aria-pressed="false" aria-label="Cream background" title="Cream"></button>
+                <button type="button" class="swatch" data-bg="#2563EB" style="background:#2563EB" aria-pressed="false" aria-label="Blue background" title="Blue"></button>
+                <button type="button" class="swatch" data-bg="#1E7A46" style="background:#1E7A46" aria-pressed="false" aria-label="Green background" title="Green"></button>
+                <span class="swatch-label" id="bgLabel">Transparent — best for stickers, logos and product listings</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="f" for="customBg">Or pick any colour</label>
+              <input type="color" id="customBg" value="#6E1423">
+            </div>
+            <div class="field">
+              <label class="f" for="edge">Edge clean <small id="edgeVal"></small></label>
+              <input type="range" id="edge" min="0" max="40" step="1" value="8">
+            </div>
+            <div class="field">
+              <label><input type="checkbox" id="cropBox"> Crop to the subject (trim empty space)</label>
+            </div>
+            <div class="stats">
+              <div class="stat"><small>Result size</small><strong id="stDims">—</strong></div>
+              <div class="stat"><small>Mode</small><strong id="stMode">—</strong></div>
+            </div>
+            <div class="row">
+              <button class="btn" id="dlPng" type="button">Download PNG</button>
+              <button class="btn ghost" id="dlJpg" type="button">Download JPG</button>
+              <button class="btn ghost" id="dlWebp" type="button">Download WebP</button>
+            </div>
+            <div class="row" style="margin-top:10px">
+              <button class="btn ghost" id="toggleOrig" type="button" aria-pressed="false">Show original</button>
+              <button class="btn ghost" id="resetBtn" type="button">Different photo</button>
+            </div>
+          </div>
+        </div>
+        <div class="preview">
+          <canvas id="previewCanvas" class="checker" width="640" height="480" aria-label="Preview"></canvas>
+          <p class="howto" id="previewNote">Your photo will appear here. Large photos are worked on at up to 2048px on the long side so phones stay fast.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> the open-source AI model is downloaded from example.com and runs only in this browser tab, on your device. Your photo is never uploaded, used, shared or sold — not now, not later — and closing the tab removes it completely.</span></div>
+
+  <h2>How it works</h2>
+  <p class="howto"><b>General</b> uses the open-source U²-Net small model — good for products, pets, cars and objects. <b>People</b> uses MODNet, a portrait-matting model that usually keeps hair edges cleaner. Both run locally with ONNX Runtime Web; there is no server doing the work and no account. Tips: a clear subject with some contrast against the background cuts out best, and if one mode struggles, try the other. Slide <b>Edge clean</b> up if you see a faint halo, down if fine detail is being eaten.</p>
+  <p class="lic">Open-source credits: <a href="https://github.com/xuebinqin/U-2-Net" rel="noopener">U²-Net</a> (Apache-2.0), <a href="https://github.com/ZHKKKe/MODNet" rel="noopener">MODNet</a> (Apache-2.0), <a href="https://github.com/microsoft/onnxruntime" rel="noopener">ONNX Runtime Web</a> (MIT). Full notices: <a href="/tools/background-remover/THIRD-PARTY-NOTICES.txt">THIRD-PARTY-NOTICES.txt</a>.</p>
+  <p class="howto">More from the library: <a href="/tools/image-compressor/">Image Compressor</a> · <a href="/tools/image-converter/">Image Converter</a> · <a href="/tools/">All tools</a></p>
+  <section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+  <footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var drop=$('bgDrop'),fileEl=$('bgFile'),msg=$('bgMsg'),preview=$('previewCanvas');
+var origFile=null,bitmap=null,workCanvas=null,cutCanvas=null,mask=null,maskW=0,maskH=0;
+var mode='general',bgChoice='transparent',showOrig=false,busy=false;
+var sessions={},ortLoading=null;
+var MODELS={
+  general:{file:'/tools/background-remover/vendor/u2netp.onnx',label:'General'},
+  people:{file:'/tools/background-remover/vendor/modnet_quantized.onnx',label:'People'}
+};
+function setMsg(t,cls){msg.textContent=t;msg.className='msg '+(cls||'');}
+function setProgress(pct){var w=$('progWrap'),p=$('prog');if(pct===null){w.hidden=true;return;}w.hidden=false;if(pct<0){p.removeAttribute('value');}else{p.value=pct;}}
+drop.addEventListener('click',function(){fileEl.click();});
+drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fileEl.click();}});
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){var f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f)load(f);});
+fileEl.addEventListener('change',function(){if(fileEl.files[0])load(fileEl.files[0]);});
+document.addEventListener('paste',function(e){
+  var items=e.clipboardData&&e.clipboardData.items;if(!items)return;
+  for(var i=0;i<items.length;i++)if(/^image\//.test(items[i].type)){load(items[i].getAsFile());break;}
+});
+function load(f){
+  if(!f||!/^image\//.test(f.type)){setMsg('That file is not an image. Try a JPG or PNG.','err');return;}
+  origFile=f;mask=null;cutCanvas=null;showOrig=false;$('toggleOrig').textContent='Show original';$('toggleOrig').setAttribute('aria-pressed','false');
+  $('resultTools').hidden=true;
+  var done=function(bmp){
+    bitmap=bmp;
+    var scale=Math.min(1,2048/Math.max(bmp.width,bmp.height));
+    var w=Math.max(1,Math.round(bmp.width*scale)),h=Math.max(1,Math.round(bmp.height*scale));
+    workCanvas=document.createElement('canvas');workCanvas.width=w;workCanvas.height=h;
+    workCanvas.getContext('2d').drawImage(bmp,0,0,w,h);
+    $('work').hidden=false;
+    drop.innerHTML='<b>'+f.name.replace(/[<>&"]/g,'')+'</b><br>Tap to choose a different photo.';
+    drawPreview();
+    $('previewNote').textContent='Original photo, '+bmp.width+' × '+bmp.height+(scale<1?' — worked on at '+w+' × '+h+' for speed.':'.')+' Pick a mode and tap Remove background.';
+    setMsg('Photo ready. Tap Remove background.','ok');
+    $('work').scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  var fail=function(){setMsg('Could not read that image in this browser. HEIC photos work best in Safari — or convert it first with the Image Converter tool, then come back.','err');};
+  if(window.createImageBitmap){createImageBitmap(f,{imageOrientation:'from-image'}).then(done).catch(function(){fallback();});}
+  else fallback();
+  function fallback(){
+    var url=URL.createObjectURL(f),img=new Image();
+    img.onload=function(){done(img);};
+    img.onerror=function(){URL.revokeObjectURL(url);fail();};
+    img.src=url;
+  }
+}
+function setMode(m){
+  mode=m;
+  $('modeGeneral').setAttribute('aria-pressed',m==='general'?'true':'false');
+  $('modePeople').setAttribute('aria-pressed',m==='people'?'true':'false');
+  if(mask)setMsg('Mode changed — tap Remove background again to re-cut with the '+MODELS[m].label+' model.','');
+}
+$('modeGeneral').addEventListener('click',function(){setMode('general');});
+$('modePeople').addEventListener('click',function(){setMode('people');});
+function loadOrt(){
+  if(window.ort)return Promise.resolve(window.ort);
+  if(ortLoading)return ortLoading;
+  ortLoading=new Promise(function(resolve,reject){
+    var s=document.createElement('script');
+    s.src='/tools/background-remover/vendor/ort.wasm.min.js';
+    s.onload=function(){
+      try{
+        window.ort.env.wasm.wasmPaths='/tools/background-remover/vendor/';
+        window.ort.env.wasm.numThreads=1;
+        window.ort.env.wasm.simd=true;
+        resolve(window.ort);
+      }catch(e){reject(e);}
+    };
+    s.onerror=function(){ortLoading=null;reject(new Error('runtime load failed'));};
+    document.head.appendChild(s);
+  });
+  return ortLoading;
+}
+function fetchModel(url){
+  return fetch(url).then(function(r){
+    if(!r.ok)throw new Error('model download failed ('+r.status+')');
+    var total=parseInt(r.headers.get('content-length')||'0',10);
+    if(!r.body||!r.body.getReader)return r.arrayBuffer();
+    var reader=r.body.getReader(),chunks=[],got=0;
+    function pump(){
+      return reader.read().then(function(res){
+        if(res.done){
+          var buf=new Uint8Array(got),off=0;
+          chunks.forEach(function(c){buf.set(c,off);off+=c.length;});
+          return buf.buffer;
+        }
+        chunks.push(res.value);got+=res.value.length;
+        if(total)setProgress(Math.min(95,Math.round(got/total*95)));
+        return pump();
+      });
+    }
+    return pump();
+  });
+}
+function getSession(ort,m){
+  if(sessions[m])return Promise.resolve(sessions[m]);
+  setMsg('Downloading the '+MODELS[m].label+' AI model from example.com — one time only, then it is cached…','');
+  setProgress(0);
+  return fetchModel(MODELS[m].file).then(function(buf){
+    setProgress(-1);
+    setMsg('Starting the AI model on your device…','');
+    return ort.InferenceSession.create(buf,{executionProviders:['wasm']});
+  }).then(function(s){sessions[m]=s;return s;});
+}
+function buildTensor(ort){
+  var w,h;
+  if(mode==='general'){w=320;h=320;}
+  else{
+    var scale=512/Math.min(workCanvas.width,workCanvas.height);
+    w=Math.round(workCanvas.width*scale/32)*32;
+    h=Math.round(workCanvas.height*scale/32)*32;
+    var cap=1024/Math.max(w,h);
+    if(cap<1){w=Math.max(32,Math.round(w*cap/32)*32);h=Math.max(32,Math.round(h*cap/32)*32);}
+    w=Math.max(32,w);h=Math.max(32,h);
+  }
+  var c=document.createElement('canvas');c.width=w;c.height=h;
+  var ctx=c.getContext('2d');ctx.drawImage(workCanvas,0,0,w,h);
+  var px=ctx.getImageData(0,0,w,h).data;
+  var data=new Float32Array(3*w*h);
+  var mean=[0.485,0.456,0.406],std=[0.229,0.224,0.225];
+  for(var i=0;i<w*h;i++){
+    for(var ch=0;ch<3;ch++){
+      var v=px[i*4+ch];
+      data[ch*w*h+i]=mode==='general'?(v/255-mean[ch])/std[ch]:(v/127.5-1);
+    }
+  }
+  return {tensor:new ort.Tensor('float32',data,[1,3,h,w]),w:w,h:h};
+}
+$('removeBtn').addEventListener('click',function(){
+  if(busy||!workCanvas)return;
+  busy=true;$('removeBtn').disabled=true;
+  var started=Date.now(),usedMode=mode;
+  setProgress(-1);setMsg('Loading the AI engine…','');
+  loadOrt().then(function(ort){
+    return getSession(ort,usedMode).then(function(session){
+      setProgress(-1);
+      setMsg('Removing the background on your device…','');
+      var built=buildTensor(ort);
+      var feeds={};feeds[session.inputNames[0]]=built.tensor;
+      return session.run(feeds).then(function(out){
+        var first=out[session.outputNames[0]];
+        var raw=first.data;maskW=first.dims[3];maskH=first.dims[2];
+        mask=new Float32Array(raw.length);
+        if(usedMode==='general'){
+          var mn=Infinity,mx=-Infinity,i;
+          for(i=0;i<raw.length;i++){if(raw[i]<mn)mn=raw[i];if(raw[i]>mx)mx=raw[i];}
+          var range=(mx-mn)||1;
+          for(i=0;i<raw.length;i++)mask[i]=(raw[i]-mn)/range;
+        }else{
+          for(var j=0;j<raw.length;j++)mask[j]=Math.min(1,Math.max(0,raw[j]));
+        }
+      });
+    });
+  }).then(function(){
+    renderCut();
+    showOrig=false;$('toggleOrig').textContent='Show original';$('toggleOrig').setAttribute('aria-pressed','false');
+    drawPreview();
+    $('resultTools').hidden=false;
+    $('stMode').textContent=MODELS[usedMode].label;
+    var secs=((Date.now()-started)/1000).toFixed(1);
+    setMsg('Done in '+secs+'s — background removed on your device. Pick a background colour and download.','ok');
+    $('previewNote').textContent='Checkerboard means transparent. Download PNG to keep the transparency.';
+  }).catch(function(err){
+    setMsg('Something went wrong ('+(err&&err.message?err.message:'unknown error')+'). Check your connection for the one-time model download, then tap Remove background again. Your photo was not uploaded.','err');
+  }).then(function(){
+    busy=false;$('removeBtn').disabled=false;setProgress(null);
+  });
+});
+function sampleMask(x,y){
+  var fx=x/(workCanvas.width-1||1)*(maskW-1),fy=y/(workCanvas.height-1||1)*(maskH-1);
+  var x0=Math.floor(fx),y0=Math.floor(fy);
+  var x1=Math.min(maskW-1,x0+1),y1=Math.min(maskH-1,y0+1);
+  var dx=fx-x0,dy=fy-y0;
+  var a=mask[y0*maskW+x0],b=mask[y0*maskW+x1],c=mask[y1*maskW+x0],d=mask[y1*maskW+x1];
+  return a*(1-dx)*(1-dy)+b*dx*(1-dy)+c*(1-dx)*dy+d*dx*dy;
+}
+function renderCut(){
+  if(!mask||!workCanvas)return;
+  var w=workCanvas.width,h=workCanvas.height;
+  cutCanvas=document.createElement('canvas');cutCanvas.width=w;cutCanvas.height=h;
+  var ctx=cutCanvas.getContext('2d');
+  ctx.drawImage(workCanvas,0,0);
+  var img=ctx.getImageData(0,0,w,h),px=img.data;
+  var t=parseInt($('edge').value,10)/100,denom=Math.max(0.05,1-2*t);
+  for(var y=0;y<h;y++){
+    for(var x=0;x<w;x++){
+      var m=sampleMask(x,y);
+      var a=(m-t)/denom;a=a<0?0:(a>1?1:a);
+      a=a*a*(3-2*a);
+      var i=(y*w+x)*4;
+      px[i+3]=Math.round(px[i+3]*a);
+    }
+  }
+  ctx.putImageData(img,0,0);
+  $('stDims').textContent=w+' × '+h;
+}
+function subjectBox(){
+  var w=workCanvas.width,h=workCanvas.height;
+  var minX=w,minY=h,maxX=-1,maxY=-1;
+  var step=Math.max(1,Math.floor(Math.max(w,h)/400));
+  for(var y=0;y<h;y+=step)for(var x=0;x<w;x+=step){
+    if(sampleMask(x,y)>0.08){
+      if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;
+    }
+  }
+  if(maxX<0)return{x:0,y:0,w:w,h:h};
+  var pad=Math.round(Math.max(w,h)*0.01);
+  minX=Math.max(0,minX-pad);minY=Math.max(0,minY-pad);
+  maxX=Math.min(w-1,maxX+pad);maxY=Math.min(h-1,maxY+pad);
+  return{x:minX,y:minY,w:maxX-minX+1,h:maxY-minY+1};
+}
+function compose(forDownload){
+  var src=showOrig&&!forDownload?workCanvas:cutCanvas;
+  if(!src)src=workCanvas;
+  var box=(forDownload&&$('cropBox').checked&&cutCanvas&&mask)?subjectBox():{x:0,y:0,w:src.width,h:src.height};
+  var c=document.createElement('canvas');c.width=box.w;c.height=box.h;
+  var ctx=c.getContext('2d');
+  if(!showOrig||forDownload){
+    if(bgChoice!=='transparent'){ctx.fillStyle=bgChoice;ctx.fillRect(0,0,box.w,box.h);}
+  }
+  ctx.drawImage(src,box.x,box.y,box.w,box.h,0,0,box.w,box.h);
+  return c;
+}
+function drawPreview(){
+  if(!workCanvas)return;
+  var c=compose(false);
+  preview.width=c.width;preview.height=c.height;
+  preview.getContext('2d').drawImage(c,0,0);
+  preview.classList.toggle('checker',!showOrig&&bgChoice==='transparent'&&!!cutCanvas);
+  if(cutCanvas&&$('cropBox').checked&&!showOrig){
+    var box=subjectBox();
+    $('stDims').textContent=box.w+' × '+box.h;
+  }else if(cutCanvas){
+    $('stDims').textContent=workCanvas.width+' × '+workCanvas.height;
+  }
+}
+function setBg(value,label,btn){
+  bgChoice=value;
+  document.querySelectorAll('#swatches .swatch').forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false');});
+  $('bgLabel').textContent=label;
+  drawPreview();
+}
+document.querySelectorAll('#swatches .swatch').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var v=btn.getAttribute('data-bg');
+    setBg(v,v==='transparent'?'Transparent — best for stickers, logos and product listings':('Background '+v),btn);
+  });
+});
+$('customBg').addEventListener('input',function(){
+  setBg($('customBg').value,'Background '+$('customBg').value,null);
+});
+function edgeLabel(){$('edgeVal').textContent='— '+$('edge').value+'%';}
+var edgeTimer=null;
+$('edge').addEventListener('input',function(){
+  edgeLabel();clearTimeout(edgeTimer);
+  edgeTimer=setTimeout(function(){renderCut();drawPreview();},120);
+});
+$('cropBox').addEventListener('change',drawPreview);
+$('toggleOrig').addEventListener('click',function(){
+  showOrig=!showOrig;
+  $('toggleOrig').textContent=showOrig?'Show cut-out':'Show original';
+  $('toggleOrig').setAttribute('aria-pressed',showOrig?'true':'false');
+  drawPreview();
+});
+function download(type,ext,quality){
+  if(!cutCanvas){setMsg('Remove the background first, then download.','err');return;}
+  var c=compose(true);
+  if(type==='image/jpeg'&&bgChoice==='transparent'){
+    var flat=document.createElement('canvas');flat.width=c.width;flat.height=c.height;
+    var fx=flat.getContext('2d');fx.fillStyle='#ffffff';fx.fillRect(0,0,c.width,c.height);fx.drawImage(c,0,0);c=flat;
+  }
+  c.toBlob(function(blob){
+    if(!blob){setMsg('Download failed in this browser. Try PNG.','err');return;}
+    var base=(origFile?origFile.name.replace(/\.[^.]+$/,''):'photo')+'-no-background.'+ext;
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=base;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    setMsg('Downloaded '+base+' ('+GPTools.fmtBytes(blob.size)+') ✓','ok');
+  },type,quality);
+}
+$('dlPng').addEventListener('click',function(){download('image/png','png');});
+$('dlJpg').addEventListener('click',function(){download('image/jpeg','jpg',0.92);});
+$('dlWebp').addEventListener('click',function(){download('image/webp','webp',0.92);});
+$('resetBtn').addEventListener('click',function(){
+  origFile=null;bitmap=null;workCanvas=null;cutCanvas=null;mask=null;fileEl.value='';
+  $('work').hidden=true;$('resultTools').hidden=true;
+  drop.innerHTML='<b>Tap to choose a photo</b><br>or drop or paste it here. JPG, PNG, WebP and most phone photos work. It stays on your device.';
+  setMsg('','');
+  drop.scrollIntoView({behavior:'smooth',block:'center'});
+});
+edgeLabel();
+})();
+</script>
+</body>
+</html>

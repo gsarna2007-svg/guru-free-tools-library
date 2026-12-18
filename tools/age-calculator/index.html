@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Age Calculator · example.com</title>
+<meta name="description" content="Free age calculator by Guru: exact age in years, months and days from a date of birth, total days lived, day of the week you were born, and days to your next birthday.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/age-calculator/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Age Calculator — Guru's free tools">
+<meta property="og:description" content="Free age calculator by Guru: exact age in years, months and days from a date of birth, total days lived, day of the week you were born, and days to your next birthday.">
+<meta property="og:url" content="https://example.com/tools/age-calculator/">
+<meta property="og:image" content="https://example.com/assets/og-age-calculator.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Age Calculator on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Age Calculator — Guru's free tools">
+<meta name="twitter:description" content="Free age calculator by Guru: exact age in years, months and days from a date of birth, total days lived, day of the week you were born, and days to your next birthday.">
+<meta name="twitter:image" content="https://example.com/assets/og-age-calculator.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}
+.result{margin-top:16px;background:var(--tint,#EFE7DD);border:1.5px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+.result .big{font-size:clamp(2rem,8vw,3.2rem);font-weight:900;color:var(--burg);line-height:1.05;overflow-wrap:anywhere}
+.result p{margin:8px 0 0;color:var(--muted);font-weight:650}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px;margin-top:14px}
+.stat{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.35rem;color:var(--burg)} .stat span{color:var(--muted);font-size:.9rem;font-weight:650}
+.course{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr) minmax(0,.9fr) auto;gap:8px;margin-bottom:10px;align-items:end}
+.course .btn{min-height:52px;padding:0 14px}
+@media(max-width:640px){.course{grid-template-columns:minmax(0,1fr) minmax(0,.6fr)}.course .gradef{grid-column:1}.course .rm{grid-column:2}}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.seg button{min-height:48px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--burg);border-color:var(--burg);color:#FFF8F3}
+.timerface{font-size:clamp(3.4rem,16vw,6rem);font-weight:900;text-align:center;color:var(--burg);line-height:1;font-variant-numeric:tabular-nums;margin:10px 0}
+.progress{height:14px;border-radius:999px;background:var(--tint,#EFE7DD);overflow:hidden;border:1.5px solid var(--line)}
+.progress i{display:block;height:100%;width:0;background:var(--burg);border-radius:999px;transition:width .3s linear}
+.passage{font-size:1.15rem;line-height:1.75;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:16px;overflow-wrap:anywhere}
+.passage .ok{color:#1E7B34}.passage .bad{color:#B3261E;background:rgba(179,38,30,.12);border-radius:3px}
+.passage .cur{border-bottom:3px solid var(--burg)}
+textarea.typebox{width:100%;min-height:110px;font-size:16px}
+@media(max-width:640px){.row .btn{flex:1 1 100%}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Age Calculator","url":"https://example.com/tools/age-calculator/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor" stroke="none"/></svg></span>Age <span class="accent">Calculator</span></h1>
+<p class="sub">Pick a date of birth and see the exact age in years, months and days — plus total days, the weekday of birth, and the countdown to the next birthday.</p>
+<div class="panel"><div class="row"><div class="field"><label class="f" for="dob">Date of birth</label><input type="date" id="dob"></div>
+<div class="field"><label class="f" for="atDate">Age at date</label><input type="date" id="atDate"></div></div>
+<div class="row"><button class="btn ghost" id="exampleBtn" type="button">Try example</button><button class="btn ghost" id="todayBtn" type="button">Use today</button></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+<div class="result" aria-live="polite"><div class="big" id="ageBig">—</div><p id="ageNote">Pick a date of birth to see the exact age.</p>
+<div class="stats"><div class="stat"><b id="stDays">—</b><span>total days</span></div><div class="stat"><b id="stWeeks">—</b><span>total weeks</span></div><div class="stat"><b id="stBorn">—</b><span>born on a</span></div><div class="stat"><b id="stNext">—</b><span>to next birthday</span></div></div></div></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything you type stays on your device and is processed only in this browser tab. It is never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More calculators &amp; student tools: <a href="/tools/gpa-calculator/">GPA Calculator</a> · <a href="/tools/percentage-calculator/">Percentage Calculator</a> · <a href="/tools/bmi-calculator/">BMI Calculator</a> · <a href="/tools/study-timer/">Study Timer</a> · <a href="/tools/typing-speed-test/">Typing Speed Test</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>(function(){'use strict';var $=function(id){return document.getElementById(id)};
+function parse(v){if(!v)return null;var p=v.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]);return isNaN(d)?null:d}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function calc(){var dob=parse($('dob').value),at=parse($('atDate').value)||new Date();var msg=$('msg');
+if(!dob){$('ageBig').textContent='—';$('ageNote').textContent='Pick a date of birth to see the exact age.';return}
+if(at<dob){msg.textContent='The “age at” date is before the date of birth.';msg.className='msg err';return}
+msg.textContent='';msg.className='msg';
+var y=at.getFullYear()-dob.getFullYear(),m=at.getMonth()-dob.getMonth(),d=at.getDate()-dob.getDate();
+if(d<0){m--;d+=new Date(at.getFullYear(),at.getMonth(),0).getDate()}
+if(m<0){y--;m+=12}
+var days=Math.floor((Date.UTC(at.getFullYear(),at.getMonth(),at.getDate())-Date.UTC(dob.getFullYear(),dob.getMonth(),dob.getDate()))/86400000);
+$('ageBig').textContent=y+' years';
+$('ageNote').textContent='Exactly '+y+' years, '+m+' months and '+d+' days old on '+at.toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric'})+'.';
+$('stDays').textContent=days.toLocaleString('en-CA');
+$('stWeeks').textContent=Math.floor(days/7).toLocaleString('en-CA');
+$('stBorn').textContent=dob.toLocaleDateString('en-CA',{weekday:'long'});
+var next=new Date(at.getFullYear(),dob.getMonth(),dob.getDate());
+if(next<=at)next=new Date(at.getFullYear()+1,dob.getMonth(),dob.getDate());
+var toGo=Math.round((Date.UTC(next.getFullYear(),next.getMonth(),next.getDate())-Date.UTC(at.getFullYear(),at.getMonth(),at.getDate()))/86400000);
+$('stNext').textContent=toGo+' days';
+$('ageNote').textContent+=' Next birthday: turning '+(next.getFullYear()-dob.getFullYear())+' in '+toGo+' days.';}
+$('atDate').value=iso(new Date());
+['dob','atDate'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+$('todayBtn').addEventListener('click',function(){$('atDate').value=iso(new Date());calc();});
+$('exampleBtn').addEventListener('click',function(){$('dob').value='2000-01-15';$('atDate').value=iso(new Date());calc();});
+calc();})();</script>
+</body></html>

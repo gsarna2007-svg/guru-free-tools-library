@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BMI Calculator · example.com</title>
+<meta name="description" content="Free BMI calculator by Guru: body mass index from height and weight in metric or imperial, with the standard adult category and healthy weight range. Nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/bmi-calculator/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="BMI Calculator — Guru's free tools">
+<meta property="og:description" content="Free BMI calculator by Guru: body mass index from height and weight in metric or imperial, with the standard adult category and healthy weight range. Nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/bmi-calculator/">
+<meta property="og:image" content="https://example.com/assets/og-bmi-calculator.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="BMI Calculator on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="BMI Calculator — Guru's free tools">
+<meta name="twitter:description" content="Free BMI calculator by Guru: body mass index from height and weight in metric or imperial, with the standard adult category and healthy weight range. Nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-bmi-calculator.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}
+.result{margin-top:16px;background:var(--tint,#EFE7DD);border:1.5px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+.result .big{font-size:clamp(2rem,8vw,3.2rem);font-weight:900;color:var(--burg);line-height:1.05;overflow-wrap:anywhere}
+.result p{margin:8px 0 0;color:var(--muted);font-weight:650}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px;margin-top:14px}
+.stat{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.35rem;color:var(--burg)} .stat span{color:var(--muted);font-size:.9rem;font-weight:650}
+.course{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr) minmax(0,.9fr) auto;gap:8px;margin-bottom:10px;align-items:end}
+.course .btn{min-height:52px;padding:0 14px}
+@media(max-width:640px){.course{grid-template-columns:minmax(0,1fr) minmax(0,.6fr)}.course .gradef{grid-column:1}.course .rm{grid-column:2}}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.seg button{min-height:48px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--burg);border-color:var(--burg);color:#FFF8F3}
+.timerface{font-size:clamp(3.4rem,16vw,6rem);font-weight:900;text-align:center;color:var(--burg);line-height:1;font-variant-numeric:tabular-nums;margin:10px 0}
+.progress{height:14px;border-radius:999px;background:var(--tint,#EFE7DD);overflow:hidden;border:1.5px solid var(--line)}
+.progress i{display:block;height:100%;width:0;background:var(--burg);border-radius:999px;transition:width .3s linear}
+.passage{font-size:1.15rem;line-height:1.75;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:16px;overflow-wrap:anywhere}
+.passage .ok{color:#1E7B34}.passage .bad{color:#B3261E;background:rgba(179,38,30,.12);border-radius:3px}
+.passage .cur{border-bottom:3px solid var(--burg)}
+textarea.typebox{width:100%;min-height:110px;font-size:16px}
+@media(max-width:640px){.row .btn{flex:1 1 100%}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"BMI Calculator","url":"https://example.com/tools/bmi-calculator/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8 3.8c0 5.7-8 10.7-8 10.7Z"/><path d="M6 12h4l1.5-3 2 5L15 12h3"/></svg></span>BMI <span class="accent">Calculator</span></h1>
+<p class="sub">Height and weight in, BMI out — metric or imperial, with the standard adult category and the healthy weight range for your height.</p>
+<div class="panel"><div class="seg" id="units" role="group" aria-label="Units">
+<button type="button" data-unit="metric" aria-pressed="true">Metric (cm, kg)</button>
+<button type="button" data-unit="imperial" aria-pressed="false">Imperial (ft/in, lb)</button></div>
+<div class="row" id="metricRow"><div class="field"><label class="f" for="hCm">Height (cm)</label><input type="number" id="hCm" min="50" max="300" step="any" inputmode="decimal" placeholder="170"></div>
+<div class="field"><label class="f" for="wKg">Weight (kg)</label><input type="number" id="wKg" min="10" max="500" step="any" inputmode="decimal" placeholder="65"></div></div>
+<div class="row" id="imperialRow" hidden><div class="field"><label class="f" for="hFt">Height (feet)</label><input type="number" id="hFt" min="1" max="9" step="any" inputmode="decimal" placeholder="5"></div>
+<div class="field"><label class="f" for="hIn">Inches</label><input type="number" id="hIn" min="0" max="11.9" step="any" inputmode="decimal" placeholder="7"></div>
+<div class="field"><label class="f" for="wLb">Weight (lb)</label><input type="number" id="wLb" min="20" max="1100" step="any" inputmode="decimal" placeholder="143"></div></div>
+<div class="row"><button class="btn ghost" id="exampleBtn" type="button">Try example</button></div>
+<div class="result" aria-live="polite"><div class="big" id="bmiBig">—</div><p id="bmiNote">Enter height and weight to see BMI.</p>
+<div class="stats"><div class="stat"><b id="stCat">—</b><span>adult category</span></div><div class="stat"><b id="stRange">—</b><span>healthy weight range</span></div></div></div>
+<p class="howto" style="text-align:left">BMI is a rough screening number for adults, not a diagnosis — it cannot tell muscle from fat. For anything health-related, talk to a doctor.</p></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything you type stays on your device and is processed only in this browser tab. It is never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More calculators &amp; student tools: <a href="/tools/gpa-calculator/">GPA Calculator</a> · <a href="/tools/percentage-calculator/">Percentage Calculator</a> · <a href="/tools/age-calculator/">Age Calculator</a> · <a href="/tools/study-timer/">Study Timer</a> · <a href="/tools/typing-speed-test/">Typing Speed Test</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>(function(){'use strict';var $=function(id){return document.getElementById(id)};var unit='metric';
+function calc(){var hM=0,wKg=0;
+if(unit==='metric'){hM=parseFloat($('hCm').value)/100;wKg=parseFloat($('wKg').value)}
+else{hM=((parseFloat($('hFt').value)||0)*12+(parseFloat($('hIn').value)||0))*0.0254;wKg=parseFloat($('wLb').value)*0.453592}
+if(!(hM>0.5&&hM<2.8&&wKg>5&&wKg<600)){$('bmiBig').textContent='—';$('bmiNote').textContent='Enter height and weight to see BMI.';$('stCat').textContent='—';$('stRange').textContent='—';return}
+var bmi=wKg/(hM*hM);
+var cat=bmi<18.5?'Underweight':bmi<25?'Healthy':bmi<30?'Overweight':'Obese';
+$('bmiBig').textContent=bmi.toFixed(1);
+$('stCat').textContent=cat;
+var lo=18.5*hM*hM,hi=24.9*hM*hM;
+$('stRange').textContent=unit==='metric'?lo.toFixed(1)+'–'+hi.toFixed(1)+' kg':(lo/0.453592).toFixed(0)+'–'+(hi/0.453592).toFixed(0)+' lb';
+$('bmiNote').textContent='BMI '+bmi.toFixed(1)+' — '+cat.toLowerCase()+' range for an adult. Healthy range for this height: '+$('stRange').textContent+'.';}
+document.querySelectorAll('#units button').forEach(function(x){x.addEventListener('click',function(){unit=x.dataset.unit;
+document.querySelectorAll('#units button').forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});
+$('metricRow').hidden=unit!=='metric';$('imperialRow').hidden=unit!=='imperial';calc();})});
+['hCm','wKg','hFt','hIn','wLb'].forEach(function(id){$(id).addEventListener('input',calc)});
+$('exampleBtn').addEventListener('click',function(){document.querySelector('[data-unit="metric"]').click();$('hCm').value=170;$('wKg').value=65;calc();});
+calc();})();</script>
+</body></html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barcode Generator · example.com</title>
+<meta name="description" content="Free barcode generator by Guru: Code 128, EAN-13, EAN-8 and UPC-A barcodes with check digit. Download PNG, SVG or PDF. Runs in your browser, nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/barcode-generator/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Barcode Generator — Guru's free tools">
+<meta property="og:description" content="Make Code 128, EAN and UPC barcodes. Download PNG, SVG or PDF. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/barcode-generator/">
+<meta property="og:image" content="https://example.com/assets/og-barcode-generator.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Barcode Generator on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Barcode Generator — Guru's free tools">
+<meta name="twitter:description" content="Code 128, EAN-13, EAN-8 and UPC-A barcodes. PNG, SVG or PDF.">
+<meta name="twitter:image" content="https://example.com/assets/og-barcode-generator.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Barcode Generator","url":"https://example.com/tools/barcode-generator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 5v14M8 5v14M11 5v14M15 5v14M17.5 5v14M21 5v14"/></svg></span>Barcode <span class="accent">Generator</span></h1>
+<p class="sub">Make a Code 128, EAN-13, EAN-8 or UPC-A barcode for a product, label, box or shelf tag. The check digit is worked out for you. Your data stays on your device — it all happens in your browser, and nothing is uploaded, used, shared or sold.</p>
+<div class="panel"><div class="grid">
+<div>
+<div class="field"><label class="f" for="bcType">Barcode type</label>
+<select id="bcType"><option value="code128" selected>Code 128 — any text / SKU</option><option value="ean13">EAN-13 — retail products</option><option value="ean8">EAN-8 — small products</option><option value="upca">UPC-A — North American retail</option></select></div>
+<div class="field"><label class="f" for="bcText">Number or text</label>
+<input id="bcText" type="text" value="GURU-2026" autocomplete="off" spellcheck="false" maxlength="48">
+<div class="msg" id="bcHint" aria-live="polite"></div></div>
+<div class="row"><div class="field"><label class="f" for="bcFg">Bar colour</label><input type="color" id="bcFg" value="#1a1714"></div>
+<div class="field"><label class="f" for="bcBg">Background</label><input type="color" id="bcBg" value="#ffffff"></div></div>
+<div class="row"><div class="field"><label class="f" for="bcHeight">Bar height</label>
+<select id="bcHeight"><option value="90">Short</option><option value="130" selected>Normal</option><option value="180">Tall</option></select></div>
+<div class="field"><label class="f" for="bcShow">Number under bars</label>
+<select id="bcShow"><option value="1" selected>Show</option><option value="0">Hide</option></select></div></div>
+<p class="howto" style="text-align:left">EAN and UPC need digits only. Type 12 digits for EAN-13, 7 for EAN-8 or 11 for UPC-A and I will add the check digit — or type the full number and I will verify it.</p>
+</div>
+<div class="preview">
+<canvas id="bcCanvas" width="900" height="340" style="width:min(100%,520px);background:#fff;border-radius:14px" role="img" aria-label="Your barcode preview"></canvas>
+<div class="msg" id="bcMsg" aria-live="polite"></div>
+<div class="row" style="margin-top:14px"><button class="btn" id="dlPng" type="button">Download PNG</button><button class="btn ghost" id="dlSvg" type="button">SVG</button><button class="btn ghost" id="dlPdf" type="button">PDF</button></div>
+<p class="howto" style="text-align:left">Tip: print at 100% size, keep the white quiet zone around the bars, and test-scan with your phone before printing a full batch. Dark bars on white scan best.</p>
+</div></div></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> your barcode number stays on your device and is processed only in this browser tab. It is never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More from the library: <a href="/tools/qr/">QR Code Generator</a> · <a href="/tools/image-compressor/">Image Compressor</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var canvas=$('bcCanvas'),msg=$('bcMsg'),hint=$('bcHint'),valid=false,cur=null;
+/* Code 128 width patterns, values 0-106 */
+var C128='212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112'.split(' ');
+function bitsFromWidths(w){var b='',bar=1;for(var i=0;i<w.length;i++){b+=String(bar).repeat(+w[i]);bar=bar?0:1;}return b;}
+function code128(text){
+  var vals=[104],sum=104;
+  for(var i=0;i<text.length;i++){var c=text.charCodeAt(i);if(c<32||c>126)return null;var v=c-32;vals.push(v);sum+=v*(i+1);}
+  vals.push(sum%103,106);
+  return {bits:vals.map(function(v){return bitsFromWidths(C128[v]);}).join(''),label:text};
+}
+var L=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'];
+var G=['0100111','0110011','0011011','0100001','0011101','0111001','0000101','0010001','0001001','0010111'];
+var R=['1110010','1100110','1101100','1000010','1011100','1001110','1010000','1000100','1001000','1110100'];
+var PAR=['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'];
+function checkDigit(digits,weights){var s=0;for(var i=0;i<digits.length;i++)s+=(+digits[i])*weights[i%weights.length];return String((10-(s%10))%10);}
+function ean13(t){
+  if(!/^\d{12,13}$/.test(t))return null;
+  var d=t.length===12?t+checkDigit(t,[1,3]):t;
+  if(d[12]!==checkDigit(d.slice(0,12),[1,3]))return {error:'Check digit should be '+checkDigit(d.slice(0,12),[1,3])+' for that EAN-13.'};
+  var p=PAR[+d[0]],bits='101';
+  for(var i=1;i<=6;i++)bits+=(p[i-1]==='L'?L:G)[+d[i]];
+  bits+='01010';
+  for(var j=7;j<=12;j++)bits+=R[+d[j]];
+  return {bits:bits+'101',label:d};
+}
+function ean8(t){
+  if(!/^\d{7,8}$/.test(t))return null;
+  var d=t.length===7?t+checkDigit(t,[3,1]):t;
+  if(d[7]!==checkDigit(d.slice(0,7),[3,1]))return {error:'Check digit should be '+checkDigit(d.slice(0,7),[3,1])+' for that EAN-8.'};
+  var bits='101',i;
+  for(i=0;i<4;i++)bits+=L[+d[i]];
+  bits+='01010';
+  for(i=4;i<8;i++)bits+=R[+d[i]];
+  return {bits:bits+'101',label:d};
+}
+function upca(t){
+  if(!/^\d{11,12}$/.test(t))return null;
+  var d=t.length===11?t+checkDigit(t,[3,1]):t;
+  if(d[11]!==checkDigit(d.slice(0,11),[3,1]))return {error:'Check digit should be '+checkDigit(d.slice(0,11),[3,1])+' for that UPC-A.'};
+  var bits='101',i;
+  for(i=0;i<6;i++)bits+=L[+d[i]];
+  bits+='01010';
+  for(i=6;i<12;i++)bits+=R[+d[i]];
+  return {bits:bits+'101',label:d};
+}
+var HINTS={code128:'Any letters, numbers or symbols — great for SKUs and labels.',ean13:'12 digits (I add the check digit) or the full 13.',ean8:'7 digits (I add the check digit) or the full 8.',upca:'11 digits (I add the check digit) or the full 12.'};
+var SAMPLES={code128:'GURU-2026',ean13:'590123412345',ean8:'9638507',upca:'03600029145'};
+function encode(){
+  var type=$('bcType').value,t=$('bcText').value.trim();
+  hint.textContent=HINTS[type];
+  if(!t)return null;
+  return type==='code128'?code128(t):type==='ean13'?ean13(t):type==='ean8'?ean8(t):upca(t);
+}
+function draw(){
+  var fg=$('bcFg').value,bg=$('bcBg').value,barH=+$('bcHeight').value,show=$('bcShow').value==='1';
+  cur=encode();
+  if(!cur||cur.error){
+    valid=false;
+    msg.textContent=cur&&cur.error?cur.error:'That does not fit this barcode type — check the hint above.';
+    msg.className='msg err';setBtns();return;
+  }
+  var quiet=10,modules=cur.bits.length+quiet*2,scale=3;
+  var W=modules*scale,H=barH*scale+(show?64:24);
+  canvas.width=W;canvas.height=H;
+  var ctx=canvas.getContext('2d');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=fg;
+  for(var i=0;i<cur.bits.length;i++)if(cur.bits[i]==='1')ctx.fillRect((i+quiet)*scale,12,scale,barH*scale);
+  if(show){ctx.font='600 34px ui-monospace,Menlo,Consolas,monospace';ctx.textAlign='center';ctx.fillText(cur.label,W/2,12+barH*scale+44);}
+  valid=true;msg.textContent='Ready — '+cur.label+' · test-scan, then download.';msg.className='msg ok';setBtns();
+}
+function setBtns(){['dlPng','dlSvg','dlPdf'].forEach(function(id){$(id).disabled=!valid;});}
+$('bcType').addEventListener('change',function(){$('bcText').value=SAMPLES[this.value];draw();});
+['bcText','bcFg','bcBg','bcHeight','bcShow'].forEach(function(id){$(id).addEventListener('input',draw);$(id).addEventListener('change',draw);});
+function saveBlob(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);msg.textContent='Downloaded '+name+' ✓';msg.className='msg ok';}
+$('dlPng').addEventListener('click',function(){if(valid)canvas.toBlob(function(b){saveBlob(b,'barcode-gurkirat-pro.png');},'image/png');});
+$('dlSvg').addEventListener('click',function(){
+  if(!valid||!cur)return;
+  var fg=$('bcFg').value,bg=$('bcBg').value,barH=+$('bcHeight').value,show=$('bcShow').value==='1',quiet=10;
+  var W=cur.bits.length+quiet*2,H=barH/2+(show?16:6),rects='';
+  for(var i=0;i<cur.bits.length;i++)if(cur.bits[i]==='1')rects+='<rect x="'+(i+quiet)+'" y="3" width="1" height="'+(barH/2)+'"/>';
+  var esc=cur.label.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+(W*4)+'" height="'+(H*4)+'"><rect width="'+W+'" height="'+H+'" fill="'+bg+'"/><g fill="'+fg+'">'+rects+'</g>'+(show?'<text x="'+(W/2)+'" y="'+(H-3)+'" font-family="monospace" font-size="9" text-anchor="middle" fill="'+fg+'">'+esc+'</text>':'')+'</svg>';
+  saveBlob(new Blob([svg],{type:'image/svg+xml'}),'barcode-gurkirat-pro.svg');
+});
+$('dlPdf').addEventListener('click',function(){
+  if(!valid)return;
+  canvas.toBlob(function(b){b.arrayBuffer().then(function(buf){
+    var jpg=new Uint8Array(buf),pageW=612,pageH=396,imgW=468,imgH=Math.round(imgW*canvas.height/canvas.width);
+    if(imgH>300){imgH=300;imgW=Math.round(imgH*canvas.width/canvas.height);}
+    var offX=Math.round((pageW-imgW)/2),offY=Math.round((pageH-imgH)/2);
+    var enc=new TextEncoder(),parts=[],offsets=[],len=0;
+    function push(x){var u=typeof x==='string'?enc.encode(x):x;parts.push(u);len+=u.length;}
+    function obj(n,body){offsets[n]=len;push(n+' 0 obj\n');push(body);push('\nendobj\n');}
+    push('%PDF-1.4\n');
+    obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+    obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+    obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pageW+' '+pageH+'] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>');
+    offsets[4]=len;
+    push('4 0 obj\n<< /Type /XObject /Subtype /Image /Width '+canvas.width+' /Height '+canvas.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n');
+    push(jpg);push('\nendstream\nendobj\n');
+    var content='q '+imgW+' 0 0 '+imgH+' '+offX+' '+offY+' cm /Im1 Do Q';
+    obj(5,'<< /Length '+content.length+' >>\nstream\n'+content+'\nendstream');
+    var xref=len;push('xref\n0 6\n0000000000 65535 f \n');
+    for(var i=1;i<=5;i++)push(String(offsets[i]).padStart(10,'0')+' 00000 n \n');
+    push('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF');
+    saveBlob(new Blob(parts,{type:'application/pdf'}),'barcode-gurkirat-pro.pdf');
+  });},'image/jpeg',0.95);
+});
+draw();
+})();
+</script></body></html>

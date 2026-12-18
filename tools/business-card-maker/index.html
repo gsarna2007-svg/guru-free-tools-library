@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Business Card Maker · example.com</title>
+<meta name="description" content="Free business card maker by Guru: four styles, your colours, optional website or contact QR code, print-ready 1050×600 PNG/JPG download. Nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/business-card-maker/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Business Card Maker — Guru's free tools">
+<meta property="og:description" content="Four styles, your colours, optional QR. Print-ready download.">
+<meta property="og:url" content="https://example.com/tools/business-card-maker/">
+<meta property="og:image" content="https://example.com/assets/og-business-card-maker.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Business Card Maker on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Business Card Maker — Guru's free tools">
+<meta name="twitter:description" content="Four styles, your colours, optional QR. Print-ready download.">
+<meta name="twitter:image" content="https://example.com/assets/og-business-card-maker.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}
+.entry{border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;background:var(--paper)}
+.entry .row>*{flex:1 1 120px}.entry label.f{font-size:.85rem;margin-bottom:5px}.entry .field{margin-bottom:10px}
+.del{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}
+.paper{background:#fff;color:#1A1714;border-radius:16px;border:1.5px solid #E3DAD0;padding:26px 24px;text-align:left;box-shadow:0 14px 34px rgba(26,23,20,.10);overflow-wrap:anywhere;line-height:1.65;font-size:.98rem;white-space:pre-wrap}
+.paper h2{margin:0 0 6px;font-size:1.3rem;color:#6E1423;white-space:normal}.paper h3{margin:18px 0 6px;color:#6E1423;white-space:normal}
+.bar-row{display:grid;grid-template-columns:minmax(90px,1fr) 2fr auto;gap:10px;align-items:center;margin:8px 0;text-align:left;font-size:.92rem}
+.bar{height:14px;background:var(--tint);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#6E1423,#8E1B30);border-radius:999px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--surface);box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0}.sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--burg)}
+.sig-prev{background:#fff;color:#1A1714;border:1.5px solid #E3DAD0;border-radius:16px;padding:22px;text-align:left;overflow-wrap:anywhere}
+canvas.cardcv{width:100%;height:auto;border-radius:14px;box-shadow:0 14px 34px rgba(26,23,20,.16)}
+@media(max-width:560px){.paper,.sig-prev{padding:20px 16px}.bar-row{grid-template-columns:1fr auto}.bar-row .bar{grid-column:1/-1;order:3}}
+@media print{body>*{display:none!important}.paper{position:absolute;inset:0;border:none;box-shadow:none;border-radius:0}@page{size:letter;margin:16mm}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Business Card Maker","url":"https://example.com/tools/business-card-maker/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+<script src="/tools/qrcode.js?v=20261218a"></script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M13 10h5M13 14h5M6 16c.6-1.4 4.4-1.4 5 0"/></svg></span>Business Card <span class="accent">Maker</span></h1>
+<p class="sub">A clean business card in a minute — four styles, your colour, optional <b>QR code</b>, print-ready download. It opens with a made-up example.</p>
+<div class="panel"><div class="grid">
+<div>
+<div class="field"><label class="f" for="name">Your name</label><input id="name" type="text" placeholder="e.g. Alex Example"></div>
+<div class="row"><div class="field"><label class="f" for="role">Job title</label><input id="role" type="text" placeholder="e.g. Marketing Assistant"></div>
+<div class="field"><label class="f" for="company">Company</label><input id="company" type="text" placeholder="e.g. Example Studio"></div></div>
+<div class="row"><div class="field"><label class="f" for="phone">Phone</label><input id="phone" type="tel" placeholder="+1 506 555 0123"></div>
+<div class="field"><label class="f" for="email">Email</label><input id="email" type="email" placeholder="you@example.com"></div></div>
+<div class="row"><div class="field"><label class="f" for="website">Website</label><input id="website" type="text" placeholder="example.com"></div>
+<div class="field"><label class="f" for="address">City / address (optional)</label><input id="address" type="text" placeholder="Dieppe, New Brunswick"></div></div>
+<div class="row"><div class="field"><label class="f" for="template">Style</label><select id="template"><option value="classic">Classic — clean, accent line</option><option value="banner">Banner — colour block left</option><option value="dark">Dark — full colour card</option><option value="minimal">Minimal — lots of space</option></select></div>
+<div class="field"><label class="f" for="qr">QR code</label><select id="qr"><option value="off">No QR</option><option value="website">QR to my website</option><option value="vcard">QR saves my contact</option></select></div></div>
+<div class="field"><label class="f">Accent colour</label><div class="swatches" id="swatches"></div></div>
+<div class="field"><label class="f" for="customColor">Or pick any colour</label><input id="customColor" type="color" value="#6E1423"></div>
+<div class="row"><button class="btn ghost" id="exampleBtn" type="button">Load example</button><button class="btn ghost" id="blankBtn" type="button">Start blank</button></div>
+<p class="howto" style="text-align:left">Downloads are <b>1050 × 600 px</b> — the standard 3.5 × 2 inch card at 300 dpi, ready for a print shop. Keep text away from the edges when you print with bleed.</p>
+</div>
+<div class="preview">
+<canvas class="cardcv" id="cv" width="1050" height="600" aria-label="Business card preview"></canvas>
+<div class="row" style="margin-top:14px"><button class="btn" id="pngBtn" type="button">Download PNG</button><button class="btn ghost" id="jpgBtn" type="button">Download JPG</button></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+</div></div></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything you type stays on your device and is processed only in this browser tab. It is never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More office tools: <a href="/tools/timesheet-calculator/">Timesheet Calculator</a> · <a href="/tools/expense-tracker/">Expense Tracker</a> · <a href="/tools/meeting-notes-generator/">Meeting Notes</a> · <a href="/tools/business-card-maker/">Business Card Maker</a> · <a href="/tools/email-signature-generator/">Email Signature</a> · <a href="/tools/invoice-generator/">Invoice Generator</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>(function(){'use strict';
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function v(id){var e=$(id);return e?(e.value||'').trim():'';}
+function dl(name,blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},3000);}
+function dlText(name,text,type){dl(name,new Blob([text],{type:type||'text/plain;charset=utf-8'}));}
+function copyTxt(t){var m=$('msg');function done(){if(m){m.textContent='Copied ✓';m.className='msg ok';}}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback();});}else fallback();
+ function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){if(m){m.textContent='Copy did not work — select the text and copy it manually.';m.className='msg err';}}ta.remove();}}
+function money(n,cur){try{return new Intl.NumberFormat(undefined,{style:'currency',currency:cur||'CAD'}).format(n);}catch(e){return (cur||'')+' '+n.toFixed(2);}}
+function csvCell(s){s=String(s==null?'':s);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+
+var accent='#6E1423',SW=['#6E1423','#1A1714','#14532D','#1E3A5F','#7C4A12','#5B21B6','#0F766E','#B3261E'];
+var swEl=$('swatches');
+SW.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='sw';b.style.background=c;
+ b.setAttribute('aria-label','Accent colour '+c);b.setAttribute('aria-pressed',c===accent?'true':'false');
+ b.addEventListener('click',function(){accent=c;$('customColor').value=c;syncSw();draw();});swEl.appendChild(b);});
+function syncSw(){swEl.querySelectorAll('.sw').forEach(function(b,i){b.setAttribute('aria-pressed',SW[i]===accent?'true':'false');});}
+$('customColor').addEventListener('input',function(){accent=$('customColor').value;syncSw();draw();});
+function qrPayload(){var mode=v('qr');if(mode==='off')return '';
+ var site=v('website');if(site&&!/^https?:\/\//i.test(site))site='https://'+site;
+ if(mode==='website')return site;
+ return 'BEGIN:VCARD\nVERSION:3.0\nFN:'+v('name')+'\nORG:'+v('company')+'\nTITLE:'+v('role')
+  +'\nTEL:'+v('phone')+'\nEMAIL:'+v('email')+'\nURL:'+site+'\nEND:VCARD';}
+function drawQR(c,x,y,size,dark){var payload=qrPayload();if(!payload||!window.GurkiratQR)return;
+ try{var qr=new GurkiratQR.QRCode(0,GurkiratQR.QRErrorCorrectLevel.M);
+ qr.addData(unescape(encodeURIComponent(payload)));qr.make();
+ var n=qr.getModuleCount(),q=2,cell=size/(n+q*2);
+ c.fillStyle='#ffffff';c.fillRect(x,y,size,size);c.fillStyle=dark||'#1A1714';
+ for(var r=0;r<n;r++)for(var col=0;col<n;col++)if(qr.isDark(r,col))c.fillRect(x+(col+q)*cell,y+(r+q)*cell,cell+0.5,cell+0.5);}catch(e){}}
+function fit(c,text,maxW,weight,px,family){var s=px;c.font=weight+' '+s+'px '+family;
+ while(c.measureText(text).width>maxW&&s>18){s-=4;c.font=weight+' '+s+'px '+family;}return s;}
+function draw(){var cv=$('cv'),c=cv.getContext('2d'),W=1050,H=600,tpl=v('template');
+ var name=v('name')||'Your Name',role=v('role'),company=v('company');
+ var contact=[v('phone'),v('email'),v('website'),v('address')].filter(Boolean);
+ var dark=tpl==='dark',ink=dark?'#FFF8F3':'#1A1714',muted=dark?'rgba(255,248,243,.82)':'#463F45';
+ c.fillStyle=dark?accent:(tpl==='minimal'?'#FFFFFF':'#FAF7F2');c.fillRect(0,0,W,H);
+ var x=76;
+ if(tpl==='banner'){c.fillStyle=accent;c.fillRect(0,0,300,H);
+  c.fillStyle='#FFF8F3';c.textAlign='center';
+  var initials=name.split(/\s+/).map(function(w){return w[0]||'';}).join('').slice(0,2).toUpperCase();
+  c.font='700 120px Georgia,serif';c.fillText(initials,150,300);
+  if(company){fit(c,company,240,'700',34,'system-ui,Arial');c.fillText(company,150,380);}
+  c.textAlign='left';x=368;}
+ if(tpl==='classic'){c.fillStyle=accent;c.fillRect(0,0,W,26);c.fillRect(76,150,110,10);}
+ if(tpl==='minimal'){c.fillStyle=accent;c.beginPath();c.arc(92,108,16,0,7);c.fill();}
+ var maxW=(v('qr')!=='off'?W-x-300:W-x-76);
+ c.fillStyle=ink;var ny=tpl==='banner'?190:250;
+ fit(c,name,maxW,'700',tpl==='minimal'?72:80,'Georgia,serif');c.fillText(name,x,ny);
+ var y=ny+58;
+ if(role){c.fillStyle=dark?'#FFF8F3':accent;fit(c,role.toUpperCase(),maxW,'800',34,'system-ui,Arial');c.fillText(role.toUpperCase(),x,y);y+=50;}
+ if(company&&tpl!=='banner'){c.fillStyle=muted;c.font='600 36px system-ui,Arial';c.fillText(company,x,y);y+=44;}
+ y=Math.max(y+36,430);
+ c.fillStyle=muted;c.font='500 34px system-ui,Arial';
+ contact.slice(0,4).forEach(function(line){fit(c,line,maxW,'500',34,'system-ui,Arial');c.fillText(line,x,y);y+=48;});
+ if(v('qr')!=='off')drawQR(c,W-262,H-262,196,dark?'#1A1714':'#1A1714');
+}
+function example(){$('name').value='Alex Example';$('role').value='Marketing Assistant';$('company').value='Example Studio';
+ $('phone').value='+1 506 555 0123';$('email').value='alex@example.com';$('website').value='example.com';
+ $('address').value='Dieppe, New Brunswick';$('template').value='classic';$('qr').value='website';
+ accent='#6E1423';$('customColor').value=accent;syncSw();draw();}
+function blank(){['name','role','company','phone','email','website','address'].forEach(function(id){$(id).value='';});
+ $('qr').value='off';draw();$('name').focus();}
+['name','role','company','phone','email','website','address','template','qr'].forEach(function(id){
+ $(id).addEventListener('input',draw);$(id).addEventListener('change',draw);});
+$('exampleBtn').addEventListener('click',example);$('blankBtn').addEventListener('click',blank);
+function save(type){draw();$('cv').toBlob(function(b){if(b){dl('business-card.'+(type==='image/png'?'png':'jpg'),b);
+ $('msg').textContent='Card downloaded ✓ 1050 × 600 px, print-ready.';$('msg').className='msg ok';}},type,0.95);}
+$('pngBtn').addEventListener('click',function(){save('image/png');});
+$('jpgBtn').addEventListener('click',function(){save('image/jpeg');});
+example();
+})();</script></body></html>

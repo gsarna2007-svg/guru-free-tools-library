@@ -1,0 +1,9 @@
+# Background Remover model/runtime assets: correct MIME types + long cache
+AddType application/wasm .wasm
+AddType text/javascript .mjs
+AddType application/octet-stream .onnx
+<FilesMatch "\.(wasm|mjs|onnx|js)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </IfModule>
+</FilesMatch>

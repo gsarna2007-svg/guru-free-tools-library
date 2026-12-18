@@ -1,0 +1,16 @@
+# example.com/ls — public link shortener.
+# /ls/<slug> is handled by index.php; no folder per link is ever created.
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /ls/
+    # Real files (none besides index.php) are served as-is.
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
+    RewriteRule ^([A-Za-z0-9][A-Za-z0-9_-]{0,39})/?$ index.php?slug=$1 [L,QSA]
+    RewriteRule . - [R=404,L]
+</IfModule>
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

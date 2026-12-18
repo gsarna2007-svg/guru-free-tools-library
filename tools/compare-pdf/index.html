@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compare PDF · example.com</title>
+<meta name="description" content="Free PDF compare by Guru: see what changed between two versions of a PDF, line by line, in your browser. Nothing uploaded, no sign-up.">
+<meta name="author" content="Gurkiratsingh Sarna">
+<link rel="canonical" href="https://example.com/tools/compare-pdf/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Compare PDF — Guru's free tools">
+<meta property="og:description" content="Spot what changed between two PDFs. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://example.com/tools/compare-pdf/">
+<meta property="og:image" content="https://example.com/assets/og-compare-pdf.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Compare PDF on example.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Compare PDF — Guru's free tools">
+<meta name="twitter:description" content="Spot what changed between two PDFs. Free, no sign-up, nothing uploaded.">
+<meta name="twitter:image" content="https://example.com/assets/og-compare-pdf.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Compare PDF","url":"https://example.com/tools/compare-pdf/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+<style>.app-ico{display:inline-flex;width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-9px;margin-right:10px;box-shadow:0 8px 20px rgba(110,20,35,.28)}
+.app-ico svg{width:25px;height:25px}
+.ai-badge{display:inline-flex;vertical-align:middle;margin-left:8px;padding:3px 9px;border-radius:999px;background:#FFDD00;color:#111;border:1.5px solid #111;font-size:.72rem;font-weight:900;letter-spacing:.04em;line-height:1.2;white-space:nowrap}
+.bar{height:12px;border-radius:999px;background:var(--tint);border:1.5px solid var(--line);overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6E1423,#8E1B30);border-radius:999px;transition:width .25s ease}
+.outbox{width:100%;min-height:180px;white-space:pre-wrap;overflow-wrap:anywhere}
+.diff{border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;background:var(--paper);max-height:420px;overflow:auto;line-height:1.55;font-size:.95rem}
+.diff .add{background:rgba(30,122,70,.16);border-radius:6px;padding:1px 4px}
+.diff .del{background:rgba(179,38,30,.14);border-radius:6px;padding:1px 4px;text-decoration:line-through}
+.diff p{margin:0 0 8px}
+.cropwrap{position:relative;max-width:520px;margin:0 auto}
+.cropwrap canvas{width:100%;height:auto;display:block;border-radius:14px;border:1.5px solid var(--line);background:#fff}
+.cropbox{position:absolute;border:2.5px dashed #6E1423;background:rgba(110,20,35,.08);pointer-events:none;border-radius:4px}
+.checkrow{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 14px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span>
+    <span class="sp"></span>
+    <button class="pill" id="shareTool" type="button">Share</button>
+    <button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button>
+    <a class="pill" href="/tools/">All tools</a>
+  </header>
+  <p class="eyebrow">Guru's free tool library</p>
+  <h1><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="16" rx="2"/><path d="M5.5 9h3M5.5 13h3M15.5 9h3M15.5 13h2"/></svg></span>Compare <span class="accent">PDF</span></h1>
+  <p class="sub">Two versions of a contract, resume or report? See exactly which lines were added or removed. Both PDFs stay on your device.</p>
+  <div class="panel">
+<div class="drop" id="dropA" tabindex="0" role="button" aria-label="Tap to choose the first PDF"><b>Tap to choose the first PDF</b><br>the older version. It stays on your device.</div>
+    <input type="file" id="dropAInput" accept="application/pdf,.pdf" hidden>
+    <div style="height:12px"></div>
+<div class="drop" id="dropB" tabindex="0" role="button" aria-label="Tap to choose the second PDF"><b>Tap to choose the second PDF</b><br>the newer version. It stays on your device.</div>
+    <input type="file" id="dropBInput" accept="application/pdf,.pdf" hidden>
+    <div id="work" hidden>
+<div class="stats"><div class="stat"><small>First PDF</small><strong id="stA">—</strong></div><div class="stat"><small>Second PDF</small><strong id="stB">—</strong></div><div class="stat"><small>Lines added</small><strong id="stAdd">—</strong></div><div class="stat"><small>Lines removed</small><strong id="stDel">—</strong></div></div>
+      <div class="bar" id="barWrap" hidden><i id="barFill"></i></div>
+      <div class="diff" id="diffOut" hidden></div>
+      <div class="row" style="margin-top:14px"><button class="btn" id="goBtn" type="button">Compare PDFs</button><button class="btn ghost" id="dlBtn" type="button" disabled>Download report (.txt)</button><button class="btn ghost" id="clearBtn" type="button">Clear</button></div>
+      <div class="msg" id="msg" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything happens only in this browser tab, on your device. Your files are never uploaded, used, shared or sold — not now, not later — and closing the tab removes them completely.</span></div>
+  <p class="howto"><b>Good to know:</b> I compare the words, line by line — layout-only changes (fonts, spacing, pictures) will not show. Scanned PDFs have no words to compare; run them through OCR first.</p>
+  <p class="howto">More from the library: <a href="/tools/ocr-pdf/">OCR PDF & Image</a> · <a href="/tools/redact-pdf/">Redact PDF</a> · <a href="/tools/sign-pdf/">Sign PDF</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+  <footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script src="/tools/pdf-common.js?v=20261219a"></script>
+<script>(function(){'use strict';
+function $(id){return document.getElementById(id)}
+
+var fileA=null,fileB=null,report='',busy=false;
+function say(t,cls){var m=$('msg');m.textContent=t;m.className='msg '+(cls||'');}
+function progress(p){$('barWrap').hidden=false;$('barFill').style.width=Math.round(p*100)+'%';}
+function ready(){
+  $('work').hidden=!(fileA||fileB);
+  $('stA').textContent=fileA?fileA.name:'—';
+  $('stB').textContent=fileB?fileB.name:'—';
+  if(fileA&&fileB)say('Both ready. Tap “Compare PDFs”.','');
+}
+GPPdf.wireDrop($('dropA'),$('dropAInput'),function(l){var f=l&&l[0];if(!f)return;if(!GPPdf.isPdf(f)){say('First file is not a PDF.','err');return;}fileA=f;ready();});
+GPPdf.wireDrop($('dropB'),$('dropBInput'),function(l){var f=l&&l[0];if(!f)return;if(!GPPdf.isPdf(f)){say('Second file is not a PDF.','err');return;}fileB=f;ready();});
+$('clearBtn').addEventListener('click',function(){fileA=fileB=null;report='';$('diffOut').hidden=true;$('dlBtn').disabled=true;ready();$('work').hidden=true;say('Cleared.','');});
+$('dlBtn').addEventListener('click',function(){if(report){GPPdf.downloadBlob(new Blob([report],{type:'text/plain;charset=utf-8'}),'pdf-compare-report.txt');say('Downloaded ✓','ok');}});
+function linesOf(pages){
+  var out=[];
+  pages.forEach(function(p){p.text.split('\n').forEach(function(l){l=l.trim();if(l)out.push(l);});});
+  return out;
+}
+function diffLines(a,b){
+  var n=a.length,m=b.length;
+  if(n*m>4000000){
+    var inB={},inA={},ops=[];
+    b.forEach(function(l){inB[l]=(inB[l]||0)+1;});
+    a.forEach(function(l){inA[l]=(inA[l]||0)+1;});
+    a.forEach(function(l){if(inB[l]>0)inB[l]--;else ops.push({t:'del',l:l});});
+    b.forEach(function(l){if(inA[l]>0)inA[l]--;else ops.push({t:'add',l:l});});
+    return ops;
+  }
+  var dp=[];
+  for(var i=0;i<=n;i++){dp.push(new Uint32Array(m+1));}
+  for(var i=n-1;i>=0;i--)for(var j=m-1;j>=0;j--)
+    dp[i][j]=a[i]===b[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+  var ops=[],x=0,y=0;
+  while(x<n&&y<m){
+    if(a[x]===b[y]){ops.push({t:'same',l:a[x]});x++;y++;}
+    else if(dp[x+1][y]>=dp[x][y+1]){ops.push({t:'del',l:a[x]});x++;}
+    else{ops.push({t:'add',l:b[y]});y++;}
+  }
+  while(x<n)ops.push({t:'del',l:a[x++]});
+  while(y<m)ops.push({t:'add',l:b[y++]});
+  return ops;
+}
+$('goBtn').addEventListener('click',async function(){
+  if(busy)return;
+  if(!fileA||!fileB){say('Choose both PDFs first.','err');return;}
+  busy=true;$('goBtn').disabled=true;progress(0.05);say('Reading both PDFs…','');
+  try{
+    var pa=await GPPdf.extractText(fileA,function(p,t){progress(0.05+0.4*p/t);});
+    var pb=await GPPdf.extractText(fileB,function(p,t){progress(0.45+0.4*p/t);});
+    var a=linesOf(pa),b=linesOf(pb);
+    if(!a.length||!b.length)throw new Error('One of those PDFs has no readable text (probably a scan). Run it through the OCR tool first.');
+    var ops=diffLines(a,b);
+    var added=ops.filter(function(o){return o.t==='add';}).length;
+    var removed=ops.filter(function(o){return o.t==='del';}).length;
+    $('stAdd').textContent=added;$('stDel').textContent=removed;
+    var htmlOut='',rep='PDF compare report\nFirst: '+fileA.name+' ('+pa.length+' pages)\nSecond: '+fileB.name+' ('+pb.length+' pages)\nAdded lines: '+added+' · Removed lines: '+removed+'\n\n';
+    var shown=0;
+    ops.forEach(function(o){
+      if(o.t==='same'){rep+='  '+o.l+'\n';}
+      else if(o.t==='add'){rep+='+ '+o.l+'\n';if(shown<300){htmlOut+='<p><span class="add">+ '+GPPdf.escXml(o.l)+'</span></p>';shown++;}}
+      else{rep+='- '+o.l+'\n';if(shown<300){htmlOut+='<p><span class="del">- '+GPPdf.escXml(o.l)+'</span></p>';shown++;}}
+    });
+    report=rep;
+    $('diffOut').innerHTML=htmlOut||'<p>No text differences — the words are identical.</p>';
+    $('diffOut').hidden=false;
+    $('dlBtn').disabled=false;
+    progress(1);
+    say(added||removed?('Done — '+added+' line'+(added===1?'':'s')+' added, '+removed+' removed. Full report downloads below.'):'Done — no text differences. The words are identical.','ok');
+  }catch(e){say(e&&e.message?e.message:'Something went wrong comparing those PDFs.','err');$('barWrap').hidden=true;}
+  busy=false;$('goBtn').disabled=false;
+});
+
+})();
+</script>
+</body>
+</html>

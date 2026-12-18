@@ -1,0 +1,39 @@
+Background Remover — third-party open-source notices
+example.com/tools/background-remover/
+
+This tool runs entirely in your browser. The AI model files and runtime
+below are served from example.com and downloaded to your device on first
+use. Your photo is never uploaded.
+
+1. U2-Net small (u2netp.onnx) — General mode
+   U^2-Net: Going Deeper with Nested U-Structure for Salient Object
+   Detection (Qin et al., Pattern Recognition 2020).
+   Source: https://github.com/xuebinqin/U-2-Net
+   ONNX file as distributed by the rembg project:
+   https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx
+   SHA-256: 309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8
+   Licence: Apache License 2.0
+   https://www.apache.org/licenses/LICENSE-2.0
+
+2. MODNet (modnet_quantized.onnx) — People mode
+   MODNet: Real-Time Trimap-Free Portrait Matting via Objective
+   Decomposition (Ke et al., AAAI 2022).
+   Source: https://github.com/ZHKKKe/MODNet
+   Quantized ONNX export via Xenova/modnet:
+   https://huggingface.co/Xenova/modnet
+   SHA-256: 92e49898c3e05a6d7a944fc67a8cb87c4aad754ffb6ebd949528c7d1105fee3a
+   Licence: Apache License 2.0
+   https://www.apache.org/licenses/LICENSE-2.0
+
+3. ONNX Runtime Web 1.22.0 (ort.wasm.min.js,
+   ort-wasm-simd-threaded.wasm, ort-wasm-simd-threaded.mjs)
+   Copyright (c) Microsoft Corporation.
+   Source: https://github.com/microsoft/onnxruntime
+   Licence: MIT License
+   https://opensource.org/licenses/MIT
+
+Apache License 2.0 summary: you may use, reproduce and distribute the
+work, with attribution and licence notices preserved, no warranty.
+MIT License summary: you may use, copy, modify and distribute the
+software, with the copyright and permission notices preserved, no
+warranty.

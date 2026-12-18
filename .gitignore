@@ -1,0 +1,26 @@
+# Secrets and private data — never commit
+**/private/
+gemini-config.php
+*.env
+.env*
+*secret*
+*credentials*
+*.key
+*.pem
+
+# Runtime data
+tool-usage.json
+tool-feedback.json
+tool-suggestions.json
+short-links.json
+gemini-rate.json
+ai-blog.json
+
+# Local junk
+.DS_Store
+Thumbs.db
+__pycache__/
+*.log
+*.tmp
+*.muse-github-snapshot-sync.json
+*.muse-github-snapshot-sync.json.tmp-*

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Citation Generator · example.com</title>
+<meta name="description" content="Free citation generator by Guru: APA 7th, MLA 9th and Chicago citations for books, journals, websites and news, with in-text citations and a saved bibliography. Nothing uploaded.">
+<meta name="author" content="Gurkiratsingh Sarna"><link rel="canonical" href="https://example.com/tools/citation-generator/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="example.com">
+<meta property="og:title" content="Citation Generator — Guru's free tools">
+<meta property="og:description" content="APA, MLA and Chicago citations in seconds, with in-text citations.">
+<meta property="og:url" content="https://example.com/tools/citation-generator/">
+<meta property="og:image" content="https://example.com/assets/og-citation-generator.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Citation Generator on example.com">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Citation Generator — Guru's free tools">
+<meta name="twitter:description" content="APA, MLA and Chicago citations in seconds, with in-text citations.">
+<meta name="twitter:image" content="https://example.com/assets/og-citation-generator.jpg">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/tools/tools.css?v=20261219hd1">
+<style>.app-ico-sm{display:inline-flex;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6E1423,#4A0E18);color:#FFF8F3;align-items:center;justify-content:center;vertical-align:-8px;margin-right:9px;box-shadow:0 7px 18px rgba(110,20,35,.28)}.app-ico-sm svg{width:22px;height:22px}
+textarea{width:100%;min-height:64px;resize:vertical}
+.out-card{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;text-align:left}
+.out-card h3{margin:0 0 6px;font-size:.95rem;color:#6E1423}
+.out-card p{margin:0;line-height:1.6;overflow-wrap:anywhere}
+.mini{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;cursor:pointer}
+.mini:hover{border-color:#6E1423}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+@media(max-width:560px){.btnrow .btn,.btnrow .mini{flex:1}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Citation Generator","url":"https://example.com/tools/citation-generator/","applicationCategory":"EducationApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@id":"https://example.com/#person"}}</script>
+</head><body><div class="wrap">
+<header class="top"><a class="wordmark" href="/">gurkirat<b>.pro</b></a><span class="gp-country-flag" data-gp-flag role="img" aria-label="Currently in Canada" title="Currently in Canada"><img src="/assets/flags/ca.svg" alt="" width="22" height="15" loading="eager" decoding="async"></span><span class="sp"></span><button class="pill" id="shareTool" type="button">Share</button><button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button><a class="pill" href="/tools/">All tools</a></header>
+<p class="eyebrow">Guru's free tool library</p>
+<h1><span class="app-ico-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>Citation <span class="accent">Generator</span></h1>
+<p class="sub">Type the source once and get <b>APA 7th, MLA 9th and both Chicago styles</b> — plus the in-text citation. It opens with a made-up example.</p>
+<div class="panel"><div class="grid">
+<div>
+<div class="field"><label class="f" for="srcType">What are you citing?</label><select id="srcType"><option value="book">Book</option><option value="journal">Journal article</option><option value="website">Website / web page</option><option value="news">Newspaper / magazine article</option></select></div>
+<div class="field"><label class="f" for="authors">Author(s) — Last, First; separate authors with ;</label><input id="authors" type="text" placeholder="e.g. Smith, John; Lee, Maria"></div>
+<div class="row"><div class="field"><label class="f" for="year">Year published</label><input id="year" type="text" inputmode="numeric" placeholder="e.g. 2024"></div>
+<div class="field"><label class="f" for="edition">Edition (books, optional)</label><input id="edition" type="text" placeholder="e.g. 3rd"></div></div>
+<div class="field"><label class="f" for="title">Title of the book / article / page</label><input id="title" type="text" placeholder="e.g. The Study Skills Handbook"></div>
+<div class="field"><label class="f" for="container">Publisher, journal, newspaper or website name</label><input id="container" type="text" placeholder="e.g. Oxford University Press"></div>
+<div class="row"><div class="field"><label class="f" for="volume">Volume (journals)</label><input id="volume" type="text" placeholder="e.g. 12"></div>
+<div class="field"><label class="f" for="issue">Issue (journals)</label><input id="issue" type="text" placeholder="e.g. 3"></div>
+<div class="field"><label class="f" for="pages">Pages</label><input id="pages" type="text" placeholder="e.g. 45-67"></div></div>
+<div class="field"><label class="f" for="doi">DOI or URL (optional)</label><input id="doi" type="text" placeholder="e.g. 10.1234/abcd or https://…"></div>
+<div class="field"><label class="f" for="accessed">Date you accessed it (websites)</label><input id="accessed" type="date"></div>
+<div class="row"><button class="btn ghost" id="exampleBtn" type="button">Load example</button><button class="btn ghost" id="blankBtn" type="button">Start blank</button></div>
+<p class="howto" style="text-align:left">All styles update as you type. Always check against your teacher's guide — schools sometimes ask for small changes. Titles are kept exactly as you type them, so use sentence case for APA and title case for MLA/Chicago.</p>
+</div>
+<div class="preview"><div id="outs"></div>
+<div class="btnrow"><button class="btn" id="addBtn" type="button">＋ Add APA to my bibliography</button><button class="btn ghost" id="dlBtn" type="button">Download .txt</button></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+<div id="bibWrap" style="margin-top:16px;text-align:left"><h2 style="font-size:1.05rem;margin:0 0 8px">My bibliography <span id="bibCount"></span></h2><div id="bibList"></div>
+<div class="btnrow"><button class="mini" id="copyBib" type="button">Copy bibliography</button><button class="mini" id="clearBib" type="button">Clear list</button></div></div>
+</div></div></div>
+<div class="priv"><span aria-hidden="true">🔒</span><span><b>Your data is safe:</b> everything you type stays on your device and is processed only in this browser tab. It is never uploaded, used, shared or sold — not now, not later. No sign-up, no watermark.</span></div>
+<p class="howto">More from the library: <a href="/tools/flashcard-maker/">Flashcard Maker</a> · <a href="/tools/timetable-maker/">Timetable Maker</a> · <a href="/tools/sop-generator/">SOP Generator</a> · <a href="/tools/">All tools</a></p>
+<section class="gp-bmc-wrap" aria-label="Support Guru's free tools"><p class="gp-bmc-title">Found this tool useful?</p><p class="gp-bmc-sub">It is free, with no sign-up. If it saved you time, you can support Guru with a coffee.</p><a class="gp-bmc" href="https://www.buymeacoffee.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Buy Gurkirat a coffee on Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg><span>Buy me a coffee</span></a></section>
+<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="/ls/">Short links</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></footer>
+</div>
+<script src="/tools/tools.js?v=20261219fb1"></script>
+<script>(function(){
+'use strict';var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function v(id){return ($(id).value||'').trim()}
+function authors(){return v('authors').split(';').map(function(a){a=a.trim();if(!a)return null;var p=a.split(',');return{last:(p[0]||'').trim(),first:(p.slice(1).join(',')||'').trim()}}).filter(Boolean)}
+function initials(f){return f.split(/[\s-]+/).filter(Boolean).map(function(w){return w[0].toUpperCase()+'.'}).join(' ')}
+function apaAuthors(A){if(!A.length)return'';var L=A.map(function(a){return a.last+(a.first?', '+initials(a.first):'')});
+ if(L.length===1)return L[0];if(L.length<=20)return L.slice(0,-1).join(', ')+', & '+L[L.length-1];
+ return L.slice(0,19).join(', ')+', … '+L[L.length-1]}
+function mlaAuthors(A){if(!A.length)return'';if(A.length===1)return A[0].last+(A[0].first?', '+A[0].first:'');
+ if(A.length===2)return A[0].last+', '+A[0].first+', and '+A[1].first+' '+A[1].last;
+ return A[0].last+', '+A[0].first+', et al.'}
+function chiAuthors(A){if(!A.length)return'';var L=A.map(function(a,i){return i===0?a.last+', '+a.first:a.first+' '+a.last});
+ if(L.length===1)return L[0];if(L.length<=10)return L.slice(0,-1).join(', ')+', and '+L[L.length-1];
+ return L.slice(0,7).join(', ')+', et al.'}
+function doiUrl(d){if(!d)return'';if(/^https?:\/\//i.test(d))return d;return 'https://doi.org/'+d.replace(/^doi:\s*/i,'')}
+var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function accLong(){var d=v('accessed');if(!d)return'';var p=d.split('-');return (+p[2])+' '+MONTHS[+p[1]-1]+' '+p[0]}
+function clean(s){return s.replace(/\s+/g,' ').replace(/\.\./g,'.').replace(/\s+\./g,'.').replace(/,\./g,'.').trim()}
+function build(){
+ var type=v('srcType'),A=authors(),y=v('year')||'n.d.',t=v('title')||'Untitled',c=v('container'),
+ vol=v('volume'),iss=v('issue'),pg=v('pages'),link=doiUrl(v('doi')),ed=v('edition');
+ var apa,mla,chiAD,chiNB;
+ var edApa=ed?' ('+ed+' ed.)':'',edMla=ed?', '+ed+' ed.':'',edChi=ed?' '+ed+' ed.':'';
+ if(type==='book'){
+  apa=clean(apaAuthors(A)+' ('+y+'). '+t+edApa+'. '+c+'. '+link);
+  mla=clean(mlaAuthors(A)+'. '+t+edMla+', '+c+', '+y+'.');
+  chiAD=clean(chiAuthors(A)+'. '+y+'. '+t+'.'+edChi+' '+c+'.');
+  chiNB=clean(chiAuthors(A)+'. '+t+'.'+edChi+' '+c+', '+y+'.');
+ }else if(type==='journal'){
+  var vip=(vol?' '+vol:'')+(iss?'('+iss+')':'')+(pg?', '+pg:'');
+  apa=clean(apaAuthors(A)+' ('+y+'). '+t+'. '+c+','+vip+'. '+link);
+  mla=clean(mlaAuthors(A)+'. "'+t+'." '+c+(vol?', vol. '+vol:'')+(iss?', no. '+iss:'')+', '+y+(pg?', pp. '+pg:'')+'.'+(link?' '+link+'.':''));
+  chiAD=clean(chiAuthors(A)+'. '+y+'. "'+t+'." '+c+(vol?' '+vol:'')+(iss?' ('+iss+')':'')+(pg?': '+pg:'')+'.'+(link?' '+link+'.':''));
+  chiNB=clean(chiAuthors(A)+'. "'+t+'." '+c+(vol?' '+vol:'')+(iss?', no. '+iss:'')+' ('+y+')'+(pg?': '+pg:'')+'.'+(link?' '+link+'.':''));
+ }else if(type==='news'){
+  apa=clean(apaAuthors(A)+' ('+y+'). '+t+'. '+c+(pg?', '+pg:'')+'. '+link);
+  mla=clean(mlaAuthors(A)+'. "'+t+'." '+c+', '+y+(pg?', pp. '+pg:'')+'.'+(link?' '+link+'.':''));
+  chiAD=clean(chiAuthors(A)+'. '+y+'. "'+t+'." '+c+(pg?', '+pg:'')+'.'+(link?' '+link+'.':''));
+  chiNB=clean(chiAuthors(A)+'. "'+t+'." '+c+', '+y+(pg?', '+pg:'')+'.'+(link?' '+link+'.':''));
+ }else{
+  apa=A.length?clean(apaAuthors(A)+' ('+y+'). '+t+'. '+c+'. '+link):clean(t+'. ('+y+'). '+c+'. '+link);
+  mla=clean(mlaAuthors(A)+(A.length?'. ':'')+'"'+t+'." '+c+', '+y+', '+link+'.'+(accLong()?' Accessed '+accLong()+'.':''));
+  chiAD=clean((A.length?chiAuthors(A)+'. ':'')+y+'. "'+t+'." '+c+'.'+(accLong()?' Accessed '+accLong()+'.':'')+(link?' '+link+'.':''));
+  chiNB=clean((A.length?chiAuthors(A)+'. ':'')+'"'+t+'." '+c+'.'+(accLong()?' Accessed '+accLong()+'.':'')+(link?' '+link+'.':''));
+ }
+ var last=A.length?A[0].last:'';
+ var inApa=last?'('+last+(A.length===2?' & '+A[1].last:A.length>2?' et al.':'')+', '+y+')':'("'+t.split(' ').slice(0,3).join(' ')+'," '+y+')';
+ var inMla=last?'('+(A.length>2?last+' et al.':A.length===2?last+' and '+A[1].last:last)+(pg?' '+pg.split('-')[0]:'')+')':'("'+t.split(' ').slice(0,3).join(' ')+'")';
+ return[{k:'APA 7th',t:apa},{k:'MLA 9th',t:mla},{k:'Chicago (author–date)',t:chiAD},{k:'Chicago (notes & bibliography)',t:chiNB},
+ {k:'In-text citation — APA',t:inApa},{k:'In-text citation — MLA',t:inMla}];
+}
+var current=[];
+function render(){current=build();
+ $('outs').innerHTML=current.map(function(o,i){return '<div class="out-card"><h3>'+esc(o.k)+'</h3><p>'+esc(o.t)+'</p><div class="btnrow"><button type="button" class="mini" data-i="'+i+'">Copy</button><button type="button" class="mini" data-add="'+i+'">Add to bibliography</button></div></div>'}).join('');
+ $('outs').querySelectorAll('[data-i]').forEach(function(b){b.addEventListener('click',function(){
+  if(navigator.clipboard)navigator.clipboard.writeText(current[+b.dataset.i].t);
+  b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy'},2000)})});
+ $('outs').querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(){
+  bib.push(current[+b.dataset.add]);saveBib();renderBib();
+  $('msg').textContent='Added '+current[+b.dataset.add].k+' to your bibliography ✓';$('msg').className='msg ok'})});
+}
+var bib=[];try{bib=JSON.parse(localStorage.getItem('gp-citations')||'[]')}catch(e){bib=[]}
+function saveBib(){try{localStorage.setItem('gp-citations',JSON.stringify(bib))}catch(e){}}
+function renderBib(){$('bibCount').textContent=bib.length?'('+bib.length+')':'';
+ $('bibList').innerHTML=bib.length?bib.map(function(b,i){return '<div class="out-card"><h3>'+esc(b.k)+'</h3><p>'+esc(b.t)+'</p><div class="btnrow"><button type="button" class="mini" data-del="'+i+'">Remove</button></div></div>'}).join('')
+ :'<p class="howto" style="text-align:left">Nothing saved yet — build a citation and tap “Add to bibliography”. The list is kept only in this browser.</p>';
+ $('bibList').querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){bib.splice(+b.dataset.del,1);saveBib();renderBib()})});
+}
+$('addBtn').addEventListener('click',function(){bib.push(current[0]);saveBib();renderBib();
+ $('msg').textContent='Added the APA version ✓';$('msg').className='msg ok'});
+$('copyBib').addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText(bib.map(function(b){return b.t}).join('\n\n'));
+ $('msg').textContent='Bibliography copied ✓';$('msg').className='msg ok'});
+$('clearBib').addEventListener('click',function(){bib=[];saveBib();renderBib()});
+$('dlBtn').addEventListener('click',function(){var txt=current.map(function(o){return o.k+'\n'+o.t}).join('\n\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='citations.txt';a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},2000)});
+function example(){$('srcType').value='journal';$('authors').value='Smith, John; Lee, Maria';$('year').value='2024';
+ $('title').value='Study habits that actually work for first-year students';$('container').value='Journal of Student Learning';
+ $('volume').value='12';$('issue').value='3';$('pages').value='45-67';$('doi').value='10.1234/jsl.2024.0123';
+ $('edition').value='';$('accessed').value='';render()}
+function blank(){['authors','year','title','container','volume','issue','pages','doi','edition','accessed'].forEach(function(id){$(id).value=''});render();$('authors').focus()}
+['srcType','authors','year','title','container','volume','issue','pages','doi','edition','accessed'].forEach(function(id){
+ $(id).addEventListener('input',render);$(id).addEventListener('change',render)});
+$('exampleBtn').addEventListener('click',example);$('blankBtn').addEventListener('click',blank);
+example();renderBib();
+})();</script></body></html>
